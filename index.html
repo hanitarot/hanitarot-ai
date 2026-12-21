@@ -27,9 +27,9 @@
     --bg:#141416;
     --bg-soft:#1C1D21;
     --surface:#27292F;
-    --text:#F3F4F6;
-    --text-2:#D1D5DB;
-    --text-mute:#9CA3AF;
+    --text:#E8E9EC;
+    --text-2:#C5C8CE;
+    --text-mute:#8E939E;
     --text-faint:#6B7280;
     --line:rgba(255,255,255,.08);
     --line-strong:rgba(255,255,255,.15);
@@ -93,21 +93,23 @@
   .row.user{justify-content:flex-end}
   .row.ai{justify-content:flex-start}
   .bubble{
-    font-size:15.5px;line-height:1.74;letter-spacing:-.015em;
+    font-size:16px;line-height:1.78;letter-spacing:.005em;
     word-break:keep-all;overflow-wrap:anywhere;
     animation:pop .22s ease both;
   }
+  .bubble p{margin:0 0 10px}
+  .bubble p:last-child{margin-bottom:0}
   /* AI 응답: 박스 없이 어두운 캔버스 위에 바로 읽히는 높은 가독성 */
   .row.ai .bubble{
-    max-width:100%;padding:2px 2px;background:transparent;border:none;color:var(--text);
+    max-width:100%;padding:4px 2px;background:transparent;border:none;color:var(--text);font-weight:400;
   }
   /* 사용자 메시지: 통일감 있는 차콜 그레이 둥근 필 */
   .row.user .bubble{
-    max-width:82%;padding:10px 16px;border-radius:20px;
-    background:var(--surface);color:var(--text);font-weight:500;
+    max-width:82%;padding:10px 16px;border-radius:20px;font-size:15.5px;line-height:1.6;
+    background:var(--surface);color:#F3F4F6;font-weight:500;
   }
   @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-  .bubble .lead{display:block;margin-top:8px;font-size:13px;color:var(--text-mute);line-height:1.55}
+  .bubble .lead{display:block;margin-top:10px;font-size:13.5px;color:var(--text-mute);line-height:1.6}
 
   /* typing */
   .typing{display:inline-flex;gap:5px;align-items:center;padding:8px 2px}
@@ -479,7 +481,8 @@
     var row = addRow('ai');
     var b = document.createElement('div');
     b.className = 'bubble';
-    b.innerHTML = esc(text).replace(/\n/g, '<br>');
+    var lines = String(text || '').split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    b.innerHTML = lines.map(function(line){ return '<p>' + esc(line) + '</p>'; }).join('');
     row.appendChild(b);
     scrollBottom();
     return row;
@@ -525,9 +528,9 @@
     var row = addRow('ai');
     var b = document.createElement('div');
     b.className = 'bubble';
-    b.innerHTML = '안녕하세요, 하니타로예요<br>'
-      + '궁금한 마음이나 상황을 편하게 적어 주세요<br>'
-      + '<span class="lead">시그니처 웨이트 3장으로 흐름을 보고, 화선 오라클로 핵심 조언까지 짚어 드려요</span>';
+    b.innerHTML = '<p>안녕하세요, 하니타로예요</p>'
+      + '<p>궁금한 마음이나 상황을 편하게 적어 주세요</p>'
+      + '<p class="lead">시그니처 웨이트 3장으로 흐름을 보고, 화선 오라클로 핵심 조언까지 짚어 드려요</p>';
     row.appendChild(b);
     scrollBottom();
   }
