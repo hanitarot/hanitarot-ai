@@ -539,11 +539,12 @@
 
   /* ───────────── Gemini proxy call ───────────── */
 
-  function callGemini(){
+  function callGemini(attempt){
+    attempt = attempt || 0;
     var payload = {
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: contents,
-      generationConfig: { temperature: 0.72, topP: 0.95, maxOutputTokens: 1400 }
+      generationConfig: { temperature: 0.72, topP: 0.95, maxOutputTokens: 2048 }
     };
     return fetch(PROXY_URL, {
       method: 'POST',
@@ -561,6 +562,13 @@
                       .map(function(p){ return p.text; }).join('').trim();
       if (!text) throw new Error('빈 응답');
       return text;
+    }).catch(function(err){
+      if (attempt < 1){
+        return new Promise(function(r){ setTimeout(r, 1200); }).then(function(){
+          return callGemini(attempt + 1);
+        });
+      }
+      throw err;
     });
   }
 
@@ -591,7 +599,7 @@
     if (!s) return [];
     return String(s).split(/[,，·\/|]+/).map(function(x){
       return x.replace(/[\[\]\(\)]/g, '').trim();
-    }).filter(Boolean).slice(0, 4).map(function(x){ return x.slice(0, 14); });
+    }).filter(Boolean).slice(0, 6).map(function(x){ return x.slice(0, 14); });
   }
 
   function fitLabels(labels, n, defs){
@@ -692,19 +700,19 @@
     if (state.phase === 'intake'){
       if (!draw && parsed.mentionedDraw) draw = fallbackDraw(parsed.text, 'intake');
       if (draw && draw.deck === 'waite'){
-        draw.count = 3;
-        draw.labels = fitLabels(draw.labels, 3, ['원인','현재','흐름']);
-        showAIModel(parsed.text, '웨이트 카드 3장을 뽑아 주세요');
+        draw.count = 6;
+        draw.labels = fitLabels(draw.labels, 6, ['현재','방해','근본','과거','내면','결과']);
+        showAIModel(parsed.text, '웨이트 미니 켈틱 6장을 뽑아 주세요');
         openDrawer(draw);
         return 'done';
       }
       if (draw && draw.deck === 'hwaseon'){
-        showAIModel(parsed.text, '웨이트 카드 3장을 뽑아 주세요');
+        showAIModel(parsed.text, '웨이트 미니 켈틱 6장을 뽑아 주세요');
         if (!info.nudged){
           pushHidden(NUDGE_MAIN);
           return 'continue';
         }
-        openDrawer(makeDraw('waite', 3, null));
+        openDrawer(makeDraw('waite', 6, null));
         return 'done';
       }
       showAIModel(parsed.text, '');
@@ -714,7 +722,7 @@
         return 'continue';
       }
       if (info.nudged){
-        openDrawer(makeDraw('waite', 3, null));
+        openDrawer(makeDraw('waite', 6, null));
       }
       return 'done';
     }
@@ -722,17 +730,19 @@
     if (state.phase === 'must_hwaseon'){
       if (!draw && parsed.mentionedDraw) draw = fallbackDraw(parsed.text, 'must_hwaseon');
       if (draw && draw.deck === 'hwaseon'){
-        showAIModel(parsed.text, '화선 카드를 뽑아 주세요');
+        draw.count = 2;
+        draw.labels = fitLabels(draw.labels, 2, ['결과 원인','조언']);
+        showAIModel(parsed.text, '화선 카드 2장을 뽑아 주세요');
         openDrawer(draw);
         return 'done';
       }
-      /* 화선 마커가 빠졌으면 한 번 더 지시하고, 그래도 없으면 기본 1장으로 연다 */
+      /* 화선 마커가 빠졌으면 한 번 더 지시하고, 그래도 없으면 기본 2장으로 연다 */
       showAIModel(parsed.text, '');
       if (!info.nudged){
         pushHidden(NUDGE_HWASEON);
         return 'continue';
       }
-      openDrawer(makeDraw('hwaseon', 1, null));
+      openDrawer(makeDraw('hwaseon', 2, null));
       return 'done';
     }
 
@@ -1020,7 +1030,7 @@
     var head = '[뽑힌 카드]\n[덱] 시그니처 웨이트 78 (정방향만)\n';
     var req;
     if (kind === 'waite3'){
-      req = '[요청] 위 웨이트 3장을 지금까지의 질문과 대화 맥락에 엮어서 리딩해 줘. 카드를 하나씩 나열하지 말고 하나의 흐름으로 연결하고, 방향 → 이유 → 현실 점검 순서로 3~6문장으로 답한 뒤, 마지막에 내담자 상황을 확인하는 짧은 꼬리질문 1개를 붙여 줘. 이번 응답에는 [DRAW] 마커를 쓰지 마.';
+      req = '[요청] 위 시그니처 웨이트 미니 켈틱 6장을 지금까지의 질문과 대화 맥락에 엮어서 리딩해 줘. 카드를 하나씩 나열하지 말고 하나의 흐름으로 연결해 결론(방향) → 현재·방해·근본·내면의 이유 → 결과 흐름 순서로 4~6문장으로 답한 뒤, 마지막에 내담자 상황을 확인하는 짧은 꼬리질문 1개를 붙여 줘. 이번 응답에는 [DRAW] 마커를 쓰지 마.';
     } else {
       req = '[요청] 이 카드들을 앞선 리딩과 지금까지의 대화에 이어서 리딩해 줘. 카드를 나열하지 말고 흐름으로 엮고, 방향 → 이유 → 현실 점검 순서로 3~6문장으로 답해 줘. 이번 응답에는 [DRAW] 마커를 쓰지 마.';
     }
@@ -1048,7 +1058,7 @@
     var head = '[뽑힌 카드]\n[덱] 보조덱 · 화선 오라클 50\n';
     var req;
     if (kind === 'hwaseon'){
-      req = '[요청] 앞서 본 웨이트 3장의 구조 위에 이 화선 오라클 카드를 얹어 종합 리딩을 3~6문장으로 해 줘. 방향 → 이유 → 지금 바로 할 현실 행동 기준 순서로, 상담 규칙과 문체를 지켜. 판정 단어 같은 내부 표기는 말하지 말고, 이번 응답에는 [DRAW] 마커를 쓰지 마.';
+      req = '[요청] 앞서 본 웨이트 미니 켈틱 6장의 구조 위에 이 화선 오라클 2장(결과 원인, 조언)을 얹어 ① 왜 이런 결과가 나왔는지와 ② 지금 취할 현실 조언을 3~6문장으로 종합 리딩해 줘. 판정 단어 같은 내부 표기는 말하지 말고, 이번 응답에는 [DRAW] 마커를 쓰지 마.';
     } else {
       req = '[요청] 앞선 리딩에 이어서 이 화선 오라클 카드를 얹어 3~6문장으로 리딩해 줘. 방향 → 이유 → 현실 행동 기준 순서로, 상담 규칙과 문체를 지켜. 판정 단어 같은 내부 표기는 말하지 말고, 이번 응답에는 [DRAW] 마커를 쓰지 마.';
     }
