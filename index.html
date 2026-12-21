@@ -25,16 +25,16 @@
 <style>
   :root{
     --bg:#FFFFFF;
-    --bg-soft:#F7F7F8;
-    --surface:#F4F4F5;
-    --text:#1F2328;
-    --text-2:#3F444C;
+    --bg-soft:#F1F3F5;
+    --surface:#E8EAED;
+    --text:#18191B;
+    --text-2:#3C4043;
     --text-mute:#6B7280;
-    --text-faint:#9CA3AF;
+    --text-faint:#9AA0A6;
     --line:rgba(0,0,0,.07);
     --line-strong:rgba(0,0,0,.12);
     --accent:#9A3434;
-    --ink-btn:#2F3339;
+    --ink-btn:#2B2E33;
     --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -47,9 +47,7 @@
   .app{
     position:relative;max-width:480px;margin:0 auto;
     height:100vh;height:100dvh;display:flex;flex-direction:column;
-    background:
-      radial-gradient(120% 240px at 50% -40px, rgba(31,35,40,.035) 0%, rgba(31,35,40,0) 70%),
-      var(--bg);
+    background:var(--bg);
     overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.06);
   }
 
@@ -533,23 +531,9 @@
     var row = addRow('ai');
     var b = document.createElement('div');
     b.className = 'bubble';
-    b.innerHTML = '안녕하세요, 하니타로 AI 상담이에요<br>'
-      + '지금 걸리는 일을 편하게 적어 주세요. 시그니처 웨이트 카드 3장으로 흐름을 보고, 이어서 화선 오라클 카드로 핵심 조언과 현실 기준까지 짚어 드릴게요'
-      + '<span class="lead">아래 예시를 눌러 바로 시작해도 돼요</span>';
-    var chips = document.createElement('div');
-    chips.className = 'welcome-chips';
-    STARTERS.forEach(function(s){
-      var c = document.createElement('button');
-      c.type = 'button';
-      c.className = 'chip';
-      c.textContent = s;
-      c.addEventListener('click', function(){
-        if (busy || pendingDraw) return;
-        sendUserText(s);
-      });
-      chips.appendChild(c);
-    });
-    b.appendChild(chips);
+    b.innerHTML = '안녕하세요, 하니타로예요<br>'
+      + '궁금한 마음이나 상황을 편하게 적어 주세요<br>'
+      + '<span class="lead">시그니처 웨이트 3장으로 흐름을 보고, 화선 오라클로 핵심 조언까지 짚어 드려요</span>';
     row.appendChild(b);
     scrollBottom();
   }
