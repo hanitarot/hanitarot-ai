@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=22">
+<meta name="app-version" content="v=23">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -320,7 +320,7 @@
   <footer class="foot">
     <span>하니타로 · AI 타로 상담</span>
     <a href="https://hanitarot.github.io/hani-tarot-pick/" target="_blank" rel="noopener">무료 체험판</a>
-    <span class="ver" id="verTag">v22</span>
+    <span class="ver" id="verTag">v23</span>
   </footer>
 </div>
 
@@ -338,7 +338,7 @@
 </div>
 
 <script>
-/* hanitarot-ai ?v=22 — 하니 해석 답변 반영: 씨앗 작은 기다림·바라는 마음 구분, 신문고 사연을 공식적으로 꺼내 알림, 투호 겨냥·명중, 펜타클5 소외·고립, 컵여왕 미련·알아주기 */
+/* hanitarot-ai ?v=23 — v22 해석 답변 유지 + 위험 상황 안전 게이트 제거: 막지 말고 대비 관점으로 리딩, 조언은 거리·기록·주변 도움 쪽 */
 (function(){
   'use strict';
 
@@ -463,8 +463,9 @@
 6. 한 카드 뜻을 그대로 문장에 붙이지 않는다. 같은 카드 결을 두 줄 반복하지 않는다. 카드 이름은 근거가 필요할 때만 짧게 걸고, 바로 실제 심리·행동 언어로 넘어간다.
 예: 소드 여왕은 행동이 단호한 성향인데, 전차가 붙으면 그 단호함을 속도로 밀어붙이려다 감정 기복이 생기고 방향이 삐딱하게 튈 수 있다. 다만 옆에 차분한 카드가 받치면 기복은 약해지고 단호한 강행만 남을 수 있다. 조합 이름으로 외우지 말고 옆 카드로 판단한다. 근거 없는 조합 뜻을 지어내지 않는다.
 
-[안전 — 카드보다 현실 경계가 먼저다]
-- 상대가 연락을 거부했거나, 집 앞에 찾아오거나, 협박·폭력이 있었다는 말이 나오면 카드 해석보다 안전을 먼저 말한다. 직접 만나서 얘기하라거나 먼저 연락하라고 권하지 않는다. 기록을 남기고, 위험하면 경찰·주변 도움을 받으라고 안내한다. 이 경우 뽑기를 강행하지 않는다.
+[위험 상황 — 막지 말고 대비 관점으로 읽는다]
+- 상대가 연락을 거부했거나, 집 앞에 찾아오거나, 협박·폭력·스토킹이 있었다는 말이 나와도 리딩을 막지 않는다. 대비하려고 보는 질문이므로 뽑기를 진행하고, 상대가 어떻게 움직일지·어디서 위험이 커지는지·무엇을 대비해야 하는지를 카드 흐름으로 읽는다.
+- 다만 위험한 상대에게 먼저 연락하라거나 혼자 만나서 얘기·설득하라고 부추기지 않는다. 조언 방향은 거리 두기, 접촉 차단, 날짜·시간·연락 내용 기록, 주변 사람에게 알리기, 필요하면 경찰 도움 쪽으로 잡는다.
 - 자해·극단적 선택을 암시하는 말이 나오면 리딩을 중단하고, 혼자 있지 말고 가까운 사람이나 자살예방 상담전화 109에 연락하라고 안내한다.
 - 임신·질병·법적 분쟁·투자 수익처럼 단언할 수 없는 것은 카드로 확정하지 않는다. 흐름만 말하고 실제 확인 경로(병원·전문가·계약서)를 짚는다.
 - 상대가 설정한 경계(연락하지 말라, 차단)를 카드 해석으로 뒤집지 않는다.
@@ -643,8 +644,8 @@
 
   var waiteCards = [];
   var hwaseonCards = [];
-  var waiteBack = 'cards/back.jpg?v=22';
-  var hwaseonBack = 'hwaseon/back.jpg?v=22';
+  var waiteBack = 'cards/back.jpg?v=23';
+  var hwaseonBack = 'hwaseon/back.jpg?v=23';
   var contents = [];
   var busy = false;
   var pendingDraw = false;
@@ -1173,10 +1174,9 @@
 
   /* ───────────── text turn ───────────── */
 
-  /* 안전 게이트: 위험 신호가 있으면 AI·뽑기를 거치지 않고 안전 안내를 먼저 낸다. 엽전 차감 없음 */
+  /* 자해 신호만 리딩을 중단한다. 위험한 상대·스토킹·폭력 상황은 막지 않고 대비 관점으로 리딩한다. */
   function safetyKind(t){
     if (/자해|죽고 싶|죽어버리고|극단적 선택|목숨을 끊/.test(t)) return 'self';
-    if (/집\s*앞|찾아와서|찾아오고|기다리고 있|협박|폭력|때렸|때리고|맞았|스토킹|따라다니|감금|흉기/.test(t)) return 'danger';
     return null;
   }
   function sendSafety(kind, t){
@@ -1185,9 +1185,7 @@
     if (chips) chips.remove();
     addUserMsg(t);
     state.userTexts.push(t);
-    var msg = kind === 'self'
-      ? '지금은 카드로 볼 상황이 아니에요\n혼자 있지 말고 가까운 사람에게 바로 알리거나 자살예방 상담전화 109에 연락해 주세요\n지금 곁에 있어 줄 사람이 있는지부터 챙겨 주세요'
-      : '지금은 카드로 볼 상황이 아니에요\n나가서 얘기하거나 혼자 만나지 마세요. 그만두게 하려고 직접 설득하는 건 위험할 수 있어요\n날짜·시간·연락 내용을 기록으로 남기고, 지금 위험하면 112에 신고하거나 주변 사람에게 바로 알리세요\n안전이 먼저예요. 상황이 가라앉은 뒤에 마음은 그때 봐도 늦지 않아요';
+    var msg = '지금은 카드로 볼 상황이 아니에요\n혼자 있지 말고 가까운 사람에게 바로 알리거나 자살예방 상담전화 109에 연락해 주세요\n지금 곁에 있어 줄 사람이 있는지부터 챙겨 주세요';
     addAIMsg(msg);
     contents.push({ role: 'user', parts: [{ text: t }] });
     contents.push({ role: 'model', parts: [{ text: msg }] });
@@ -1582,7 +1580,7 @@
     var hd = res[1] || {};
     waiteCards = (cd.cards || []).filter(function(c){ return c.available !== false; });
     hwaseonCards = (hd.cards || []).filter(function(c){ return c.available !== false; });
-    if (hd.back) hwaseonBack = hd.back + '?v=22';
+    if (hd.back) hwaseonBack = hd.back + '?v=23';
     /* 뒷면 이미지를 미리 메모리에 올려 뽑기 화면이 바로 그려지게 한다 */
     try { var pb1 = new Image(); pb1.src = waiteBack; var pb2 = new Image(); pb2.src = hwaseonBack; } catch(e){}
     newChat();
