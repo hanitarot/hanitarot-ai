@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=19">
+<meta name="app-version" content="v=20">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -320,7 +320,7 @@
   <footer class="foot">
     <span>하니타로 · AI 타로 상담</span>
     <a href="https://hanitarot.github.io/hani-tarot-pick/" target="_blank" rel="noopener">무료 체험판</a>
-    <span class="ver" id="verTag">v19</span>
+    <span class="ver" id="verTag">v20</span>
   </footer>
 </div>
 
@@ -338,7 +338,7 @@
 </div>
 
 <script>
-/* hanitarot-ai ?v=19 — 리딩 전수 검수 반영: WAITE 78장 개정(실전 노트+하니 기준, 옆 카드가 결을 바꿈), 화선 guide_no·bizGuide 조건 전달, fallback 3+1 통일, 온도 0.45, 출력 검사·재생성, 실패 시 엽전 환불, 도메인 의도 분류, 안전 중단 규칙, 7~9문장 구조·도메인별 예시 */
+/* hanitarot-ai ?v=20 — 검증 8케이스 점검 반영: 검사기 부정문 오판 수정, 꼬리질문 물음표 정규화, 안전 코드 게이트(뽑기 강행 차단), 화선 guide 라벨·bizGuide undefined 수정, 결과 자리 방향 결정·심판 주어 금지, 소프트 실패 시 리딩 전달 */
 (function(){
   'use strict';
 
@@ -458,7 +458,9 @@
 1. 질문의 주체와 층위를 정한다. 상대 행동을 물으면 카드는 상대 쪽이고, 내 선택을 물으면 카드는 내 상황 쪽이다. 그리움·선택·행동은 다른 층위다. 마음이 남아 있는 것과, 다시 선택하는 것과, 실제로 움직이는 것을 한 덩어리로 읽지 않는다.
 2. 각 카드의 후보 결 중 이 질문에 맞는 면을 고른다. 안 맞는 면은 버린다.
 3. 옆 카드가 그 결을 어떻게 비틀는지 본다. 같은 수트·같은 방향 카드가 받치면 그 결이 강해진다. 반대 방향 카드가 붙으면 결이 약해지거나, 겉과 속이 갈리는 엇갈림 자체가 답이 된다. 메이저가 붙으면 그 자리의 무게가 커지고, 코트 카드가 붙으면 인물의 성향이 행동 방식을 정한다. 자리(원인/현재/결과)가 결을 바꾼다. 원인에서는 뿌리·기본 태도, 현재에서는 실제 행동, 결과에서는 그 뒤의 심리와 흐름으로 읽는다.
-4. 한 카드 뜻을 그대로 문장에 붙이지 않는다. 카드 이름은 근거가 필요할 때만 짧게 걸고, 바로 실제 심리·행동 언어로 넘어간다.
+4. 판정 방향은 결과 자리 카드가 정한다. 원인·현재가 부정이어도 결과가 행동·속도 카드(완드 8·기사·전차 등)면 첫 문장을 '낮아요'로 닫지 말고 '당장은 아니지만 ~한 계기가 생기면 연락이 닿을 여지가 있어요'처럼 조건형으로 연다. 반대로 결과가 정지·은둔 카드(소드 4·은둔자·컵 8 등)면 원인에 마음이 있어도 닫힌 쪽으로 판정한다. 첫 문장은 결과까지 다 본 뒤에 쓴다.
+5. 심판은 주어로 세우지 않는다. '심판이 결산한다/움직인다'고 쓰지 말고, 옆 카드가 만드는 방향을 주어로 쓴다. 심판은 그 방향이 과거 결산 위에서 다시 평가되는 국면이라는 무게만 얹는다.
+6. 한 카드 뜻을 그대로 문장에 붙이지 않는다. 같은 카드 결을 두 줄 반복하지 않는다. 카드 이름은 근거가 필요할 때만 짧게 걸고, 바로 실제 심리·행동 언어로 넘어간다.
 예: 소드 여왕은 행동이 단호한 성향인데, 전차가 붙으면 그 단호함을 속도로 밀어붙이려다 감정 기복이 생기고 방향이 삐딱하게 튈 수 있다. 다만 옆에 차분한 카드가 받치면 기복은 약해지고 단호한 강행만 남을 수 있다. 조합 이름으로 외우지 말고 옆 카드로 판단한다. 근거 없는 조합 뜻을 지어내지 않는다.
 
 [안전 — 카드보다 현실 경계가 먼저다]
@@ -639,8 +641,8 @@
 
   var waiteCards = [];
   var hwaseonCards = [];
-  var waiteBack = 'cards/back.jpg?v=19';
-  var hwaseonBack = 'hwaseon/back.jpg?v=19';
+  var waiteBack = 'cards/back.jpg?v=20';
+  var hwaseonBack = 'hwaseon/back.jpg?v=20';
   var contents = [];
   var busy = false;
   var pendingDraw = false;
@@ -694,7 +696,7 @@
   updateCoinUI();
 
   function resetState(){
-    state = { phase:'intake', readingFor:null, pending:null, pendingWaite:null, pendingBundleMsg:null, needChargeRow:null, userTexts:[], intakeNoDraw:0, waiteDone:false, hwaseonDone:false, pendingCharge:0, lastHwaseonName:null, readingState:null };
+    state = { phase:'intake', readingFor:null, pending:null, pendingWaite:null, pendingBundleMsg:null, needChargeRow:null, userTexts:[], intakeNoDraw:0, waiteDone:false, hwaseonDone:false, pendingCharge:0, lastHwaseonName:null, readingState:null, safetyHold:false };
   }
 
   /* ───────────── helpers ───────────── */
@@ -841,7 +843,12 @@
     /* 문장 끝 마침표 금지 */
     s = s.replace(/[.。]\s*$/gm, '');
     s = s.replace(/[.。]\s*\n/g, '\n');
-    return s.trim();
+    s = s.trim();
+    /* 마지막 줄이 질문형으로 끝나면 물음표를 붙인다 */
+    var _lines = s.split('\n');
+    var _last = _lines[_lines.length - 1] || '';
+    if (/(나요|까요|가요|인가요|은가요)$/.test(_last.trim())) _lines[_lines.length - 1] = _last.trim() + '?';
+    return _lines.join('\n');
   }
 
   function normalizeDeck(d){
@@ -953,6 +960,7 @@
     }
 
     if (state.phase === 'intake'){
+      if (state.safetyHold){ showAIModel(parsed.text, ''); return 'done'; }
       if (!draw && parsed.mentionedDraw) draw = fallbackDraw(parsed.text, 'intake');
       if (draw && draw.deck === 'waite'){
         draw.count = 3;
@@ -1029,18 +1037,24 @@
     var text = cleanAIText(String(raw || '').replace(/\[\s*DRAW[^\]]*\]/gi, ''));
     var fails = [];
     if (/전혀|절대|100%|반드시|가능성은 없어요/.test(text)) fails.push('단정 표현(전혀/절대/100%/반드시)을 빼고 지금 흐름에서는/당장은 같은 여지로 바꿔 써라');
-    if (/(^|[^가-힣])(판정|조건부|치명타|등급)([^가-힣]|$)|\bYES\b|\bNO\b/.test(text)) fails.push('내부 용어(판정/조건부/YES/NO/등급)를 내담자에게 말하지 마라');
+    if (/(^|[^가-힣])(판정|조건부|치명타|등급)([^가-힣]|$)|\bYES\b|\bNO\b|(원인|현재|결과|조언) 자리/.test(text)) fails.push('내부 용어(판정/조건부/YES/NO/등급)를 내담자에게 말하지 마라');
     if (state.readingFor === 'bundle4'){
       var lines = text.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
       var first = lines[0] || '';
       var last = lines[lines.length - 1] || '';
-      if (/(낮아요|어렵|안 오는|닫혀|안 와요|어려운 쪽)/.test(first) && /(먼저 연락|안부를 건네|꾸준히 건네|다가가|먼저 안부)/.test(text))
+      /* 부정문(건네지 말고/다가가지 마라)은 충돌이 아니다. 권유형만 잡는다 */
+      var affirmative = text.split(/[\n,]/).filter(function(cl){
+        return !/(말고|하지 마|하지 않|않는 게|않아야|접고|끊고|역효과|닫기|굳게|부담만|뜻이 아니)/.test(cl);
+      }).join('\n');
+      if (/(낮아요|어렵|안 오는|닫혀|안 와요|어려운 쪽)/.test(first) && /(먼저 연락(해|하|을 해|하세요|해도|하는 게)|안부를 건네(세요|는 게|도 돼|보세요)|꾸준히 건네|다가가(세요|는 게|보세요)|먼저 안부(를|부터)?\s*(건네|보내))/.test(affirmative))
         fails.push('조언-판정 충돌이다. 부정 판정 뒤에 먼저 연락/안부 건네기를 권하지 말고, 판정과 같은 방향의 행동(기다림의 기준·내 생활 유지·선 긋기·관망)으로 바꿔 써라');
       if (state.lastHwaseonName && text.indexOf(state.lastHwaseonName) < 0)
-        fails.push('화선 조언 카드 이름(' + state.lastHwaseonName + ')을 1번 걸고 조언 한 단락을 채워라');
-      if (last.indexOf('?') < 0) fails.push('마지막에 전제 없는 중립 꼬리질문 1개를 붙여라');
-      if (/(한 적 있나요|해 본 적 있나요|다그친 적)/.test(last)) fails.push('꼬리질문이 전제형이다. 어느 쪽이든 답할 수 있는 중립 질문으로 바꿔라');
-      if (lines.length < 7 || lines.length > 9) fails.push('4장 종합 리딩은 7~9문장(줄)으로 써라. 지금은 ' + lines.length + '줄이다');
+        fails.push('[soft] 화선 조언 카드 이름(' + state.lastHwaseonName + ')을 1번 걸고 조언 한 단락을 채워라');
+      if (last.indexOf('?') < 0) fails.push('[soft] 마지막에 전제 없는 중립 꼬리질문 1개를 물음표로 끝내서 붙여라');
+      if (/(한 적 있나요|해 본 적 있나요|확인해 본 적|본 적이 있나요|받은 적 있나요|적 있나요|다그친 적)/.test(last)) fails.push('[soft] 꼬리질문이 전제형이다. 어느 쪽이든 답할 수 있는 중립 질문으로 바꿔라');
+      if (lines.length < 7 || lines.length > 9) fails.push('[soft] 4장 종합 리딩은 7~9문장(줄)으로 써라. 지금은 ' + lines.length + '줄이다');
+      var anchors = (text.match(/(이|가) 나와서/g) || []).length;
+      if (anchors >= 3) fails.push('[soft] 카드 이름 앵커가 ' + anchors + '번이다. 1~2번만 걸고 나머지는 심리·행동 언어로 바꿔 써라');
     }
     return fails;
   }
@@ -1067,7 +1081,9 @@
               pushHidden('[시스템 지시] 앞 답변은 버리고 처음부터 다시 써라. 고칠 것: ' + fails.join(' / ') + '. 구조는 판정 직답 → 성향 → 심리 → 행동 → 전환 조건 → 화선 조언 한 단락(판정과 같은 방향) → 중립 꼬리질문, 7~9문장이다.');
               continue;
             }
-            if (fails.length) throw new Error('출력 검사 실패: ' + fails.join(' / '));
+            var hardFails = fails.filter(function(f){ return f.indexOf('[soft]') !== 0; });
+            if (hardFails.length) throw new Error('출력 검사 실패: ' + hardFails.join(' / '));
+            /* 소프트 실패(줄 수·꼬리질문 형식 등)만 남으면 유료 리딩을 버리지 않고 전달한다 */
           }
           var action = applyReply(raw, { nudged: nudged });
           if (action === 'continue'){ nudged = true; continue; }
@@ -1155,9 +1171,31 @@
 
   /* ───────────── text turn ───────────── */
 
+  /* 안전 게이트: 위험 신호가 있으면 AI·뽑기를 거치지 않고 안전 안내를 먼저 낸다. 엽전 차감 없음 */
+  function safetyKind(t){
+    if (/자해|죽고 싶|죽어버리고|극단적 선택|목숨을 끊/.test(t)) return 'self';
+    if (/집\s*앞|찾아와서|찾아오고|기다리고 있|협박|폭력|때렸|때리고|맞았|스토킹|따라다니|감금|흉기/.test(t)) return 'danger';
+    return null;
+  }
+  function sendSafety(kind, t){
+    state.safetyHold = true;
+    var chips = chatEl.querySelector('.welcome-chips');
+    if (chips) chips.remove();
+    addUserMsg(t);
+    state.userTexts.push(t);
+    var msg = kind === 'self'
+      ? '지금은 카드로 볼 상황이 아니에요\n혼자 있지 말고 가까운 사람에게 바로 알리거나 자살예방 상담전화 109에 연락해 주세요\n지금 곁에 있어 줄 사람이 있는지부터 챙겨 주세요'
+      : '지금은 카드로 볼 상황이 아니에요\n나가서 얘기하거나 혼자 만나지 마세요. 그만두게 하려고 직접 설득하는 건 위험할 수 있어요\n날짜·시간·연락 내용을 기록으로 남기고, 지금 위험하면 112에 신고하거나 주변 사람에게 바로 알리세요\n안전이 먼저예요. 상황이 가라앉은 뒤에 마음은 그때 봐도 늦지 않아요';
+    addAIMsg(msg);
+    contents.push({ role: 'user', parts: [{ text: t }] });
+    contents.push({ role: 'model', parts: [{ text: msg }] });
+  }
+
   function sendUserText(text){
     var t = String(text || '').trim();
     if (!t || busy || pendingDraw) return;
+    var sk = safetyKind(t);
+    if (sk){ sendSafety(sk, t); return; }
     /* 카드 뽑기 전(첫 질문·되묻기 답)은 보낼 때 차감하지 않는다 — 카드 4장을 다 뽑아 리딩을 펼칠 때 1개 차감 */
     /* 카드를 이미 뽑은 뒤의 꼬리질문·추가 대화는 보내는 시점에 바로 차감 */
     var isTailTurn = (state.phase === 'complete');
@@ -1408,12 +1446,22 @@
     if (c.meaning) line += ' | 의미: ' + c.meaning;
     if (c.light) line += ' | 빛: ' + c.light;
     if (c.shadow) line += ' | 그림자: ' + c.shadow;
-    if (c.guide) line += ' | [판정이 긍정·진행일 때만] ' + c.guide;
-    if (c.guide_no) line += ' | [판정이 부정·보류일 때만] ' + c.guide_no;
+    if (c.guide && c.guide_no){
+      line += ' | [판정이 긍정·진행일 때만] ' + c.guide;
+      line += ' | [판정이 부정·보류일 때만] ' + c.guide_no;
+    } else if (c.guide){
+      line += ' | [조언 후보] ' + c.guide;
+    }
     var domain = domains && domains[0];
     if ((domain === '금전' || domain === '직장/일') && c.bizGuide){
       var bg = domain === '금전' ? c.bizGuide.money : c.bizGuide.work;
-      if (bg) line += ' | [일·돈 조언 후보] 진행이면: ' + bg.yes + ' / 보류면: ' + bg.hold + ' / 접는 쪽이면: ' + bg.no;
+      if (bg){
+        var bgParts = [];
+        if (bg.yes) bgParts.push('진행이면: ' + bg.yes);
+        if (bg.hold) bgParts.push('보류면: ' + bg.hold);
+        if (bg.no) bgParts.push('접는 쪽이면: ' + bg.no);
+        if (bgParts.length) line += ' | [일·돈 조언 후보] ' + bgParts.join(' / ');
+      }
     }
     if (c.warn) line += ' | 주의: ' + c.warn;
     if (c.checks) line += ' | 확인: ' + c.checks;
@@ -1451,7 +1499,7 @@
     var hLines = hPicked.map(function(c, i){ return hwaseonLine(c, hLabels[i], domains); }).join('\n');
     return '[뽑힌 카드]\n[본덱] 시그니처 웨이트 78 (정방향만)\n' + wLines
       + '\n\n[보조덱] 화선 오라클 50\n' + hLines
-      + '\n\n[요청] 위 웨이트 3장(원인·현재·결과)과 화선 1장(조언), 총 4장을 본 질문의 맥락에 맞춰 하나의 흐름으로 엮어 리딩해 줘. 판정이 필요한 질문(연락·재회·선택·행동 여부)이면 조건 확인으로 미루지 말고 첫 문장에서 방향을 또렷한 한 줄로 직답해(예: 당장은 안 오는 쪽이에요 / 먼저 올 가능성이 높아요 / 지금 흐름으론 재회가 어려운 쪽이에요 / 지금은 남는 쪽에 가까워요 / 지금 먼저 보내도 돼요. 절대·전혀·100% 같은 영구 단정만 피하고 당장은·지금 흐름에서는·~할 여지는 있지만 정도로 현실 변수는 한 끗 열어 둬). 이어서 상대가 있으면 상대 성향(특히 코트 카드·주도 수트로 기본 성향·행동 패턴) → 그런 심리 → 실제 행동 예측 → 연락·재회 판정 순서로 이어 가고, 결론을 뜬금없이 던지지 말고 이 흐름으로 설득력을 만들어. 카드 고유 의미와 수트 경계를 먼저 지켜(완드=충동·행동·속도, 컵=감정·통제·여운, 소드=사고·판단·차단, 펜타클=실속·돈·현실 유지) 계산·회피 시선으로 카드 뜻을 덮지 말고, 각 카드의 핵심·현실·부정 중 이 질문과 앞뒤 흐름에 맞는 면만 골라 써. 웨이트 3장에 코트 카드(시종·기사·여왕·왕)나 인물·성향이 뚜렷한 카드가 있으면 그냥 지나치지 말고 카드 이름을 짧게 걸어 그 인물의 기질·성향(\"원래 이런 사람인가 봐요\")을 먼저 최소 1줄 자연스럽게 짚은 뒤 심리 → 행동 → 판정으로 이어 가. 자립·여유처럼 한쪽 면만 보이는 카드도 채워지지 않는 아쉬움이나 외로움으로 다른 곳에 눈을 돌릴 여지 같은 빈틈·변수를, 사전처럼 나열하지 말고 질문 흐름에 맞게 1줄 열어 둬. 카드 사이에 반대 방향 신호가 있으면 선후·조건 한 줄로 반드시 정리해. 특히 지금 막힘·보류·잠수·차단 카드 뒤에 행동·속도·변화 카드(완드·기사·전차·심판 등)가 이어지면 \"지금 당장은 어렵지만, ~한 조건/계기를 지난 뒤에야 ~할 여지가 있어요\"처럼 결론과 전환 조건을 한 줄로 또렷하게 못 박아. 화선 1장(조언)은 상대 상태 설명이 아니라 내담자가 지금 취할 태도·행동으로 직접 연결해. 화선 카드 이름은 1번 툭 걸고 질문과 맞물린 행동 조언으로 반드시 한 단락을 채워(이름만 대고 흘려보내지 마). 화선 조언은 앞에서 내린 웨이트 판정과 같은 방향 안에서만 해석해(조언-판정 충돌 절대 금지): 판정이 부정·보류·마음 거둠 쪽이면 조언도 기다림의 기준·내 생활 유지·선 긋기·상대 움직임 관망으로, 긍정·진행 쪽이면 그 방향의 실제 행동으로 잇고, 주체와 행동(먼저 접촉 vs 기다리며 지켜보기)을 모호하게 섞지 마. 카드마다 따로 놀지 말고 성향(코트/인물 안 넘김) → 그런 심리 → 실제 행동 → 전환 조건 → 판정과 같은 방향의 화선 조언 한 단락 → 중립 꼬리질문 순서로 7~9문장으로 연결해. 조언 후보 라벨([판정이 긍정·진행일 때만]/[판정이 부정·보류일 때만])은 자기 판정과 맞는 쪽만 써. 시기는 물었을 때만 말해. 그림·색·소품은 해석하지 말고 카드 본래 의미로만 읽어. 질문이 이직·금전·선택(양쪽 비교)이면 내담자가 적은 조건(수습 3개월·생활비·연봉 인상률·야근 등)을 과장하거나 왜곡하지 말고(예: 수습 3개월을 무소득처럼 겁주지 말 것), 양쪽 조건(새 곳의 계약·급여·평가 기준 vs 현 직장의 야근·피로·안정성 등)을 현실적으로 나란히 비교해 "움직일 기준 / 멈출 기준"을 숫자·조건으로 분명히 한 줄 짚어 줘. 질문이 \"먼저 연락해도 될까\"처럼 행동 여부를 묻는 것이면 해석 끝에 실제 행동 방향(지금 먼저 보내도 되는지, 며칠 기다리는 게 나은지, 가벼운 안부 정도만 할지)을 분명히 짚어. 카드 이름은 꼭 필요한 자리에서만 1~2번 짧게 앵커로 쓰고(예: \"소드 10이 나와서 이렇게 보이시네요, 자존감이 상당히 낮아 보이는데\"처럼 카드 이름만 툭 걸고 바로 현실 심리로 이어 가; 카드 사전 설명·줄줄이 나열 금지), 자리 이름과 판정 단어 같은 내부 표기는 쓰지 말고 해요체 대화체로 쓰고, 마지막에 특정 행동을 전제하지 않는 중립 확인 꼬리질문 1개를 붙여 줘. 이번 응답에는 [DRAW] 마커를 쓰지 마.';
+      + '\n\n[요청] 위 웨이트 3장(원인·현재·결과)과 화선 1장(조언), 총 4장을 본 질문의 맥락에 맞춰 하나의 흐름으로 엮어 리딩해 줘. 판정이 필요한 질문(연락·재회·선택·행동 여부)이면 조건 확인으로 미루지 말고 첫 문장에서 방향을 또렷한 한 줄로 직답해(예: 당장은 안 오는 쪽이에요 / 먼저 올 가능성이 높아요 / 지금 흐름으론 재회가 어려운 쪽이에요 / 지금은 남는 쪽에 가까워요 / 지금 먼저 보내도 돼요. 절대·전혀·100% 같은 영구 단정만 피하고 당장은·지금 흐름에서는·~할 여지는 있지만 정도로 현실 변수는 한 끗 열어 둬). 이어서 상대가 있으면 상대 성향(특히 코트 카드·주도 수트로 기본 성향·행동 패턴) → 그런 심리 → 실제 행동 예측 → 연락·재회 판정 순서로 이어 가고, 결론을 뜬금없이 던지지 말고 이 흐름으로 설득력을 만들어. 카드 고유 의미와 수트 경계를 먼저 지켜(완드=충동·행동·속도, 컵=감정·통제·여운, 소드=사고·판단·차단, 펜타클=실속·돈·현실 유지) 계산·회피 시선으로 카드 뜻을 덮지 말고, 각 카드의 핵심·현실·부정 중 이 질문과 앞뒤 흐름에 맞는 면만 골라 써. 웨이트 3장에 코트 카드(시종·기사·여왕·왕)나 인물·성향이 뚜렷한 카드가 있으면 그냥 지나치지 말고 카드 이름을 짧게 걸어 그 인물의 기질·성향(\"원래 이런 사람인가 봐요\")을 먼저 최소 1줄 자연스럽게 짚은 뒤 심리 → 행동 → 판정으로 이어 가. 자립·여유처럼 한쪽 면만 보이는 카드도 채워지지 않는 아쉬움이나 외로움으로 다른 곳에 눈을 돌릴 여지 같은 빈틈·변수를, 사전처럼 나열하지 말고 질문 흐름에 맞게 1줄 열어 둬. 카드 사이에 반대 방향 신호가 있으면 선후·조건 한 줄로 반드시 정리해. 특히 지금 막힘·보류·잠수·차단 카드 뒤에 행동·속도·변화 카드(완드·기사·전차·심판 등)가 이어지면 \"지금 당장은 어렵지만, ~한 조건/계기를 지난 뒤에야 ~할 여지가 있어요\"처럼 결론과 전환 조건을 한 줄로 또렷하게 못 박아. 화선 1장(조언)은 상대 상태 설명이 아니라 내담자가 지금 취할 태도·행동으로 직접 연결해. 화선 카드 이름은 1번 툭 걸고 질문과 맞물린 행동 조언으로 반드시 한 단락을 채워(이름만 대고 흘려보내지 마). 화선 조언은 앞에서 내린 웨이트 판정과 같은 방향 안에서만 해석해(조언-판정 충돌 절대 금지): 판정이 부정·보류·마음 거둠 쪽이면 조언도 기다림의 기준·내 생활 유지·선 긋기·상대 움직임 관망으로, 긍정·진행 쪽이면 그 방향의 실제 행동으로 잇고, 주체와 행동(먼저 접촉 vs 기다리며 지켜보기)을 모호하게 섞지 마. 카드마다 따로 놀지 말고 성향(코트/인물 안 넘김) → 그런 심리 → 실제 행동 → 전환 조건 → 판정과 같은 방향의 화선 조언 한 단락 → 중립 꼬리질문 순서로 7~9문장으로 연결해. 조언 후보 라벨이 있으면 자기 판정과 맞는 쪽만 써. 라벨 없는 조언 후보는 그 카드 자체의 조언이니, 웨이트 판정 방향과 어긋나면 명령문을 그대로 따르지 말고 카드 키워드만 판정 방향으로 번역해 써. 시기는 물었을 때만 말해. 「머지않아·곧·조만간」 같은 시기 표현도 묻지 않았으면 쓰지 마. 그림·색·소품은 해석하지 말고 카드 본래 의미로만 읽어. 질문이 이직·금전·선택(양쪽 비교)이면 내담자가 적은 조건(수습 3개월·생활비·연봉 인상률·야근 등)을 과장하거나 왜곡하지 말고(예: 수습 3개월을 무소득처럼 겁주지 말 것), 양쪽 조건(새 곳의 계약·급여·평가 기준 vs 현 직장의 야근·피로·안정성 등)을 현실적으로 나란히 비교해 "움직일 기준 / 멈출 기준"을 숫자·조건으로 분명히 한 줄 짚어 줘. 질문이 \"먼저 연락해도 될까\"처럼 행동 여부를 묻는 것이면 해석 끝에 실제 행동 방향(지금 먼저 보내도 되는지, 며칠 기다리는 게 나은지, 가벼운 안부 정도만 할지)을 분명히 짚어. 카드 이름은 꼭 필요한 자리에서만 1~2번 짧게 앵커로 쓰고(예: \"소드 10이 나와서 이렇게 보이시네요, 자존감이 상당히 낮아 보이는데\"처럼 카드 이름만 툭 걸고 바로 현실 심리로 이어 가; 카드 사전 설명·줄줄이 나열 금지), 자리 이름과 판정 단어 같은 내부 표기는 쓰지 말고 해요체 대화체로 쓰고, 마지막에 특정 행동을 전제하지 않는 중립 확인 꼬리질문 1개를 물음표(?)로 끝내서 붙여 줘. 이번 응답에는 [DRAW] 마커를 쓰지 마.';
   }
 
   function finishDraw(drawer, picked, draw){
@@ -1532,7 +1580,7 @@
     var hd = res[1] || {};
     waiteCards = (cd.cards || []).filter(function(c){ return c.available !== false; });
     hwaseonCards = (hd.cards || []).filter(function(c){ return c.available !== false; });
-    if (hd.back) hwaseonBack = hd.back + '?v=19';
+    if (hd.back) hwaseonBack = hd.back + '?v=20';
     /* 뒷면 이미지를 미리 메모리에 올려 뽑기 화면이 바로 그려지게 한다 */
     try { var pb1 = new Image(); pb1.src = waiteBack; var pb2 = new Image(); pb2.src = hwaseonBack; } catch(e){}
     newChat();
