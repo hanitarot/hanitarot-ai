@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=35">
+<meta name="app-version" content="v=36">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -857,7 +857,7 @@
     /* 마지막 줄이 질문형으로 끝나면 물음표를 붙인다 */
     var _lines = s.split('\n');
     var _last = _lines[_lines.length - 1] || '';
-    if (/(나요|까요|가요|인가요|은가요)$/.test(_last.trim()) || (/(어느|어디|언제|몇|무엇)/.test(_last) && /(예요|이에요|쪽이에요)$/.test(_last.trim())) || /쪽이에요,?\s*아니면/.test(_last)) _lines[_lines.length - 1] = _last.trim() + '?';
+    if (/(나요|까요|가요|인가요|은가요)$/.test(_last.trim()) || (/(어느|어디|언제|몇|무엇)/.test(_last) && /(예요|이에요|쪽이에요)$/.test(_last.trim())) || /쪽이에요,?\s*아니면/.test(_last) || /쪽이에요,.*쪽이에요$/.test(_last.trim())) _lines[_lines.length - 1] = _last.trim() + '?';
     return _lines.join('\n');
   }
 
@@ -1069,7 +1069,7 @@
       var last = lines[lines.length - 1] || '';
       /* 부정문(건네지 말고/다가가지 마라)은 충돌이 아니다. 권유형만 잡는다 */
       var affirmative = text.split(/[\n,]/).filter(function(cl){
-        return !/(말고|하지 마|하지 않|않는 게|않아야|접고|끊고|역효과|닫기|굳게|부담만|뜻이 아니)/.test(cl);
+        return !/(말고|하지 마|하지 않|않는 게|않아야|접고|끊고|역효과|닫기|굳게|부담만|뜻이 아니|게 아니라|이 아니라|가 아니라)/.test(cl);
       }).join('\n');
       if (/(낮아요|어렵|안 오는|닫혀|안 와요|어려운 쪽)/.test(first) && /(먼저 연락(해|하|을 해|하세요|해도|하는 게)|안부를 건네(세요|는 게|도 돼|보세요)|꾸준히 건네|다가가(세요|는 게|보세요)|먼저 안부(를|부터)?\s*(건네|보내))/.test(affirmative))
         fails.push('조언-판정 충돌이다. 부정 판정 뒤에 먼저 연락/안부 건네기를 권하지 말고, 판정과 같은 방향의 행동(기다림의 기준·내 생활 유지·선 긋기·관망)으로 바꿔 써라');
