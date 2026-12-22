@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=34">
+<meta name="app-version" content="v=35">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -1075,7 +1075,7 @@
         fails.push('조언-판정 충돌이다. 부정 판정 뒤에 먼저 연락/안부 건네기를 권하지 말고, 판정과 같은 방향의 행동(기다림의 기준·내 생활 유지·선 긋기·관망)으로 바꿔 써라');
       if (state.lastHwaseonName && text.indexOf(state.lastHwaseonName) < 0)
         fails.push('[soft] 화선 조언 카드 이름(' + state.lastHwaseonName + ')을 1번 걸고 조언 한 단락을 채워라');
-      if (/(먼저 연락이 올 가능성|연락이 올 가능성이 높|먼저 올 가능성이 높)/.test(first) && /(먼저 (가벼운 )?안부|먼저 다가가|먼저 연락(해|하|을 해|하세요|해도|하는 게|을 건넬)|안부를 건네|툭 건네|가볍게 던져|던져보는|다가가(세요|는 게|보세요))/.test(affirmative))
+      if (/(먼저 연락이 올 가능성이 높|연락이 올 가능성이 높|먼저 올 가능성이 높)/.test(first) && /(먼저 (가벼운 )?안부|먼저 다가가|먼저 연락(해|하|을 해|하세요|해도|하는 게|을 건넬)|안부를 건네|툭 건네|가볍게 던져|던져보는|다가가(세요|는 게|보세요))/.test(affirmative))
         fails.push('판정 주체와 조언 주체가 섞였다. 상대가 먼저 온다는 판정이면 조언은 받는 쪽 기준(왔을 때 어떻게 받을지, 안 오면 어디서 멈출지)으로 쓰고 먼저 다가가는 조언을 빼라');
       if (last.indexOf('?') < 0) fails.push('마지막 꼬리질문은 물음표(?)로 끝나는 질문 문장으로 써라. 선택지만 나열하고 끝내지 마라');
       if (/(다그친 적|몰아붙인 적|집착한 적)/.test(last)) fails.push('[soft] 꼬리질문이 전제형이다. 조언 실행을 정하는 질문으로 바꿔라');
