@@ -70,5 +70,7 @@ AI는 응답 마지막 줄에 `[DRAW:waite:3:원인,현재,결과]` / `[DRAW:hwa
 - Gemini 호출은 기존 Google Apps Script 프록시를 재사용한다. API 키는 저장소에 두지 않는다. (프록시 모델은 `gemini-3.5-flash-lite` 유지 — v=18은 프롬프트 보강)
 - **엽전(v=42)**: 잔액·차감은 Supabase `profiles.coin_balance`가 유일한 기준이고, 리딩을 전달하는 순간 `spend_coin` RPC(`?v=42`)가 서버에서 1개를 뺀다. 브라우저 localStorage 테스트 잔액·임시 충전 버튼은 제거됐다.
 - **비로그인 무료 1회(v=42)**: Supabase `free_trial_gate` RPC가 `guest_token` + SHA-256(IP+솔트) 해시로 서버에서 기록·차단한다. 같은 token 1회, 같은 IP 24시간 2회 상한. `free_trial_usage` 원문 IP는 저장하지 않는다.
+- **말투·검사기 개편(v=43)**: `SYSTEM_PROMPT` 카드별 완성 예시문 삭제→형식 골격+재사용 금지 목록, 카드 이름 전체 2회(웨이트 1·화선 1) 제한·`○○가 나와서/나왔으니` 틀 금지, 첫 줄 공감 `~겠어요` 공식 금지, 추상어·번역체 금지어 확장, 이직 미언급 조건 지어내기 금지·숫자 산수, 코트 카드 사람 중심 깊이 읽기(2장 역할 분리), 판정-본문/화선 충돌 금지, 후속 턴 새 구체성 의무·재인용 금지. `cleanAIText` `?` 보정 확장(`세요/시겠어요/는지/을지/인지`), 물음표 누락 soft화(유료 리딩 미전달 방지), 리트라이 지시 번들/꼬리질문/뽑기안내 분기, `validateReading` 실제 카드명 기준 반복 검사·예시문 18자 복붙 검사·부정 비교(`~기보다`) 오탐 수정, `riskKind` `기다리고 있` 오탐 제거, `detectDomains` `다른 사람/제3자` 보완.
+- **화선 데이터(v=43)**: `hwaseon.json`을 체험판 `hani-tarot-pick` 최신 `2026-12-23h`와 동기화(구조 동일, 씨앗 `guide_no`·bizGuide 등 문구 최신화).
 - 로그인은 Supabase Auth 구글(`google`) + 카카오 OIDC(`custom:kakao`)다. `privacy.html` · `terms.html` 유지.
 - 결제(PG)는 아직 연결되지 않았다. 충전 모달은 "결제 준비 중" 안내만 띄운다. (다음 단계: 포트원 V2 결제 검증 → `grant_coins` 또는 1회 리딩 이용권 발급)
