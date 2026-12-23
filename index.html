@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=45">
+<meta name="app-version" content="v=46">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -51,22 +51,24 @@
     position:relative;max-width:480px;margin:0 auto;
     height:100vh;height:100dvh;display:flex;flex-direction:column;
     background:
-      radial-gradient(ellipse 90% 42% at 88% -6%, rgba(232,223,201,.10), rgba(232,223,201,0) 62%),
-      radial-gradient(ellipse 120% 55% at -20% 108%, rgba(120,128,145,.13), rgba(120,128,145,0) 60%),
-      radial-gradient(ellipse 80% 38% at 112% 72%, rgba(212,91,91,.045), rgba(212,91,91,0) 65%),
-      linear-gradient(178deg,#17181B 0%,#141416 38%,#101013 100%);
+      radial-gradient(ellipse 95% 46% at 90% -4%, rgba(232,223,201,.26), rgba(232,223,201,0) 64%),
+      radial-gradient(ellipse 125% 60% at -18% 106%, rgba(140,150,170,.30), rgba(140,150,170,0) 62%),
+      radial-gradient(ellipse 85% 42% at 112% 74%, rgba(212,91,91,.13), rgba(212,91,91,0) 66%),
+      linear-gradient(178deg,#1D1E22 0%,#17181B 38%,#111114 100%);
     overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55);
   }
-  /* 수묵 달: 오른쪽 위 은은한 초승달 + 먹 번짐. 글자 뒤에서만 옅게 */
+  /* 실제 로고(logo-mark.png)를 수묵 흩날림처럼 배경에 깐다. 글자 가독성은 투명도로 유지 */
   .app::before{
-    content:"";position:absolute;top:54px;right:-34px;width:150px;height:150px;border-radius:50%;
-    box-shadow:-26px 10px 0 0 rgba(232,223,201,.075);
-    transform:rotate(-18deg);pointer-events:none;z-index:0;
+    content:"";position:absolute;top:36px;right:-96px;width:330px;height:330px;
+    background:url("logo-mark.png") center/contain no-repeat;
+    opacity:.34;transform:rotate(-14deg);filter:blur(.4px);
+    pointer-events:none;z-index:0;
   }
   .app::after{
-    content:"";position:absolute;left:-70px;bottom:-90px;width:320px;height:220px;border-radius:50%;
-    background:radial-gradient(ellipse at center, rgba(150,158,175,.10), rgba(150,158,175,0) 68%);
-    filter:blur(6px);pointer-events:none;z-index:0;
+    content:"";position:absolute;left:-118px;bottom:-72px;width:300px;height:300px;
+    background:url("logo-mark.png") center/contain no-repeat;
+    opacity:.17;transform:rotate(128deg) scaleX(-1);filter:blur(1.2px);
+    pointer-events:none;z-index:0;
   }
   .topbar,.chat,.composer,.footer{position:relative;z-index:1}
 
@@ -79,7 +81,7 @@
     z-index:5;
   }
   .brand{display:flex;align-items:center;gap:9px;min-width:0}
-  .brand img{width:26px;height:26px;object-fit:contain;flex:0 0 26px;display:block}
+  .brand img{width:34px;height:34px;object-fit:contain;flex:0 0 34px;display:block}
   .brand .bt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
   .brand .bn{font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
   .brand .bs{font-size:11px;color:var(--text-mute);letter-spacing:-.01em;white-space:nowrap;margin-top:1px}
