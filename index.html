@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=49">
+<meta name="app-version" content="v=52">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -844,6 +844,7 @@
 
   var waiteCards = [];
   var hwaseonCards = [];
+  var hwaseonPrinciples = [];
   var waiteBack = 'cards/back.jpg?v=24';
   var hwaseonBack = 'hwaseon/back.jpg?v=24';
   var contents = [];
@@ -2284,14 +2285,14 @@
   function hwaseonLine(c, label, domains){
     var line = '- ' + label + ': ' + c.num + '번 ' + c.name;
     if (c.keyword) line += ' | 핵심: ' + c.keyword;
-    if (c.meaning) line += ' | 의미: ' + c.meaning;
+    if (c.meaning) line += ' | 원리: ' + c.meaning;
     if (c.light) line += ' | 빛: ' + c.light;
     if (c.shadow) line += ' | 그림자: ' + c.shadow;
     if (c.guide && c.guide_no){
       line += ' | [판정이 긍정·진행일 때만] ' + c.guide;
       line += ' | [판정이 부정·보류일 때만] ' + c.guide_no;
     } else if (c.guide){
-      line += ' | [조언 후보] ' + c.guide;
+      line += ' | [조언] ' + c.guide;
     }
     var domain = domains && domains[0];
     if ((domain === '금전' || domain === '직장/일') && c.bizGuide){
@@ -2305,12 +2306,25 @@
       }
     }
     if (c.warn) line += ' | 주의: ' + c.warn;
-    if (c.checks) line += ' | 확인: ' + c.checks;
+    if (c.checks) line += ' | 오독 방지: ' + c.checks;
     if (c.verdict) line += ' | [내부 지침] 판정: ' + c.verdict + (c.grade ? '(' + c.grade + ')' : '');
     (domains || []).forEach(function(dm){
       var rd = (c.reads || []).filter(function(r){ return r.k === dm; })[0];
       if (rd && rd.t) line += ' | 상황별 해석(' + dm + '): ' + rd.t;
     });
+    /* 범용 영역(연애·일·돈·선택·가족·상태) — 질문 영역에 맞는 줄만 원리 대입 재료로 넘긴다 */
+    if (c.universal){
+      var uniMap = { '연락':'love', '재회':'love', '속마음':'love', '새로운 연애':'love', '연애 중':'love', '금전':'money', '직장/일':'work' };
+      var uniKeys = [];
+      (domains || []).forEach(function(dm){ if (uniMap[dm] && uniKeys.indexOf(uniMap[dm]) < 0) uniKeys.push(uniMap[dm]); });
+      var q = (state.userTexts || []).join(' ');
+      if (/가족|부모|엄마|아빠|형제|자매|집안/.test(q) && uniKeys.indexOf('family') < 0) uniKeys.push('family');
+      if (/선택|갈림|둘\s*중|어느\s*쪽|이사|진로|이동/.test(q) && uniKeys.indexOf('choice') < 0) uniKeys.push('choice');
+      if (/내\s*상태|컨디션|몸\s*상태|마음\s*상태/.test(q) && uniKeys.indexOf('state') < 0) uniKeys.push('state');
+      if (!uniKeys.length) uniKeys.push('choice');
+      var uniLabel = { love:'연애', work:'일', money:'돈', choice:'선택', family:'가족', state:'상태' };
+      uniKeys.forEach(function(k){ if (c.universal[k]) line += ' | 범용(' + uniLabel[k] + '): ' + c.universal[k]; });
+    }
     return line;
   }
 
@@ -2326,12 +2340,19 @@
     return head + lines + '\n\n' + req;
   }
 
+  function hwaseonPrinciplesLine(){
+    if (!hwaseonPrinciples.length) return '';
+    /* 원칙 5의 해요체 지시는 이 페이지 반말 규칙과 충돌해 반말·판정 배지 숨김으로 바꿔 넣는다 */
+    var parts = hwaseonPrinciples.filter(function(_, i){ return i !== 4; });
+    parts.push('판정 배지나 YES·조건부·NO 확정 단정 문구를 겉으로 드러내지 말고, 결과와 조건의 차이만 말해라. 말투는 이 페이지 규칙대로 반말을 유지해라');
+    return '\n[화선 범용 해석 원칙]\n- ' + parts.join('\n- ') + '\n';
+  }
   function buildHwaseonMessage(picked, labels, kind){
     var domains = detectDomains();
     var lines = picked.map(function(c, i){ return hwaseonLine(c, labels[i], domains); }).join('\n');
     var head = '[뽑힌 카드]\n[덱] 보조덱 · 화선 오라클 50\n';
     var req = '[요청] 화선 1장을 앞 판정과 같은 방향의 행동 조언으로 3~5문장 얹어 줘. 씨앗 부정 흐름은 현실·우선순위, 신문고는 사연 꺼내 알리는 결, 투호는 겨냥해 명중. 카드명 1번, 마커 금지.';
-    return head + lines + '\n\n' + req;
+    return head + lines + hwaseonPrinciplesLine() + '\n' + req;
   }
 
   function buildBundle4Message(wPicked, wLabels, hPicked, hLabels){
@@ -2339,8 +2360,8 @@
     var wLines = wPicked.map(function(c, i){ return waiteCardLine(c, wLabels[i]); }).join('\n');
     var hLines = hPicked.map(function(c, i){ return hwaseonLine(c, hLabels[i], domains); }).join('\n');
     return '[뽑힌 카드]\n[본덱] 시그니처 웨이트 78 (정방향만)\n' + wLines
-      + '\n\n[보조덱] 화선 오라클 50\n' + hLines
-      + '\n\n[요청] 4장을 한 흐름으로 6~9문장 리딩해 줘. 첫 줄 판정 직답에 공감 장면 한 줄 붙이고, 질문 범위만 본다(속마음이면 속마음만, 연락·재회는 끝 유도에서만). 코트면 성향·역할 한 줄, 반대 신호는 조건 한 줄, 화선은 판정과 같은 방향의 내담자 행동으로. 씨앗 부정 흐름은 현실·우선순위, 신문고는 사연 꺼내 알리는 결, 투호는 겨냥해 명중. 카드명 총 2번까지, 재인용·추상어 금지. 마지막 1~2줄은 상대 마음 받고 본인 마음 건드리는 질문으로 잇고, 속마음이면 연락 궁금하면 이어서 볼까로 넘겨라. 마커 금지.';
+      + '\n\n[보조덱] 화선 오라클 50\n' + hLines + hwaseonPrinciplesLine()
+      + '\n[요청] 4장을 한 흐름으로 6~9문장 리딩해 줘. 첫 줄 판정 직답에 공감 장면 한 줄 붙이고, 질문 범위만 본다(속마음이면 속마음만, 연락·재회는 끝 유도에서만). 코트면 성향·역할 한 줄, 반대 신호는 조건 한 줄, 화선은 판정과 같은 방향의 내담자 행동으로. 씨앗 부정 흐름은 현실·우선순위, 신문고는 사연 꺼내 알리는 결, 투호는 겨냥해 명중. 카드명 총 2번까지, 재인용·추상어 금지. 마지막 1~2줄은 상대 마음 받고 본인 마음 건드리는 질문으로 잇고, 속마음이면 연락 궁금하면 이어서 볼까로 넘겨라. 마커 금지.';
   }
 
   function finishDraw(drawer, picked, draw){
@@ -2424,6 +2445,7 @@
     var hd = res[1] || {};
     waiteCards = (cd.cards || []).filter(function(c){ return c.available !== false; });
     hwaseonCards = (hd.cards || []).filter(function(c){ return c.available !== false; });
+    hwaseonPrinciples = hd.universalPrinciples || [];
     if (hd.back) hwaseonBack = hd.back + '?v=24';
     /* 뒷면 이미지를 미리 메모리에 올려 뽑기 화면이 바로 그려지게 한다 */
     try { var pb1 = new Image(); pb1.src = waiteBack; var pb2 = new Image(); pb2.src = hwaseonBack; } catch(e){}
