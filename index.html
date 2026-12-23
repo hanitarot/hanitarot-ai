@@ -1578,7 +1578,7 @@
   function validateReading(raw){
     var text = cleanAIText(String(raw || '').replace(/\[\s*DRAW[^\]]*\]/gi, ''));
     var fails = [];
-    if (/전혀|절대|100%|반드시|가능성은 없어요/.test(text)) fails.push('단정 표현(전혀/절대/100%/반드시)을 빼고 지금 흐름에서는/당장은 같은 여지로 바꿔 써라');
+    if (/전혀|절대(?!적)|100%|반드시|가능성은 없어요/.test(text)) fails.push('단정 표현(전혀/절대/100%/반드시)을 빼고 지금 흐름에서는/당장은 같은 여지로 바꿔 써라');
     if (/(판정|조건부|치명타|등급)|\bYES\b|\bNO\b|(원인|결과|조언) 자리|현재 자리(?:에서는|에서도|에서(?!도|는)|에는|에도|에(?!서|는|도)|로는|로도|로(?!는|도)|가|는)(?!\s*(?:의\s*)?(?:만족|머물|머무|있|일하|일해|일이|일을|일도|일은|근무|지내|안주|안정|불만|답답|버티|버틸|지키|지켜|지킬|유지|옮기|옮겨|옮길|떠나|떠날|남아|남는|남을|남기|챙기|챙겨|챙길|계속|나아|뛰어|성과|보상|잘|좋|괜찮|편하|편해|편할|집중|얻|느끼|보장|인정|발전|기회|선택|여유|요구|부담|책임|안도|자유|돈|월급|연봉|조건|복지|분위기|업무|관계|성장|경력|처우|대우|워라밸|칼퇴|야근|상사|동료|회사|직장|익숙|적응|대한|관한|맞|어울))|현재 자리\s*카드/.test(text)) fails.push('내부 용어(판정/조건부/YES/NO/등급)를 내담자에게 말하지 마라');
     if (/지금 흐름만 보면/.test(text)) fails.push('"지금 흐름만 보면"을 쓰지 마라. 바로 방향을 말해라');
     if (/(앞서|앞에서|아까)[^\n]{0,30}(나온|나왔|나오는|본\s|본것|본 것|보았|말한|이야기한|카드라서|말씀드렸듯이)/.test(text)) fails.push('앞 카드·앞 리딩을 재인용하지 마라(예: 앞서 나온 소드 여왕…, 앞서 본 컵 왕…). 새 질문에서 달라지는 결론·행동만 말해라');
@@ -1655,6 +1655,7 @@
       try {
         var nudged = false;
         var regenerated = false;
+        var firstOk = null;
         for (var i = 0; i < 4; i++){
           var typing = addTyping();
           var raw;
@@ -1664,6 +1665,8 @@
             var fails = validateReading(raw);
             if (fails.length && !regenerated){
               regenerated = true;
+              /* v43: 1차 답이 하드 검사는 통과했으면 보관 — 재시도가 하드 실패해도 유료 리딩을 버리지 않는다 */
+              if (!fails.some(function(f){ return f.indexOf('[soft]') !== 0; })) firstOk = raw;
               contents.push({ role: 'model', parts: [{ text: raw }] });
               /* v43: 번들·꼬리질문·뽑기 안내를 분기 — 꼬리질문에 7~9문장을 강제하지 않는다 */
               var retryStruct;
@@ -1674,7 +1677,14 @@
               continue;
             }
             var hardFails = fails.filter(function(f){ return f.indexOf('[soft]') !== 0; });
-            if (hardFails.length) throw new Error('출력 검사 실패: ' + hardFails.join(' / '));
+            if (hardFails.length){
+              if (firstOk){
+                contents.splice(contents.length - 2, 2);
+                raw = firstOk;
+              } else {
+                throw new Error('출력 검사 실패: ' + hardFails.join(' / '));
+              }
+            }
             /* 소프트 실패(줄 수·꼬리질문 형식 등)만 남으면 유료 리딩을 버리지 않고 전달한다 */
           }
           /* v42: 엽전 차감(로그인=spend_coin RPC · 게스트=free_trial_gate consume)은 리딩을 전달하는 이 순간 서버에서 처리한다.
