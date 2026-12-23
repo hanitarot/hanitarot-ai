@@ -863,7 +863,7 @@
       var m = userMeta();
       var p = auth.profile || {};
       var nm = displayName();
-      var av = p.avatar_url || m.avatar_url;
+      var av = String(p.avatar_url || m.avatar_url || '').replace(/^http:\/\//, 'https://');
       authBtnEl.className = 'auth-btn logged' + (coins <= 0 ? ' empty' : '');
       authBtnEl.setAttribute('aria-label', nm + ' 프로필 메뉴');
       authBtnEl.innerHTML = '<span class="pb-av">' + (av ? '<img src="' + esc(av) + '" alt="" onerror="this.remove()">' : esc(String(nm).slice(0,1))) + '</span>'
@@ -874,7 +874,8 @@
       var pmName = document.getElementById('pmName');
       var pmSub = document.getElementById('pmSub');
       if (pmName) pmName.textContent = nm;
-      if (pmSub) pmSub.textContent = '엽전 ' + coins + '개' + (p.provider ? ' · ' + p.provider + ' 로그인' : '');
+      var provLabel = p.provider === 'custom:kakao' ? '카카오' : (p.provider === 'google' ? '구글' : (p.provider || ''));
+      if (pmSub) pmSub.textContent = '엽전 ' + coins + '개' + (provLabel ? ' · ' + provLabel + ' 로그인' : '');
     } else {
       authBtnEl.className = 'auth-btn';
       authBtnEl.setAttribute('aria-label', '로그인');
