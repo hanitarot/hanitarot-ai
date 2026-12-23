@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=41">
+<meta name="app-version" content="v=42">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -349,6 +349,7 @@
     font-size:12.5px;line-height:1.55;color:#E6C98A;
   }
   .test-label{font-size:11px;font-weight:600;color:var(--text-faint);letter-spacing:.01em;margin:2px 0 6px}
+  .charge-note{margin:0 0 12px;font-size:12px;line-height:1.55;color:var(--text-mute);text-align:center}
   .modal-wide{max-width:420px}
   .hist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
   .hist-head h3{margin:0}
@@ -418,7 +419,7 @@
     <a href="privacy.html">개인정보처리방침</a>
     <a href="terms.html">이용약관</a>
     <a href="https://hanitarot.github.io/hani-tarot-pick/" target="_blank" rel="noopener">무료 체험판</a>
-    <span class="ver" id="verTag">v41</span>
+    <span class="ver" id="verTag">v42</span>
   </footer>
 </div>
 
@@ -426,13 +427,8 @@
   <div class="modal">
     <h3 id="chargeTitle">엽전 충전</h3>
     <p id="chargeDesc">카드 리딩이나 꼬리질문 1회당 엽전 1개(1,500원)가 사용돼요<br>현재 잔액: <strong id="modalCoins">0개</strong></p>
-    <p class="charge-soon">충전 결제는 아직 준비 중이에요<br>곧 카드·카카오페이 결제로 엽전을 충전할 수 있어요</p>
-    <div class="test-label">테스트용 임시 충전</div>
-    <div class="modal-grid">
-      <button class="m-btn" type="button" data-add="1">+1개</button>
-      <button class="m-btn" type="button" data-add="5">+5개</button>
-      <button class="m-btn full" type="button" id="zeroBtn">0개로 비우기</button>
-    </div>
+    <p class="charge-soon">충전 결제는 아직 준비 중이에요<br>곧 카드·카카오페이로 엽전을 충전할 수 있어요</p>
+    <p class="charge-note">엽전은 서버에 저장돼요 로그인한 어느 기기에서나 같은 잔액으로 상담할 수 있어요</p>
     <button class="m-close" type="button" id="closeCharge">닫기</button>
   </div>
 </div>
@@ -468,7 +464,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script>
-/* hanitarot-ai ?v=41 — 카카오 로그인을 Supabase custom OIDC(custom:kakao)로 전환: account_email 없이 openid·profile_nickname·profile_image만 요청 */
+/* hanitarot-ai ?v=42 — 서버 엽전 차감(spend_coin RPC) + 비로그인 무료 1회 서버 게이트(free_trial_gate RPC). 카카오 로그인은 custom OIDC(custom:kakao) 유지 */
 (function(){
   'use strict';
 
@@ -794,7 +790,26 @@
 
   var auth = { ready:false, user:null, profile:null };
   var GUEST_KEY = 'hani_guest_free_v40';
+  var GUEST_TOKEN_KEY = 'hani_guest_token_v42';
   var COINS_KEY_PREFIX = 'hani_coins_u_';
+
+  /* 비로그인 기기 식별 토큰 — 서버 free_trial_gate가 guest_token 기준으로 무료 체험을 기록한다 */
+  function guestToken(){
+    try {
+      var t = localStorage.getItem(GUEST_TOKEN_KEY);
+      if (t && /^[A-Za-z0-9_-]{8,128}$/.test(t)) return t;
+      var nt = '';
+      if (window.crypto && window.crypto.randomUUID) nt = window.crypto.randomUUID();
+      else if (window.crypto && window.crypto.getRandomValues){
+        var b = new Uint8Array(16); window.crypto.getRandomValues(b);
+        nt = Array.prototype.map.call(b, function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+      } else {
+        nt = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+      }
+      localStorage.setItem(GUEST_TOKEN_KEY, nt);
+      return nt;
+    } catch(e){ return 'guest-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+  }
 
   function isLoggedIn(){ return !!(auth && auth.user); }
   function userCoinsKey(){ return COINS_KEY_PREFIX + (auth.user ? auth.user.id : 'guest'); }
@@ -842,9 +857,8 @@
 
   function saveCoins(){
     try {
-      if (isLoggedIn()){
-        localStorage.setItem(userCoinsKey(), String(coins));
-      } else {
+      /* 로그인 사용자 잔액은 서버(profiles.coin_balance)가 유일한 기준이다 — localStorage에 쓰지 않는다 */
+      if (!isLoggedIn()){
         if (coins <= 0) localStorage.setItem(GUEST_KEY, '0'); else localStorage.removeItem(GUEST_KEY);
       }
     } catch(e){}
@@ -967,11 +981,8 @@
       var p = (res && res.data) ? res.data : null;
       auth.profile = p || { display_name: m.display_name, coin_balance: 0, avatar_url: m.avatar_url, provider: m.provider };
       var db = Number(auth.profile.coin_balance) || 0;
-      var sv = null;
-      try { sv = localStorage.getItem(userCoinsKey()); } catch(e){}
-      if (sv !== null && !isNaN(parseInt(sv, 10))) coins = Math.max(parseInt(sv, 10), db);
-      else coins = db;
-      try { localStorage.setItem(userCoinsKey(), String(coins)); } catch(e){}
+      coins = db;
+      try { localStorage.removeItem(userCoinsKey()); } catch(e){}
       updateCoinUI();
       /* 비로그인으로 보던 리딩이 있으면 로그인과 동시에 내 기록에 저장 */
       if (state && state.phase === 'complete' && !state.readingId && state.savedMsgs && state.savedMsgs.length) persistReading();
@@ -980,7 +991,6 @@
       if (!auth.user || auth.user.id !== user.id) return;
       auth.profile = { display_name: m.display_name, coin_balance: 0, avatar_url: m.avatar_url, provider: m.provider };
       coins = 0;
-      try { var sv2 = localStorage.getItem(userCoinsKey()); if (sv2 !== null) coins = Math.max(0, parseInt(sv2, 10) || 0); } catch(e){}
       updateCoinUI();
     });
   }
@@ -1113,6 +1123,60 @@
   }
   function closeChargeModal(){ chargeModalEl.classList.remove('open'); }
 
+  /* ── 서버 엽전 차감 · 비로그인 무료 1회 서버 게이트 (v42 · Supabase RPC) ── */
+  function parseRpcData(res){
+    if (res && res.error) throw res.error;
+    var d = res && res.data;
+    if (typeof d === 'string'){ try { d = JSON.parse(d); } catch(e){} }
+    return d || {};
+  }
+  /* 리딩을 실제로 전달하는 순간 서버에서 엽전 1개를 뺄다. 성공하면 coins를 서버 잔액(balance_after)으로 맞춘다. */
+  function rpcRecordCharge(){
+    if (!sb) return Promise.reject(new Error('NOT_AUTHENTICATED'));
+    return sb.rpc('spend_coin', {
+      p_reading_id: state.readingId || null,
+      p_reason: (state.readingFor === 'bundle4' ? 'tarot_reading' : 'tail_question')
+    }).then(parseRpcData).then(function(d){
+      if (!d.ok) throw new Error('SPEND_FAILED');
+      coins = Number(d.balance_after) || 0;
+      if (auth.profile) auth.profile.coin_balance = coins;
+      state.pendingCharge = 0;
+      updateCoinUI();
+      return d;
+    });
+  }
+  function rpcFreeTrialGate(action){
+    if (!sb) return Promise.reject(new Error('GATE_UNAVAILABLE'));
+    return sb.rpc('free_trial_gate', { p_guest_token: guestToken(), p_action: action }).then(parseRpcData);
+  }
+  /* 유료 턴 전달 직전 정산: 로그인=spend_coin RPC · 게스트=free_trial_gate consume */
+  function settleChargeClient(){
+    if (isLoggedIn()) return rpcRecordCharge();
+    return rpcFreeTrialGate('consume').then(function(d){
+      if (!d || !d.ok || !d.allowed){
+        var e = new Error((d && d.code) || 'FREE_TRIAL_USED');
+        e.gateCode = (d && d.code) || 'FREE_TRIAL_USED';
+        throw e;
+      }
+      state.pendingCharge = 0;
+      updateCoinUI();
+      return d;
+    });
+  }
+  /* 실패한 유료 턴을 '다시 시도'할 때 차감 예정 상태를 다시 세운다 (차감 없는 재시도 방지) */
+  function rearmChargeIfNeeded(){
+    var chargedTurn = (state.readingFor === 'bundle4' || state.phase === 'complete');
+    if (!chargedTurn) return true;
+    if (state.pendingCharge > 0) return true;
+    if (coins <= 0){
+      if (!isLoggedIn()) showLoginModal('tail'); else showNeedCharge();
+      return false;
+    }
+    state.pendingCharge = 1;
+    if (!isLoggedIn()){ coins -= 1; saveCoins(); } else updateCoinUI();
+    return true;
+  }
+
   /* ── events ── */
   authBtnEl.addEventListener('click', function(e){
     e.stopPropagation();
@@ -1140,19 +1204,7 @@
   chargeModalEl.addEventListener('click', function(e){
     if (e.target === chargeModalEl) closeChargeModal();
   });
-  chargeModalEl.querySelectorAll('[data-add]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      coins += parseInt(btn.getAttribute('data-add'), 10) || 1;
-      saveCoins();
-      closeChargeModal();
-      resumePendingBundle();
-    });
-  });
-  document.getElementById('zeroBtn').addEventListener('click', function(){
-    coins = 0;
-    saveCoins();
-    closeChargeModal();
-  });
+  /* v42: 로컬 테스트용 임시 충전 버튼 제거 — 엽전은 서버(profiles.coin_balance) 기준으로만 변동한다 */
 
   document.getElementById('closeLogin').addEventListener('click', closeLoginModal);
   loginModalEl.addEventListener('click', function(e){ if (e.target === loginModalEl) closeLoginModal(); });
@@ -1168,7 +1220,7 @@
 
 
   function resetState(){
-    state = { phase:'intake', readingFor:null, pending:null, pendingWaite:null, pendingBundleMsg:null, needChargeRow:null, userTexts:[], intakeNoDraw:0, waiteDone:false, hwaseonDone:false, pendingCharge:0, lastHwaseonName:null, readingState:null, riskKind:null, riskFooterShown:false, question:'', drawInfo:null, savedMsgs:[], readingId:null, savingReading:false, saveReadingAgain:false, pendingUserText:null };
+    state = { phase:'intake', readingFor:null, pending:null, pendingWaite:null, pendingBundleMsg:null, needChargeRow:null, userTexts:[], intakeNoDraw:0, waiteDone:false, hwaseonDone:false, pendingCharge:0, lastHwaseonName:null, readingState:null, riskKind:null, riskFooterShown:false, question:'', drawInfo:null, savedMsgs:[], readingId:null, savingReading:false, saveReadingAgain:false, pendingUserText:null, gateChecked:false, gateBusy:false };
   }
 
   /* ───────────── helpers ───────────── */
@@ -1582,6 +1634,11 @@
             if (hardFails.length) throw new Error('출력 검사 실패: ' + hardFails.join(' / '));
             /* 소프트 실패(줄 수·꼬리질문 형식 등)만 남으면 유료 리딩을 버리지 않고 전달한다 */
           }
+          /* v42: 엽전 차감(로그인=spend_coin RPC · 게스트=free_trial_gate consume)은 리딩을 전달하는 이 순간 서버에서 처리한다.
+             잔액 부족·게이트 차단이면 전달하지 않고 catch로 넘긴다. */
+          if (state.pendingCharge > 0){
+            await settleChargeClient();
+          }
           var action = applyReply(raw, { nudged: nudged });
           if (action === 'continue'){ nudged = true; continue; }
           break;
@@ -1589,10 +1646,27 @@
         state.pendingCharge = 0;
       } catch(err){
         if (state.pendingCharge > 0){
-          coins += state.pendingCharge;
+          var cmsg = (err && err.message) || '';
           state.pendingCharge = 0;
-          saveCoins();
-          err = new Error('엽전은 차감되지 않았어요. ' + (err && err.message ? err.message : ''));
+          if (!isLoggedIn()){
+            /* 게스트는 로컬 무료 엽전을 되돌린다 (서버 consume도 실패했으므로 기록 없음) */
+            coins += 1;
+            saveCoins();
+          }
+          if (/INSUFFICIENT_COINS/.test(cmsg)){
+            coins = 0; updateCoinUI();
+            showNeedCharge();
+          } else if (/NOT_AUTHENTICATED/.test(cmsg)){
+            showLoginModal('login');
+          } else if (err && err.gateCode){
+            coins = 0; saveCoins();
+            showLoginModal('free');
+          } else if (/GATE_UNAVAILABLE|GATE_ERROR|FREE_TRIAL/.test(cmsg)){
+            showError(new Error('무료 체험 확인에 실패했어요 잠시 뒤 다시 시도해 주세요'));
+          } else {
+            showError(new Error('엽전은 차감되지 않았어요 ' + cmsg));
+          }
+          return;
         }
         showError(err);
       } finally {
@@ -1613,6 +1687,7 @@
     b.querySelector('.retry').addEventListener('click', function(){
       if (busy) return;
       row.remove();
+      if (!rearmChargeIfNeeded()) return;
       requestReply();
     });
     row.appendChild(b);
@@ -1659,9 +1734,9 @@
       openChargeModal();
       return;
     }
-    coins -= 1;
     state.pendingCharge = 1;
-    saveCoins();
+    if (!isLoggedIn()){ coins -= 1; saveCoins(); }
+    else updateCoinUI();
     state.readingFor = 'bundle4';
     contents.push({ role: 'user', parts: [{ text: msg }] });
     requestReply();
@@ -1688,11 +1763,11 @@
 
   function sendUserText(text){
     var t = String(text || '').trim();
-    if (!t || busy || pendingDraw) return;
+    if (!t || busy || pendingDraw || state.gateBusy) return;
     var rk = riskKind(t);
     if (rk && state.riskKind !== 'self') state.riskKind = rk;
-    /* 카드 뽑기 전(첫 질문·되묻기 답)은 보낼 때 차감하지 않는다 — 카드 4장을 다 뽑아 리딩을 펼칠 때 1개 차감 */
-    /* 카드를 이미 뽑은 뒤의 꼬리질문·추가 대화는 보내는 시점에 바로 차감 */
+    /* 카드 뽑기 전(첫 질문·되묻기 답)은 보낼 때 차감하지 않는다 — 카드 4장을 다 뽑아 리딩을 전달할 때 서버에서 1개 차감 */
+    /* 카드를 이미 뽑은 뒤의 꼬리질문·추가 대화는 리딩을 전달하는 순간 서버에서 1개 차감 */
     var isTailTurn = (state.phase === 'complete');
     if (isTailTurn){
       if (coins <= 0){
@@ -1701,15 +1776,42 @@
         if (!isLoggedIn()) showLoginModal('tail'); else showNeedCharge();
         return;
       }
-      coins -= 1;
+      /* 로그인 사용자는 서버 잔액이 기준이라 여기서 로컬로 빼지 않는다 (전달 직전 spend_coin RPC가 차감) */
       state.pendingCharge = 1;
-      saveCoins();
-    } else if (!isLoggedIn() && coins <= 0 && state.phase === 'intake'){
-      /* 비로그인 무료 체험 1회를 이미 쓴 상태 — 다음 질문부터는 로그인 유도 */
-      inputEl.value = t;
-      autoGrow();
-      showLoginModal('free');
-      return;
+      if (!isLoggedIn()){ coins -= 1; saveCoins(); }
+      else updateCoinUI();
+    } else if (!isLoggedIn() && state.phase === 'intake'){
+      if (coins <= 0){
+        /* 비로그인 무료 체험 1회를 이미 쓴 상태 — 다음 질문부터는 로그인 유도 */
+        inputEl.value = t;
+        autoGrow();
+        showLoginModal('free');
+        return;
+      }
+      /* v42: 첫 질문 전에 서버 무료 체험 게이트(check)를 먼저 통과해야 한다 (시크릿 창·localStorage 삭제 우회 차단) */
+      if (!state.gateChecked && sb){
+        state.gateBusy = true;
+        inputEl.value = t;
+        autoGrow();
+        rpcFreeTrialGate('check').then(function(d){
+          state.gateBusy = false;
+          if (!d || !d.ok || !d.allowed){
+            coins = 0;
+            saveCoins();
+            showLoginModal('free');
+            return;
+          }
+          state.gateChecked = true;
+          inputEl.value = '';
+          autoGrow();
+          sendUserText(t);
+        }).catch(function(err){
+          state.gateBusy = false;
+          if (window.console) console.warn('free trial gate:', err && err.message);
+          showError(new Error('무료 체험 확인에 실패했어요 잠시 뒤 다시 시도해 주세요'));
+        });
+        return;
+      }
     }
     if (!state.question) state.question = t;
     if (isTailTurn) state.pendingUserText = t;

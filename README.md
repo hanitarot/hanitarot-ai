@@ -68,5 +68,7 @@ AI는 응답 마지막 줄에 `[DRAW:waite:3:원인,현재,결과]` / `[DRAW:hwa
 ## 구조
 
 - Gemini 호출은 기존 Google Apps Script 프록시를 재사용한다. API 키는 저장소에 두지 않는다. (프록시 모델은 `gemini-3.5-flash-lite` 유지 — v=18은 프롬프트 보강)
-- 헤더의 `엽전 N개` 버튼은 테스트 잔액(`hani_test_coins`) 및 충전 모달이다.
-- 결제(PG)는 아직 연결되지 않았다.
+- **엽전(v=42)**: 잔액·차감은 Supabase `profiles.coin_balance`가 유일한 기준이고, 리딩을 전달하는 순간 `spend_coin` RPC(`?v=42`)가 서버에서 1개를 뺀다. 브라우저 localStorage 테스트 잔액·임시 충전 버튼은 제거됐다.
+- **비로그인 무료 1회(v=42)**: Supabase `free_trial_gate` RPC가 `guest_token` + SHA-256(IP+솔트) 해시로 서버에서 기록·차단한다. 같은 token 1회, 같은 IP 24시간 2회 상한. `free_trial_usage` 원문 IP는 저장하지 않는다.
+- 로그인은 Supabase Auth 구글(`google`) + 카카오 OIDC(`custom:kakao`)다. `privacy.html` · `terms.html` 유지.
+- 결제(PG)는 아직 연결되지 않았다. 충전 모달은 "결제 준비 중" 안내만 띄운다. (다음 단계: 포트원 V2 결제 검증 → `grant_coins` 또는 1회 리딩 이용권 발급)
