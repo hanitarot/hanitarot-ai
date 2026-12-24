@@ -2132,7 +2132,7 @@
     if (k === 'gate_down' || /GATE_UNAVAILABLE/.test(m)) return '무료 체험 확인 서버에 연결이 안 됐어<br>네트워크나 점검 여부를 확인하고 잠시 뒤 다시 시도해 줘';
     if (k === 'gate_busy' || /GATE_ERROR|RPC_TIMEOUT/.test(m)) return '무료 체험 확인이 잠깐 지연되고 있어<br>서버가 붐비는 것 같으니 잠시 뒤 다시 시도해 줘';
     if (/FREE_TRIAL_USED|FREE_TRIAL/.test(m)) return '이 기기의 무료 체험은 이미 썼어<br>로그인하면 이어서 볼 수 있어';
-    if (k === 'quota_day' || /per\s*day|requests\s*per\s*day|daily/i.test(m)) return '오늘 AI 사용 한도가 다 차서 지금은 답을 줄 수 없어<br>내일 다시 시도해 주거나, 급하면 하니한테 직접 연락해 줘';
+    if (k === 'quota_day' || /per\s*day|requests\s*per\s*day|daily/i.test(m)) return '지금 AI 사용 한도가 다 차서 답을 줄 수 없어<br>한참 뒤에 다시 시도해 주거나, 급하면 하니한테 직접 연락해 줘';
     if (k === 'busy' || st === 429 || st === 503 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(m)) return '지금 사용자가 몰려서 답이 잠깐 막혔어<br>30초쯤 뒤에 다시 시도해 줘';
     if (k === 'timeout') return '서버 응답이 너무 늦어지고 있어<br>연결은 되어 있으니 잠시 뒤 다시 시도해 줘';
     if (k === 'network' || /Failed to fetch|NetworkError|Load failed|네트워크/i.test(m)) return '네트워크 연결이 끊겼거나 서버 점검 중일 수 있어<br>연결을 확인하고 다시 시도해 줘';
