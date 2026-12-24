@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=53.9">
+<meta name="app-version" content="v=53.10">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -436,7 +436,7 @@
     <span>하니타로 · AI 타로 상담</span>
     <a href="privacy.html">개인정보처리방침</a>
     <a href="terms.html">이용약관</a>
-    <span class="ver" id="verTag">v53.9</span>
+    <span class="ver" id="verTag">v53.10</span>
   </footer>
 </div>
 
@@ -481,7 +481,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script>
-/* hanitarot-ai ?v=53.9 카드 나열·설명 금지(웨이트 키포인트 1장만 이름 한 번, 화선 조언 이름 한 번, 이름+처럼 비유·카드별 문장 배정 검사→재생성, 한 이야기 흐름으로 자연스럽게 연결) + v53.6 안정화(뽑기 안내 전용 짧은 프롬프트로 호출 토큰·지연 축소, 안내 검사 실패 시 로컬 폴백으로 재생성 호출 제거, 자동 재시도는 네트워크·응답깨짐만, 타임아웃 18초, 한도·몰림 가드로 반복 호출 차단, 재생성 히스토리 비대 방지) + v53.5 오류 원인별 안내 분리(일 한도/분당 몰림/오프라인/서버 미도달/점검/서버 오류/응답 깨짐/로그인 풀림/엽전 서버) + v53.4 checker-all + v53.3 — v53.3 레퍼토리·끝질문 전면 개편(질문에 없는 상황 날조 금지 전 주제 확대 검사, 상담사 훈계·자기계발 상투 레퍼토리·AI 번역체 전면 금지 및 검사기 반영, 끝 질문을 훈계·철학 질문 대신 다정한 공감 한 마디+안 본 다음 주제로 자연 연결, 관계·상태 배경 정정(isContextCorrection) 시 주제 전환·강제 드로어 차단 후 기존 카드로 즉시 재리딩) + v53.2 대화흐름·일관성 패치 유지 + v53.1 안전 패치 유지 + v42 서버 엽전 차감·비로그인 무료 게이트 유지 */
+/* hanitarot-ai ?v=53.10 카드 나열·설명 금지(웨이트 키포인트 1장만 이름 한 번, 화선 조언 이름 한 번, 이름+처럼 비유·카드별 문장 배정 검사→재생성, 한 이야기 흐름으로 자연스럽게 연결) + v53.6 안정화(뽑기 안내 전용 짧은 프롬프트로 호출 토큰·지연 축소, 안내 검사 실패 시 로컬 폴백으로 재생성 호출 제거, 자동 재시도는 네트워크·응답깨짐만, 타임아웃 18초, 한도·몰림 가드로 반복 호출 차단, 재생성 히스토리 비대 방지) + v53.5 오류 원인별 안내 분리(일 한도/분당 몰림/오프라인/서버 미도달/점검/서버 오류/응답 깨짐/로그인 풀림/엽전 서버) + v53.4 checker-all + v53.3 — v53.3 레퍼토리·끝질문 전면 개편(질문에 없는 상황 날조 금지 전 주제 확대 검사, 상담사 훈계·자기계발 상투 레퍼토리·AI 번역체 전면 금지 및 검사기 반영, 끝 질문을 훈계·철학 질문 대신 다정한 공감 한 마디+안 본 다음 주제로 자연 연결, 관계·상태 배경 정정(isContextCorrection) 시 주제 전환·강제 드로어 차단 후 기존 카드로 즉시 재리딩) + v53.2 대화흐름·일관성 패치 유지 + v53.1 안전 패치 유지 + v42 서버 엽전 차감·비로그인 무료 게이트 유지 */
 (function(){
   'use strict';
 
@@ -1477,8 +1477,21 @@
 
   /* ───────────── AI reply parsing ───────────── */
 
+  /* v53.10: 카드 이름 뒤 비유(○○처럼/○○이라는 말처럼/○○ 카드처럼/○○로 불릴 만큼)는
+     재생성해도 반복돼서 코드로 떼어내고 이름만 남긴다. 나열 자체는 검사기가 재생성으로 되돌린다. */
+  function stripCardSimiles(s){
+    var di = (typeof state !== 'undefined' && state && state.drawInfo) || {};
+    var names = [].concat(di.waite || [], di.hwaseon || []).map(function(x){ return x && x.name; }).filter(Boolean);
+    names.forEach(function(n){
+      var pat = String(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
+      s = s.replace(new RegExp('(' + pat + ')\\s*(?:(?:이라는|이란|라는)\\s*(?:말|이름|카드)\\s*)?(?:카드\\s*)?처럼', 'g'), '$1,');
+      s = s.replace(new RegExp('(' + pat + ')\\s*(?:로|이라|라고)\\s*불릴\\s*만큼', 'g'), '$1,');
+    });
+    return s;
+  }
   function cleanAIText(s){
-    s = String(s || '').replace(/```[a-z]*\n?/gi, '');
+    s = stripCardSimiles(String(s || ''));
+    s = s.replace(/```[a-z]*\n?/gi, '');
     s = s.replace(/\*\*(.*?)\*\*/g, '$1').replace(/__(.*?)__/g, '$1');
     s = s.replace(/^\s{0,3}#{1,6}\s*/gm, '');
     s = s.replace(/^\s{0,3}[-*•]\s+/gm, '');
