@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=53.5">
+<meta name="app-version" content="v=53.6">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -481,7 +481,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script>
-/* hanitarot-ai ?v=53.5 오류 원인별 안내 분리(일 한도/분당 몰림/오프라인/서버 미도달/점검/서버 오류/응답 깨짐/로그인 풀림/엽전 서버) + v53.4 checker-all + v53.3 — v53.3 레퍼토리·끝질문 전면 개편(질문에 없는 상황 날조 금지 전 주제 확대 검사, 상담사 훈계·자기계발 상투 레퍼토리·AI 번역체 전면 금지 및 검사기 반영, 끝 질문을 훈계·철학 질문 대신 다정한 공감 한 마디+안 본 다음 주제로 자연 연결, 관계·상태 배경 정정(isContextCorrection) 시 주제 전환·강제 드로어 차단 후 기존 카드로 즉시 재리딩) + v53.2 대화흐름·일관성 패치 유지 + v53.1 안전 패치 유지 + v42 서버 엽전 차감·비로그인 무료 게이트 유지 */
+/* hanitarot-ai ?v=53.6 안정화(뽑기 안내 전용 짧은 프롬프트로 호출 토큰·지연 축소, 안내 검사 실패 시 로컬 폴백으로 재생성 호출 제거, 자동 재시도는 네트워크·응답깨짐만, 타임아웃 18초, 한도·몰림 가드로 반복 호출 차단, 재생성 히스토리 비대 방지) + v53.5 오류 원인별 안내 분리(일 한도/분당 몰림/오프라인/서버 미도달/점검/서버 오류/응답 깨짐/로그인 풀림/엽전 서버) + v53.4 checker-all + v53.3 — v53.3 레퍼토리·끝질문 전면 개편(질문에 없는 상황 날조 금지 전 주제 확대 검사, 상담사 훈계·자기계발 상투 레퍼토리·AI 번역체 전면 금지 및 검사기 반영, 끝 질문을 훈계·철학 질문 대신 다정한 공감 한 마디+안 본 다음 주제로 자연 연결, 관계·상태 배경 정정(isContextCorrection) 시 주제 전환·강제 드로어 차단 후 기존 카드로 즉시 재리딩) + v53.2 대화흐름·일관성 패치 유지 + v53.1 안전 패치 유지 + v42 서버 엽전 차감·비로그인 무료 게이트 유지 */
 (function(){
   'use strict';
 
@@ -1387,19 +1387,29 @@
 
   /* ───────────── Gemini proxy call ───────────── */
 
+  /* v53.6: 뽑기 안내(2줄)는 전용 짧은 프롬프트로 — 본 리딩용 SYSTEM_PROMPT(약 3만 자)를 매번 보내면 지연·한도 소모가 크다 */
+  var INTAKE_PROMPT = [
+    "너는 '하니타로'의 AI 타로 상담사다. 지금은 카드 뽑기 전 안내 차례다. 친근한 반말로 쓴다.",
+    "질문이 구체적이면 딱 두 줄만 쓴다. 1줄: 질문에 나온 말을 그대로 짧게 받아주는 장면 한 줄. 2줄: 웨이트 3장이랑 화선 1장으로 무엇을 볼지 안내 한 줄. 마지막 줄에 [DRAW:waite:3:원인,현재,결과] 마커를 단독으로 출력한다.",
+    "질문이 너무 막연해서 무엇을 볼지 정할 수 없을 때만, 마커 없이 무엇을 궁금해하는지 한 줄로 묻는다.",
+    "금지: 카드 뽑기 전 결론·추측(~같아) 말하기, 묻지 않은 주제 끼우기(속마음 질문에 연락·재회 끼우기 등), 질문자가 말하지 않은 상황 지어내기(읽씹·차단·싸움·잠수 등), 로봇 공감(~겠다/~겠지/안타깝다), 해요체, 문장 끝 마침표, 예시문 복붙.",
+    "마커는 한 응답에 하나만, 마지막 줄 단독으로 쓴다."
+  ].join('\n');
+  function isIntakeCall(){ return state.phase === 'intake' && !state.readingFor; }
   function callGemini(attempt){
     attempt = attempt || 0;
+    var _intake = isIntakeCall();
     var payload = {
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      systemInstruction: { parts: [{ text: _intake ? INTAKE_PROMPT : SYSTEM_PROMPT }] },
       contents: (contents.length > 12 ? contents.slice(0,2).concat(contents.slice(-10)) : contents), /* v45: 히스토리 비대 방지 */
-      generationConfig: { temperature: 0.45, topP: 0.9, maxOutputTokens: 1100 }
+      generationConfig: { temperature: 0.45, topP: 0.9, maxOutputTokens: _intake ? 240 : (state.readingFor === 'bundle4' ? 1100 : 700) }
     };
-    /* v53.2: 응답 대기 25초 상한 + 오류 종류 분류(busy/timeout/network/server/badresp)로 안내 문구를 정확히 가른다 */
+    /* v53.6: 응답 대기 18초 상한 + 오류 종류 분류(busy/timeout/network/server/badresp)로 안내 문구를 정확히 가른다 */
     var ctrl = null, timer = null;
     try {
       if (typeof AbortController !== 'undefined'){
         ctrl = new AbortController();
-        timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 25000);
+        timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 18000);
       }
     } catch(e){}
     var opts = {
@@ -1450,7 +1460,7 @@
         else if (err && /Failed to fetch|NetworkError|Load failed|네트워크/i.test(err.message || '')) err.kind = 'network';
         else err.kind = 'server';
       }
-      if (attempt < 1 && err.kind !== 'busy' && err.kind !== 'quota_day' && err.kind !== 'timeout' && err.kind !== 'auth' && err.kind !== 'offline'){
+      if (attempt < 1 && (err.kind === 'network' || err.kind === 'badresp')){
         return new Promise(function(r){ setTimeout(r, 700); }).then(function(){
           return callGemini(attempt + 1);
         });
@@ -2130,8 +2140,34 @@
     return '[시스템 지시] 앞 답변은 버리고 처음부터 다시 써라. 고칠 것: ' + retryFails.join(' / ') + '.' + hitMsg + ' ' + retryStruct;
   }
 
+  /* v53.6: 한도 소진·몰림 뒤에는 일정 시간 호출 자체를 막는다 (반복 시도로 지연·한도만 더 닳는 것 방지) */
+  function aiBlockInfo(){
+    try {
+      var until = Number(localStorage.getItem('ai_block_until') || 0);
+      if (until > Date.now()) return { until: until, kind: localStorage.getItem('ai_block_kind') || 'quota_day' };
+    } catch(e){}
+    return null;
+  }
+  function setAiBlock(kind, ms){
+    try { localStorage.setItem('ai_block_until', String(Date.now() + ms)); localStorage.setItem('ai_block_kind', kind); } catch(e){}
+  }
+  function clearAiBlock(){
+    try { localStorage.removeItem('ai_block_until'); localStorage.removeItem('ai_block_kind'); } catch(e){}
+  }
   function requestReply(){
     if (busy) return;
+    var _blk = aiBlockInfo();
+    if (_blk){
+      var _be = makeErr(_blk.kind === 'busy' ? 'HTTP 429' : 'quota per day', _blk.kind);
+      _be.retryAfterMin = Math.max(1, Math.ceil((_blk.until - Date.now()) / 60000));
+      if (state.pendingCharge > 0){
+        _be._notCharged = true;
+        state.pendingCharge = 0;
+        if (!isLoggedIn()){ coins += 1; saveCoins(); }
+      }
+      showError(_be);
+      return;
+    }
     busy = true;
     updateComposer();
 
@@ -2150,11 +2186,17 @@
             /* [note]는 기록만 하고 재시도하지 않는다 (v43: 불필요한 리트라이 = 응답 지연 방지) */
             var retryFails = fails.filter(function(f){ return f.indexOf('[note]') !== 0 && (f.indexOf('[soft]') !== 0 || /(일상 챙기|주어가 엉켰|속마음 질문 본문|내부 용어|조언-판정 충돌|판정 주체와 조언 주체|해요체|설교체|화선 조언|컵 3에 악마|꼬리질문 반복|판정-본문 모순|문학적 비유|질문자 탓|꼬리질문 물음표|첫 줄 답 누락|제3자 닫기|1인칭 오용|질문은 한 번에 하나만|이미 본 주제|앞 리딩의 행동 방향|화선 1장이 빠졌|질문자가 말하지 않은|마음 토로|뽑아볼까|상투 훈계|상투 안내체|AI 번역체|훈계·철학 질문|상황 정정|예시문|로봇 공감|뽑기 안내|결론 선행|주제 끼움|추측 결론|두 줄 이내|단정 표현|추상어|금지 표현|사주 언급|앞 카드)/.test(f)); });
             var _severe = retryFails.some(function(f){ return /(결론 선행|예시문|컵 왕|제3자 닫기|판정-본문 모순|조언-판정 충돌|앞 리딩의 행동 방향|주제 끼움)/.test(f); });
+            /* v53.6: 뽑기 안내가 검사를 못 넘겨도 재생성 호출을 또 쓰지 않는다 — 뽑기 의도가 있으면 안전한 로컬 안내로 바로 뽑는다 */
+            if (retryFails.length && state.phase === 'intake' && !state.readingFor && /\[\s*DRAW|뽑|웨이트\s*3\s*장/.test(raw)){
+              raw = '그 얘기, 카드로 바로 보자\n웨이트 3장이랑 화선 1장으로 짚어줄게\n[DRAW:waite:3:원인,현재,결과]';
+              retryFails = [];
+              fails = [];
+            }
             if (retryFails.length && regenerated < (_severe ? 2 : 1)){
               regenerated++;
               /* v43: 1차 답이 하드 검사는 통과했으면 보관 — 재시도가 하드 실패해도 유료 리딩을 버리지 않는다 */
               if (!retryFails.some(function(f){ return f.indexOf('[soft]') !== 0; })) firstOk = raw;
-              contents.push({ role: 'model', parts: [{ text: raw }] });
+              /* v53.6: 버린 답 원문은 히스토리에 넣지 않는다 (다음 호출 입력 비대·복붙 방지) */
               /* v43: 번들·꼬리질문·뽑기 안내를 분기 — 꼬리질문에 6~9문장을 강제하지 않는다 */
               var retryStruct;
               if (state.readingFor === 'bundle4') retryStruct = '첫 줄 판정 직답과 마지막 꼬리질문만 고정하고, 가운데는 질문 장면에 맞게 순서를 바꿔 써라(성향부터, 행동부터, 조건부터 중 맞는 것). 매번 같은 순서·같은 틀로 쓰지 마라. 6~9문장이다.';
@@ -2166,7 +2208,7 @@
             var hardFails = fails.filter(function(f){ return f.indexOf('[soft]') !== 0 && f.indexOf('[note]') !== 0; });
             if (hardFails.length){
               if (firstOk){
-                contents.splice(contents.length - 2, 2);
+                contents.splice(contents.length - 1, 1);
                 raw = firstOk;
               } else {
                 throw new Error('출력 검사 실패: ' + hardFails.join(' / '));
@@ -2184,7 +2226,10 @@
           break;
         }
         state.pendingCharge = 0;
+        clearAiBlock();
       } catch(err){
+        if (err && err.kind === 'quota_day') setAiBlock('quota_day', 30 * 60000);
+        else if (err && err.kind === 'busy') setAiBlock('busy', 30000);
         if (state.pendingCharge > 0){
           var cmsg = (err && err.message) || '';
           state.pendingCharge = 0;
@@ -2230,7 +2275,7 @@
     if (k === 'gate_timeout' || /RPC_TIMEOUT/.test(m)) return '무료 체험 확인 서버 응답이 늦어지고 있어<br>연결은 됐으니 잠시 뒤 다시 시도해 줘';
     if (k === 'gate_server' || k === 'gate_busy' || /GATE_ERROR/.test(m)) return '무료 체험 확인 서버에서 오류가 났어<br>내 연결 문제가 아니니 잠시 뒤 다시 시도해 줘';
     if (/FREE_TRIAL_USED|FREE_TRIAL/.test(m)) return '이 기기의 무료 체험은 이미 썼어<br>로그인하면 이어서 볼 수 있어';
-    if (k === 'quota_day' || /per\s*day|requests\s*per\s*day|daily/i.test(m)) return '오늘 AI 사용 한도가 다 차서 지금은 답을 줄 수 없어<br>한참 뒤에 다시 시도해 주거나 급하면 하니한테 직접 연락해 줘';
+    if (k === 'quota_day' || /per\s*day|requests\s*per\s*day|daily/i.test(m)) return '오늘 AI 사용 한도가 다 차서 지금은 답을 줄 수 없어<br>' + (err.retryAfterMin ? '약 ' + err.retryAfterMin + '분 뒤에 다시 시도해 주거나 ' : '한참 뒤에 다시 시도해 주거나 ') + '급하면 하니한테 직접 연락해 줘';
     if (k === 'busy' || st === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(m)) return '지금 요청이 몰려서 잠깐 막혔어 한도가 다 찬 건 아니야<br>30초쯤 뒤에 다시 시도해 줘';
     if (k === 'auth' || st === 401 || st === 403 || /NOT_AUTHENTICATED|UNAUTHENTICATED|PERMISSION_DENIED/i.test(m)) return '로그인이 풀렸거나 권한이 막혔어<br>다시 로그인하고 시도해 줘';
     if (k === 'timeout') return '서버 답이 너무 늦어지고 있어<br>연결은 됐으니 잠시 뒤 다시 시도해 줘';
