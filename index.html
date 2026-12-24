@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=53.4">
+<meta name="app-version" content="v=53.5">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -481,7 +481,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script>
-/* hanitarot-ai ?v=53.4 checker-all + v53.3 — v53.3 레퍼토리·끝질문 전면 개편(질문에 없는 상황 날조 금지 전 주제 확대 검사, 상담사 훈계·자기계발 상투 레퍼토리·AI 번역체 전면 금지 및 검사기 반영, 끝 질문을 훈계·철학 질문 대신 다정한 공감 한 마디+안 본 다음 주제로 자연 연결, 관계·상태 배경 정정(isContextCorrection) 시 주제 전환·강제 드로어 차단 후 기존 카드로 즉시 재리딩) + v53.2 대화흐름·일관성 패치 유지 + v53.1 안전 패치 유지 + v42 서버 엽전 차감·비로그인 무료 게이트 유지 */
+/* hanitarot-ai ?v=53.5 오류 원인별 안내 분리(일 한도/분당 몰림/오프라인/서버 미도달/점검/서버 오류/응답 깨짐/로그인 풀림/엽전 서버) + v53.4 checker-all + v53.3 — v53.3 레퍼토리·끝질문 전면 개편(질문에 없는 상황 날조 금지 전 주제 확대 검사, 상담사 훈계·자기계발 상투 레퍼토리·AI 번역체 전면 금지 및 검사기 반영, 끝 질문을 훈계·철학 질문 대신 다정한 공감 한 마디+안 본 다음 주제로 자연 연결, 관계·상태 배경 정정(isContextCorrection) 시 주제 전환·강제 드로어 차단 후 기존 카드로 즉시 재리딩) + v53.2 대화흐름·일관성 패치 유지 + v53.1 안전 패치 유지 + v42 서버 엽전 차감·비로그인 무료 게이트 유지 */
 (function(){
   'use strict';
 
@@ -933,8 +933,19 @@
     tail: '꼬리질문은 로그인 후 이용할 수 있어요<br>지금 본 리딩은 로그인하면 내 기록에 저장돼요',
     charge: '엽전 충전은 로그인 후 이용할 수 있어요<br>엽전 결제는 곧 열려요',
     history: '로그인하고 지난 상담 기록을 확인해 보세요',
-    free: '무료 체험 1회를 다 썼어요<br>로그인하면 엽전을 충전하고 계속 상담할 수 있어요'
+    free: '무료 체험 1회를 다 썼어요<br>로그인하면 엽전을 충전하고 계속 상담할 수 있어요',
+    expired: '로그인이 풀렸어요<br>다시 로그인하면 뽑은 카드 그대로 이어서 볼 수 있어요'
   };
+  /* v53.5: 로그인 오류 원문(영어)을 그대로 보여주지 않고 원인별로 가른다 */
+  function loginErrorMessageFor(err){
+    var m = String((err && err.message) || err || '');
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return '인터넷 연결이 끊겨 있어요 연결을 확인하고 다시 시도해 주세요';
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return '로그인 서버에 닿지 않았어요 서버 점검 중이거나 연결이 막힌 쪽이니 잠시 뒤 다시 시도해 주세요';
+    if (/provider.*not enabled|Unsupported provider|validation_failed/i.test(m)) return '이 로그인 방식이 아직 열려 있지 않아요 다른 로그인 버튼으로 시도해 주세요';
+    if (/redirect/i.test(m)) return '로그인 이동 주소에서 막혔어요 새로고침 후에도 같으면 하니한테 알려 주세요';
+    if (/rate|too many/i.test(m)) return '로그인 시도가 잠깐 몰렸어요 30초쯤 뒤에 다시 시도해 주세요';
+    return '로그인 페이지로 이동하지 못했어요 잠시 뒤 다시 시도해 주세요';
+  }
 
   function showLoginModal(reason){
     var d = document.getElementById('loginDesc');
@@ -959,7 +970,7 @@
 
   function startOAuth(provider){
     if (!sb){
-      setLoginError('로그인 기능을 불러오지 못했어요 새로고침 후 다시 시도해 주세요');
+      setLoginError('로그인 기능을 불러오지 못했어요 새로고침해도 같으면 서버 쪽 문제니 잠시 뒤 다시 시도해 주세요');
       return;
     }
     setLoginError('');
@@ -970,10 +981,10 @@
     var options = { redirectTo: OAUTH_REDIRECT };
     try {
       sb.auth.signInWithOAuth({ provider: providerId, options: options }).then(function(res){
-        if (res && res.error){ setLoginBusy(false); setLoginError(res.error.message || '로그인 페이지로 이동하지 못했어요'); }
+        if (res && res.error){ setLoginBusy(false); setLoginError(loginErrorMessageFor(res.error)); }
       }).catch(function(err){
         setLoginBusy(false);
-        setLoginError((err && err.message) || '로그인 페이지로 이동하지 못했어요');
+        setLoginError(loginErrorMessageFor(err));
       });
     } catch(e){
       setLoginBusy(false);
@@ -1161,12 +1172,20 @@
       p_reading_id: state.readingId || null,
       p_reason: (state.readingFor === 'bundle4' ? 'tarot_reading' : 'tail_question')
     }).then(parseRpcData).then(function(d){
-      if (!d.ok) throw new Error('SPEND_FAILED');
+      if (!d.ok) throw makeErr(d.code || 'SPEND_FAILED', /INSUFFICIENT/.test(d.code || '') ? 'coins' : 'charge_server');
       coins = Number(d.balance_after) || 0;
       if (auth.profile) auth.profile.coin_balance = coins;
       state.pendingCharge = 0;
       updateCoinUI();
       return d;
+    }).catch(function(err){
+      if (err && err.kind) throw err;
+      var m = String((err && err.message) || err || '');
+      if (/INSUFFICIENT_COINS/.test(m)) throw makeErr(m, 'coins');
+      if (/NOT_AUTHENTICATED|JWT|401|403|unauthorized|permission/i.test(m)) throw makeErr('NOT_AUTHENTICATED', 'auth');
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) throw makeErr(m, 'offline');
+      if (/Failed to fetch|NetworkError|Load failed/i.test(m)) throw makeErr(m, 'network');
+      throw makeErr(m || 'SPEND_FAILED', 'charge_server');
     });
   }
   function makeErr(msg, kind, status){
@@ -1178,7 +1197,7 @@
   function rpcWithTimeout(p, ms){
     return new Promise(function(resolve, reject){
       var done = false;
-      var t = setTimeout(function(){ if (!done){ done = true; reject(makeErr('RPC_TIMEOUT', 'gate_busy')); } }, ms || 12000);
+      var t = setTimeout(function(){ if (!done){ done = true; reject(makeErr('RPC_TIMEOUT', 'gate_timeout')); } }, ms || 12000);
       p.then(function(v){ if (!done){ done = true; clearTimeout(t); resolve(v); } },
              function(e){ if (!done){ done = true; clearTimeout(t); reject(e); } });
     });
@@ -1190,8 +1209,9 @@
         if (err && err.kind) throw err;
         var m = (err && err.message) || String(err || '');
         if (m === 'GATE_UNAVAILABLE') throw makeErr('GATE_UNAVAILABLE', 'gate_down');
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) throw makeErr(m, 'offline');
         if (/Failed to fetch|NetworkError|Load failed/i.test(m)) throw makeErr(m, 'network');
-        throw makeErr(m || 'GATE_ERROR', 'gate_busy');
+        throw makeErr(m || 'GATE_ERROR', 'gate_server');
       });
   }
   /* 유료 턴 전달 직전 정산: 로그인=spend_coin RPC · 게스트=free_trial_gate consume */
@@ -1393,7 +1413,9 @@
         if (timer) clearTimeout(timer);
         if (!res.ok){
           var st = res.status;
-          throw makeErr('HTTP ' + st, (st === 429 || st === 503) ? 'busy' : (st >= 500 ? 'server' : 'http'), st);
+          var kind = st === 429 ? 'busy' : (st === 401 || st === 403) ? 'auth' : st === 503 ? 'server_down' : st >= 500 ? 'server' : 'http';
+          if (/per\s*day|requests\s*per\s*day|daily/i.test(body || '')) kind = 'quota_day';
+          throw makeErr('HTTP ' + st, kind, st);
         }
         var data;
         try { data = JSON.parse(body); } catch(e2){ throw makeErr('비정상 응답(JSON 아님)', 'badresp'); }
@@ -1405,7 +1427,12 @@
         var code = (data.error && (data.error.code || data.error.status)) || '';
         var allm = String(em) + ' ' + String(code) + ' ' + String(data.error.status || '');
         var kind = 'server';
-        if (/RESOURCE_EXHAUSTED|429|quota|rate/i.test(allm)) kind = /per\s*day|requests\s*per\s*day|daily/i.test(allm) ? 'quota_day' : 'busy';
+        var codeNum = parseInt(code, 10);
+        if (/RESOURCE_EXHAUSTED|quota|rate/i.test(allm) || codeNum === 429) kind = /per\s*day|requests\s*per\s*day|daily/i.test(allm) ? 'quota_day' : 'busy';
+        else if (/UNAUTHENTICATED|PERMISSION_DENIED|unauthorized|permission/i.test(allm) || codeNum === 401 || codeNum === 403) kind = 'auth';
+        else if (/UNAVAILABLE/i.test(allm) || codeNum === 503) kind = 'server_down';
+        else if (/DEADLINE_EXCEEDED|timeout/i.test(allm) || codeNum === 504) kind = 'timeout';
+        else if (/INVALID_ARGUMENT/i.test(allm) || codeNum === 400) kind = 'http';
         throw makeErr(em, kind);
       }
       var cand = data && data.candidates && data.candidates[0];
@@ -1418,11 +1445,12 @@
     }).catch(function(err){
       if (timer) clearTimeout(timer);
       if (!err.kind){
-        if (err && (err.name === 'AbortError' || err.name === 'TimeoutError')) err.kind = 'timeout';
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) err.kind = 'offline';
+        else if (err && (err.name === 'AbortError' || err.name === 'TimeoutError')) err.kind = 'timeout';
         else if (err && /Failed to fetch|NetworkError|Load failed|네트워크/i.test(err.message || '')) err.kind = 'network';
         else err.kind = 'server';
       }
-      if (attempt < 1 && err.kind !== 'busy' && err.kind !== 'quota_day' && err.kind !== 'timeout'){
+      if (attempt < 1 && err.kind !== 'busy' && err.kind !== 'quota_day' && err.kind !== 'timeout' && err.kind !== 'auth' && err.kind !== 'offline'){
         return new Promise(function(r){ setTimeout(r, 700); }).then(function(){
           return callGemini(attempt + 1);
         });
@@ -2168,13 +2196,13 @@
           if (/INSUFFICIENT_COINS/.test(cmsg)){
             coins = 0; updateCoinUI();
             showNeedCharge();
-          } else if (/NOT_AUTHENTICATED/.test(cmsg)){
-            showLoginModal('login');
+          } else if (/NOT_AUTHENTICATED/.test(cmsg) || (err && err.kind === 'auth')){
+            showLoginModal('expired');
           } else if (err && err.gateCode){
             coins = 0; saveCoins();
             showLoginModal('free');
           } else if (/GATE_UNAVAILABLE|GATE_ERROR|FREE_TRIAL|RPC_TIMEOUT/.test(cmsg)){
-            showError(makeErr(cmsg, /GATE_UNAVAILABLE/.test(cmsg) ? 'gate_down' : (/FREE_TRIAL/.test(cmsg) ? 'gate' : 'gate_busy')));
+            showError(makeErr(cmsg, (err && err.kind) || (/GATE_UNAVAILABLE/.test(cmsg) ? 'gate_down' : (/FREE_TRIAL/.test(cmsg) ? 'gate' : 'gate_server'))));
           } else {
             var _we = (err && typeof err === 'object') ? err : makeErr(cmsg, 'server');
             _we._notCharged = true;
@@ -2191,20 +2219,28 @@
     })();
   }
 
-  /* v53.2: 모호한 '서버 오류' 대신 원인별 안내 — 사용량 몰림 / 응답 지연·네트워크·점검 / 무료 체험 완료(로그인) */
+  /* v53.5: 오류를 원인별로 가른다 — 일 한도/분당 몰림/내 연결 끊김/서버 미도달(점검·차단)/점검/서버 오류/응답 깨짐/로그인 풀림/엽전·게이트 서버 */
   function errorMessageFor(err){
     var k = (err && err.kind) || '';
     var m = (err && err.message) || '';
     var st = err && err.status;
-    if (k === 'gate_down' || /GATE_UNAVAILABLE/.test(m)) return '무료 체험 확인 서버에 연결이 안 됐어<br>네트워크나 점검 여부를 확인하고 잠시 뒤 다시 시도해 줘';
-    if (k === 'gate_busy' || /GATE_ERROR|RPC_TIMEOUT/.test(m)) return '무료 체험 확인이 잠깐 지연되고 있어<br>서버가 붐비는 것 같으니 잠시 뒤 다시 시도해 줘';
+    if (k === 'offline' || (typeof navigator !== 'undefined' && navigator.onLine === false && (k === 'network' || /Failed to fetch|NetworkError|Load failed/i.test(m))))
+      return '인터넷 연결이 끊겨 있어<br>와이파이·데이터 연결을 확인하고 다시 시도해 줘';
+    if (k === 'gate_down' || /GATE_UNAVAILABLE/.test(m)) return '로그인·무료 체험 확인 기능을 불러오지 못했어<br>새로고침해도 같으면 서버 쪽 문제니 잠시 뒤 다시 시도해 줘';
+    if (k === 'gate_timeout' || /RPC_TIMEOUT/.test(m)) return '무료 체험 확인 서버 응답이 늦어지고 있어<br>연결은 됐으니 잠시 뒤 다시 시도해 줘';
+    if (k === 'gate_server' || k === 'gate_busy' || /GATE_ERROR/.test(m)) return '무료 체험 확인 서버에서 오류가 났어<br>내 연결 문제가 아니니 잠시 뒤 다시 시도해 줘';
     if (/FREE_TRIAL_USED|FREE_TRIAL/.test(m)) return '이 기기의 무료 체험은 이미 썼어<br>로그인하면 이어서 볼 수 있어';
-    if (k === 'quota_day' || /per\s*day|requests\s*per\s*day|daily/i.test(m)) return '지금 AI 사용 한도가 다 차서 답을 줄 수 없어<br>한참 뒤에 다시 시도해 주거나, 급하면 하니한테 직접 연락해 줘';
-    if (k === 'busy' || st === 429 || st === 503 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(m)) return '지금 사용자가 몰려서 답이 잠깐 막혔어<br>30초쯤 뒤에 다시 시도해 줘';
-    if (k === 'timeout') return '서버 응답이 너무 늦어지고 있어<br>연결은 되어 있으니 잠시 뒤 다시 시도해 줘';
-    if (k === 'network' || /Failed to fetch|NetworkError|Load failed|네트워크/i.test(m)) return '네트워크 연결이 끊겼거나 서버 점검 중일 수 있어<br>연결을 확인하고 다시 시도해 줘';
-    if (k === 'badresp' || k === 'server' || /HTTP 5\d\d|proxy error|비정상 응답|빈 응답/i.test(m)) return '서버가 잠깐 지연되고 있어<br>잠시 뒤 다시 시도해 줘';
-    return '답을 받지 못했어<br>잠시 뒤 다시 시도해 줘';
+    if (k === 'quota_day' || /per\s*day|requests\s*per\s*day|daily/i.test(m)) return '오늘 AI 사용 한도가 다 차서 지금은 답을 줄 수 없어<br>한참 뒤에 다시 시도해 주거나 급하면 하니한테 직접 연락해 줘';
+    if (k === 'busy' || st === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(m)) return '지금 요청이 몰려서 잠깐 막혔어 한도가 다 찬 건 아니야<br>30초쯤 뒤에 다시 시도해 줘';
+    if (k === 'auth' || st === 401 || st === 403 || /NOT_AUTHENTICATED|UNAUTHENTICATED|PERMISSION_DENIED/i.test(m)) return '로그인이 풀렸거나 권한이 막혔어<br>다시 로그인하고 시도해 줘';
+    if (k === 'timeout') return '서버 답이 너무 늦어지고 있어<br>연결은 됐으니 잠시 뒤 다시 시도해 줘';
+    if (k === 'network' || /Failed to fetch|NetworkError|Load failed|네트워크/i.test(m)) return '서버에 닿지 않았어<br>내 인터넷은 켜져 있으니 서버 점검 중이거나 연결이 막힌 쪽이야 잠시 뒤 다시 시도해 줘';
+    if (k === 'server_down' || st === 503 || /UNAVAILABLE/i.test(m)) return 'AI 서버가 점검 중이거나 잠깐 내려가 있어<br>내 연결 문제가 아니니 잠시 뒤 다시 시도해 줘';
+    if (k === 'charge_server') return '엽전 확인 서버에서 오류가 났어<br>리딩은 전달되지 않았으니 잠시 뒤 다시 시도해 줘';
+    if (k === 'badresp' || /비정상 응답|빈 응답/i.test(m)) return '서버 답이 깨져서 왔어<br>다시 시도하면 되는 경우가 많아';
+    if (k === 'server' || /HTTP 5\d\d|proxy error/i.test(m)) return 'AI 서버에서 오류가 났어<br>내 연결 문제가 아니니 잠시 뒤 다시 시도해 줘';
+    if (k === 'http' || (st >= 400 && st < 500)) return '요청이 서버에서 거절됐어<br>새로고침 후에도 같으면 하니한테 알려 줘';
+    return '원인을 특정하지 못한 오류야<br>잠시 뒤 다시 시도해 줘';
   }
   function showError(err, retryFn){
     var row = addRow('ai err');
