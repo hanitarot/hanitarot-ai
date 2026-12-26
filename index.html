@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=53.41">
+<meta name="app-version" content="v=53.42">
 <meta name="description" content="하니타로 AI 상담 — 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -253,12 +253,12 @@
   }
   .composer textarea{
     flex:1 1 0%;min-width:0;width:0;resize:none;min-height:42px;max-height:112px;
-    background:var(--bg-soft);border:1px solid var(--line);border-radius:21px;
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.34);border-radius:21px;
     color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.45;
     padding:9px 15px;outline:none;transition:border-color .15s;
   }
   .composer textarea:focus{border-color:rgba(255,255,255,.28)}
-  .composer textarea::placeholder{color:var(--text-faint)}
+  .composer textarea::placeholder{color:rgba(255,255,255,.72)}
   .composer textarea[disabled]{opacity:.5}
   .send{
     flex:0 0 42px;width:42px;height:42px;border-radius:50%;border:none;
@@ -436,7 +436,7 @@
     <span>하니타로 · AI 타로 상담</span>
     <a href="privacy.html">개인정보처리방침</a>
     <a href="terms.html">이용약관</a>
-    <span class="ver" id="verTag">v53.41</span>
+    <span class="ver" id="verTag">v53.42</span>
   </footer>
 </div>
 
@@ -641,12 +641,13 @@
 - 첫 줄 판정과 가운데 행동이 반대면 틀린 리딩이다. 연락이 온다고 했으면 가운데에서 못 다가간다고 하면 안 되고, 안 온다고 했으면 다가올 거라고 하면 안 된다. 시기나 조건이 다르면 그 차이를 문장에 분명히 박는다.
 - 첫 줄은 질문에 대한 판정이다. 연락이면 온다·안 온다, 재회면 된다·안 된다, 속마음이면 마음은 있어·마음은 없어로 시작한다. 닿을 수 있어, 가능성 있어, 쉽지 않아 같은 흐린 말로 첫 줄을 닫지 않는다. 짧게 온다, 오늘은 안 온다처럼 강도와 범위를 박는다. 마음이 있는데 행동이 없으면 그 차이를 첫 줄에서 같이 말한다. 공감 문장이나 내담자 상태로 시작하지 않는다.
 - 가운데는 한 사람 이야기다. 재회·연락·속마음 본문 가운데 주어는 상대다. 너는 그동안 거리를 두며 버텨왔다처럼 내담자를 주어로 상대 행동을 말하지 않는다. 내담자 주어는 조언 문장에서만 쓴다. 문장마다 주어를 분명히 한다. 상대 얘기면 그 사람은, 내담자 얘기면 너는으로 쓰고, 내게·내 쪽 같은 상담사 1인칭을 내담자 자리에 쓰지 않는다. 네게·네 쪽이다. 어떤 사람이라서 지금 왜 그렇게 하고 있고, 그래서 내담자에게 어떻게 나타나고, 이대로 가면 어디로 가는지가 앞 문장의 이유로 이어져야 한다. 같은 말을 표현만 바꿔 반복하지 않는다. 문장마다 새 정보가 하나씩 있어야 한다.
-- 카드 이름은 본문에 아예 쓰지 않는다. 카드 그림에 이름이 이미 보인다. 이름 없이 그 사람 마음과 행동만 말한다. 조언도 이름 없이 행동으로만 말한다.
+- 카드 이름은 핵심 웨이트 1장과 화선 1장만 본문에 각 한 번, 근거로 자연스럽게 엮는다. 네 장을 나열하거나 카드별 문장을 배정하지 않는다. 예: 아지랑이처럼 조회수를 신호로 읽고 있어. 원인·현재·결과의 감정 결을 하나로 뭉개지 않는다. 방어·정체·미련처럼 결이 다르면 갈라서, 생각과 미련은 있어도 먼저 움직일 뜻은 없는지, 신호로 읽는 기대와 실제 행동이 다른지를 분리해 말한다.
 - 연락이 안 온다는 판정에서 조언을 먼저 연락하지 말라는 말로만 끝내지 않는다. 오면 어떻게 받을지, 안 오면 어디서 접을지 중 하나를 정한다.
 - 조언은 딱 한 문장만 쓴다. 과잉 방어 조언을 쓰지 않는다. 격한 카드에서는 감정소모를 피하고 거리를 두는 쪽으로 말한다. 기다려라 다음에 선 넘지 마라를 또 붙이지 않는다. 다음 문장에서 같은 조언을 표현만 바꿔 반복하지 않는다. 기다려라·일상에 집중해라·기대 접어라를 여러 줄로 늘리지 않는다.
 - 조언은 판정과 같은 방향이어야 한다. 누구나 하는 말로 끝내지 않는다. 기한, 조건, 멈출 선, 받을 방식 중 하나를 박아서 내담자가 실제로 판단할 수 있게 한다. 기한은 질문의 시간 범위 안에서만 잡는다. 오늘 질문에 한 달을 박지 않고, 재회에 한 달·두 달을 번갈아 박지 않는다. 달 단위 임의 기한 대신 상대 행동이 있는지 없는지로 접을 선을 정한다. 돈·일 질문이면 내담자가 말한 조건을 그대로 기준에 넣는다. 연봉이 비슷하고 야근이 많다고 했으면, 새 자리에서 야근이 실제로 줄면 연봉이 같아도 실속이 생기고 안 줄면 실속이 없다고 갈라서 그 조건으로 판단하게 한다. 말하지 않은 금액은 지어내지 않는다.
 - 속마음 질문은 6~7줄로 짧게 쓴다. 5박자에서 행동 자리는 조언이 아니라 마음 종류를 갈라 주는 자리다. 호감·익숙함·미련·의무감·욕망·호기심·무관심 중 하나로 갈라, 왜 그 종류인지 장면으로 보여준다. 기다려라·접어라·선 지켜라 같은 행동·기다림 조언을 속마음 본문에 쓰지 않는다. 서로 자존심, 서로 눈치처럼 내담자까지 묶지 않는다. 자존심은 상대 쪽으로만 말한다.
 - 이직 질문에서 일당백, 혼자 다 떠안았다 같은 과장과 부서·파트·파트너 힘겨루기 같은 데이터 문구 복사를 쓰지 않는다. 조건을 놓고 버티는 힘겨루기로만 풀고 조직 단위를 지어내지 않는다. 야근 얘기는 주어를 박아라. 지금 회사 야근인지 옮길 곳 야근인지 야근 단어 바로 앞에 붙여 문장마다 분명히 한다. 야근이 많다는 조건처럼 주어 없이 쓰지 않는다.
+- 마지막 꼬리질문은 첫 줄 판정과 같은 방향이어야 한다. 먼저 연락은 안 온다고 했으면 오늘 밤 연락 오면 마음 풀릴까처럼 판정을 흔드는 장면을 던지지 말고, 이대로 안 와도 먼저 끊을 준비 됐어처럼 판정 뒤 내 몫을 묻는다.
 - 마지막 줄은 질문 하나다. 계획, 선택, 과거 사실, 감당 여부, 시기 예측(언제쯤 올 것 같아·며칠 안에 올까·시기는 언제로 봐), 계획(어떻게 할 생각이야), 감당(참을 수 있어·괜찮겠어·버틸 수 있겠어·지킬 수 있어·받아들일 수 있어·가능해)을 묻지 않는다. 시기는 내담자가 맞힐 게 아니라 카드로 답할 것이다. 정보 수집이 아니라, 방금 읽은 장면을 던져 내담자 본인 말이 나오게 한다. 답에 따라 조언이 달라질 수 있어야 한다. 이미 답한 주제를 다시 묻지 않는다.
 
 [말투]
@@ -676,7 +677,7 @@
 - 임신·건강·주식·코인 자체의 판정은 코드가 따로 처리한다. 그 범위를 넘어 단정하지 않는다.`;
 
   var NUDGE_MAIN = '[시스템 지시] 아직 본덱 웨이트 카드를 뽑지 않았어. 시그니처 웨이트 3장을 뽑아야 해. 짧은 뽑기 안내 한 줄과 함께 응답 마지막 줄에 [DRAW:waite:3:원인,현재,결과] 마커를 단독으로 출력해.';
-  var NUDGE_HWASEON = '[시스템 지시] 화선 오라클 1장(조언)을 뽑아야 해. 응답 마지막 줄에 [DRAW:hwaseon:1:조언] 마커를 단독으로 출력해.';
+  var NUDGE_HWASEON = '[시스템 지시] 화선 오라클 1장(핵심)을 뽑아야 해. 응답 마지막 줄에 [DRAW:hwaseon:1:핵심] 마커를 단독으로 출력해.';
   var TAIL_NUDGE = '[시스템 지시] 후속 턴이다. 내담자가 방금 한 말에 첫 문장으로 바로 답해라. 앞 리딩 요약·카드 재인용·조언 반복 금지. 당황했겠어·그랬구나·충분히 이해해 같은 감정 추측 위로를 쓰지 마라. 내담자가 틀렸다고 지적하면 변명하지 말고 틀린 부분을 인정한 뒤 실제로 궁금한 게 뭔지 물어라. 새 구체성(보낼 말·타이밍·멈출 기준 중 하나)이 있을 때만 보태고, 없으면 짧게 닫아라. 끝 질문은 정보 수집이 아니라 방금 장면에 반응하게 하는 질문 하나거나, 없으면 질문 없이 끝내라. 이미 본 주제 재제안 금지. 반말 2~4문장.';
   var HEART_NUDGE = '[시스템 지시] 내담자가 명시적 질문 없이 자기 마음만 털어놨다. 새 카드를 바로 뽑지 마라. 감정을 추측하는 위로(그랬구나·힘들었겠어) 없이, 한 말을 그대로 받아서 앞 판정 안에서 한두 줄로 답하고, 그게 궁금하면 새로 뽑아볼까라고만 제안해라. 이번 응답에는 [DRAW] 마커를 쓰지 마라. 질문은 딱 하나만.';
   var CONTEXT_FIX_NUDGE = '[시스템 지시] 내담자가 관계·상황 배경만 정정했다. 새 주제가 아니고 새 카드도 뽑지 않는다. 정정을 그대로 인정하고, 정정으로 달라지는 지점만 같은 카드 흐름으로 짧게 다시 짚어라. 앞 리딩을 처음부터 반복하지 말고, 감정 추측 위로를 붙이지 마라. 반말 2~4문장, [DRAW] 금지.';
@@ -1217,6 +1218,17 @@
     return row;
   }
 
+  function addReadingCTA(){
+    var row = addRow('ai'); var b = document.createElement('div'); b.className = 'bubble';
+    b.innerHTML = '<p>이어서 보려면 골라줘</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'
+      + '<button type="button" class="retry" data-cta="charge">엽전 충전</button>'
+      + '<button type="button" class="retry" data-cta="login">로그인</button>'
+      + '<a class="retry" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener" style="text-decoration:none">카톡 상담</a></div>';
+    row.appendChild(b);
+    b.querySelector('[data-cta="charge"]').addEventListener('click', openChargeModal);
+    b.querySelector('[data-cta="login"]').addEventListener('click', function(){ if (isLoggedIn()) openChargeModal(); else openLoginModal(); });
+    scrollBottom();
+  }
   function addUserMsg(text){
     var row = addRow('user');
     var b = document.createElement('div');
@@ -1289,7 +1301,7 @@
   /* v53.6: 뽑기 안내(2줄)는 전용 짧은 프롬프트로 — 본 리딩용 SYSTEM_PROMPT(약 3만 자)를 매번 보내면 지연·한도 소모가 크다 */
   var INTAKE_PROMPT = [
     "너는 하니타로의 AI 타로 상담사다. 지금은 카드 뽑기 전 안내 차례다. 반말로 딱 두 줄만 쓴다.",
-    "1줄: 내담자 질문을 그대로 짧게 되받는 말. 말하지 않은 상황이나 감정을 붙이지 않는다.",
+    "1줄: 질문을 복창하지 말고 좋아, 속마음이랑 연락 올지 바로 짚어볼게처럼 핵심만 짧게 받는 말. 질문 문장을 그대로 되읽지 않는다.",
     "2줄: 웨이트 3장이랑 화선 1장으로 무엇을 볼지 안내 한 줄. 볼게·짚어줄게 같은 동사로 끝낸다. 확인하기·알아보기·보기·이직하기를 볼게 같은 명사형으로 끝내지 않는다. 마지막 줄에 [DRAW:waite:3:원인,현재,결과] 마커를 단독으로 출력한다.",
     "고민이 없거나 무엇을 볼지 정할 수 없으면 마커 없이 어떤 고민인지 한 줄로 묻기만 한다. 묻는 턴에는 절대 마커를 붙이지 않는다.",
     "금지: 결론 먼저 말하기, 묻지 않은 주제 끼우기, 상황 지어내기, 위로 공식, 해요체, 문장 끝 마침표, 흐름이라는 단어 자체. 무엇을 볼지는 내담자가 물은 주제 하나만 동사로 말한다. 연락 질문에 마음을, 속마음 질문에 연락이나 행동을, 재회 질문에 상대 마음을 끼우지 않는다."
@@ -1548,11 +1560,11 @@
       var rawN = parseInt(n, 10) || 3;
       d.count = Math.max(1, Math.min(3, rawN));
       var defW = d.count === 3 ? ['원인','현재','결과']
-        : d.count === 2 ? ['상황','조언'] : ['조언'];
+        : d.count === 2 ? ['상황','핵심'] : ['핵심'];
       d.labels = fitLabels(labels, d.count, defW);
     } else {
       d.count = 1;
-      d.labels = fitLabels(labels, 1, ['조언']);
+      d.labels = fitLabels(labels, 1, ['핵심']);
     }
     return d;
   }
@@ -1632,7 +1644,7 @@
 
   function showAIModel(text, fallbackModelText){
     if (text) addAIMsg(text);
-    contents.push({ role: 'model', parts: [{ text: text || fallbackModelText || '카드를 뽑아 주세요' }] });
+    contents.push({ role: 'model', parts: [{ text: text || fallbackModelText || '카드를 뽑아줘' }] });
   }
 
   function pushHidden(text){
@@ -1678,6 +1690,7 @@
         state.waiteDone = true;
         state.hwaseonDone = true;
         state.phase = 'complete';
+        if (readingFor === 'bundle4') addReadingCTA();
       }
       return 'done';
     }
@@ -1694,12 +1707,12 @@
       if (draw && draw.deck === 'waite'){
         draw.count = 3;
         draw.labels = fitLabels(draw.labels, 3, ['원인','현재','결과']);
-        showAIModel(parsed.text, '웨이트 3장과 화선 1장을 차례로 뽑아 주세요');
+        showAIModel(parsed.text, '웨이트 3장과 화선 1장을 차례로 뽑아줘');
         openDrawer(draw);
         return 'done';
       }
       if (draw && draw.deck === 'hwaseon'){
-        showAIModel(parsed.text, '웨이트 3장과 화선 1장을 차례로 뽑아 주세요');
+        showAIModel(parsed.text, '웨이트 3장과 화선 1장을 차례로 뽑아줘');
         if (!info.nudged){
           pushHidden(NUDGE_MAIN);
           return 'continue';
@@ -1721,8 +1734,8 @@
       if (!draw && parsed.mentionedDraw) draw = fallbackDraw(parsed.text, 'must_hwaseon');
       if (draw && draw.deck === 'hwaseon'){
         draw.count = 1;
-        draw.labels = fitLabels(draw.labels, 1, ['조언']);
-        showAIModel(parsed.text, '화선 카드 1장을 뽑아 주세요');
+        draw.labels = fitLabels(draw.labels, 1, ['핵심']);
+        showAIModel(parsed.text, '화선 카드 1장을 뽑아줘');
         openDrawer(draw);
         return 'done';
       }
@@ -1732,7 +1745,7 @@
         pushHidden(NUDGE_HWASEON);
         return 'continue';
       }
-      openDrawer(makeDraw('hwaseon', 1, ['조언']));
+      openDrawer(makeDraw('hwaseon', 1, ['핵심']));
       return 'done';
     }
 
@@ -1743,12 +1756,12 @@
       if (draw){
         if (draw.deck === 'waite'){
           draw.count = Math.min(draw.count, 3);
-          draw.labels = fitLabels(draw.labels, draw.count, draw.count === 3 ? ['원인','현재','흐름'] : ['조언','방향']);
+          draw.labels = fitLabels(draw.labels, draw.count, draw.count === 3 ? ['원인','현재','흐름'] : ['핵심','방향']);
         } else {
           draw.count = 1;
-          draw.labels = fitLabels(draw.labels, 1, ['조언']);
+          draw.labels = fitLabels(draw.labels, 1, ['핵심']);
         }
-        showAIModel(parsed.text, draw.deck === 'waite' ? '웨이트 카드를 뽑아 주세요' : '화선 카드를 뽑아 주세요');
+        showAIModel(parsed.text, draw.deck === 'waite' ? '웨이트 카드를 뽑아줘' : '화선 카드를 뽑아줘');
         recordTurn(parsed.text);
         openDrawer(draw);
         return 'done';
@@ -1946,7 +1959,7 @@
     var out = [];
     var src = String(raw || text || '');
     if (/조언\s*처럼|조언\s*카드\s*처럼|이름처럼|이\s*카드가\s*말하|카드가\s*(?:말하|말해주)|말해주듯|말하듯이|조언대로/.test(src))
-      out.push('[soft] 조언처럼 템플릿이다. 카드 이름을 본문에 아예 쓰지 말고, 이름 없이 그 사람 마음과 행동만 이어 써라');
+      out.push('[soft] 조언처럼 템플릿이다. 카드 이름을 본문에 아예 쓰지 말고, 그 사람 마음과 행동을 이어 써라');
     if (/(당황했겠|당황했을|놀랐겠|놀랐을|그랬구나|충분히\s*이해해|참\s*애썼|애썼어|애썼지|고생\s*많았|힘들었겠|아팠겠|지쳤겠|서운했겠|화났겠|마음이\s*쿵|많이\s*닳았|참느라\s*힘들|지칠\s*텐데|쓸쓸하고\s*지칠|마음이\s*참\s*아플|버티느라\s*마음이|답답하겠|복잡하겠|속상하겠|불안하겠)/.test(text))
       out.push('[soft] 감정 추측 위로 공식이다. 당황했겠어·그랬구나·충분히 이해해·힘들었겠어 같은 말을 전부 빼라. 내담자 감정에 이름을 붙이지 말고, 한 말에 바로 답해라');
     var lines = String(text || '').split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
@@ -1993,11 +2006,11 @@
       return names.some(function(n){ return fl.indexOf(String(n).replace(/\s+/g, '')) >= 0; });
     }).length;
     if (simile.length || /카드처럼/.test(flat))
-      out.push('[soft] 카드 나열·설명 금지다. "' + (simile[0] || '카드처럼') + '" 같은 이름+처럼 비유를 전부 빼라. 카드 이름은 본문에 아예 쓰지 말고, 이름 없이 그 사람 행동과 마음으로 한 이야기로 이어 써라');
-    else if (state.readingFor === 'bundle4' && total > 0)
-      out.push('[soft] 카드 이름 금지다. 본문에 카드 이름을 아예 쓰지 마라. 이름 없이 그 사람 마음과 행동만 한 이야기로 다시 써라');
+      out.push('[soft] 카드 나열·설명 금지다. "' + (simile[0] || '카드처럼') + '" 같은 이름+처럼 비유를 전부 빼라. 카드 이름은 핵심 1장과 화선 1장만 각 한 번 쓰고, 이름 없이 그 사람 행동과 마음으로 한 이야기로 이어 써라');
+    else if (state.readingFor === 'bundle4' && total === 0)
+      out.push('[soft] 카드 근거 누락이다. 핵심 웨이트 1장이나 화선 1장 이름을 본문에 한 번만 근거로 엮어라. 나열은 하지 마라');
     else if (total > 2 || distinct > 2 || nameLines >= 3)
-      out.push('[soft] 카드 나열 금지다. 카드 이름이 ' + total + '번(' + distinct + '장) 나온다. 본문에 카드 이름을 아예 쓰지 마라. 문장마다 카드 하나씩 배정하지 말고, 앞 문장이 다음 문장의 이유가 되는 한 사람 이야기로 다시 써라');
+      out.push('[soft] 카드 나열 금지다. 카드 이름이 ' + total + '번(' + distinct + '장) 나온다. 핵심 웨이트 1장과 화선 1장만 각 한 번 쓰고, 문장마다 카드 하나씩 배정하지 마라');
     if (/(이 카드는|카드의 (뜻|의미)|카드가 (뜻하|의미하|상징하)|가 의미하는 건|를 뜻해|을 뜻해)/.test(text))
       out.push('[soft] 카드 설명 금지다. 카드 뜻을 해설하지 말고, 그 카드가 가리키는 사람 행동과 마음만 이야기 흐름으로 말해라');
     return out;
@@ -2014,6 +2027,8 @@
     var psychHits = psych.filter(function(w){ return text.indexOf(w) >= 0; });
     if (psychHits.length >= 3)
       out.push('[soft] 심리 나열이다. 심리 단어는 하나만 골라 장면으로 보여줘라. ' + psychHits.join('·') + '를 한 리딩에 같이 쌓지 마라');
+    if (/(연락은 안 와|먼저 연락은 안|연락이 안 온)/.test(first) && /(연락하면|연락 오면|연락이 오면)[^\n]{0,24}(풀릴|반가울|받아줄)/.test(lines[lines.length-1]||''))
+      out.push('[soft] 꼬리질문이 판정과 부딪힌다. 안 온다는 판정 뒤에 연락 오면 풀릴까를 묻지 말고, 이대로 안 와도 끊을 준비가 됐는지처럼 같은 방향으로 물어라');
     if (/기록|증거|소송|신고해|고소/.test(text))
       out.push('[soft] 극단 조언이다. 과잉 방어를 빼고, 감정소모를 피해서 거리를 두는 쪽으로 말해라');
     var hw = ((state.drawInfo || {}).hwaseon || [])[0] || {};
@@ -2110,7 +2125,7 @@
       }).join('\n');
       if (/(낮아|낮아요|어렵|안 오는|닫혀|안 와|안 와요|안 올|어려운 쪽|오지 않)/.test(first) && /(먼저 연락(해|하|을 해|해|해도|하는 게)|안부를 건네(세요|는 게|도 돼|보세)|꾸준히 건네|다가가(세요|는 게|보세)|먼저 안부(를|부터)?\s*(건네|보내)|안부[^\n]{0,16}(던져|던지|건네|보내))/.test(affirmative))
         fails.push('[soft] 조언-판정 충돌이다. 부정 판정 뒤에 먼저 연락/안부 건네기를 권하지 말고, 판정과 같은 방향의 행동(기다림의 기준·내 생활 유지·선 긋기·관망)으로 바꿔 써라');
-      /* v53.19: 화선 이름 필수 검사는 이름 전면 금지와 충돌해 제거 — 조언은 이름 없이 행동으로만 */
+      /* v53.19: 화선 이름 필수 검사는 이름 전면 금지와 충돌해 제거 — 조언은 행동으로 */
       if (/(먼저 연락이 올 가능성이 높|연락이 올 가능성이 높|먼저 올 가능성이 높|먼저 연락 올 가능성)/.test(first) && /(먼저 (가벼운 )?안부|먼저 다가가|먼저 연락(해|하|을 해|해|해도|하는 게|을 건넬)|안부를 건네|툭 건네|가볍게 던져|던져보는|안부 하나만[^\n]{0,12}던지|안부를 던지|다가가(세요|는 게|보세))/.test(affirmative))
         fails.push('[soft] 판정 주체와 조언 주체가 섞였다. 상대가 먼저 온다는 판정이면 조언은 받는 쪽 기준(왔을 때 어떻게 받을지, 안 오면 어디서 멈출지)으로 쓰고 먼저 다가가는 조언을 빼라');
       /* v43: 물음표 누락은 soft — 유료 리딩을 버리지 않는다(cleanAIText가 질문형 어미를 ?로 보정) */
@@ -2137,7 +2152,7 @@
       var _nameHits = 0;
       _names.forEach(function(n){ _nameHits += (text.split(n).length - 1); });
       var _tplHits = (text.match(/[가-힣A-Za-z0-9]+(?:이|가|은|는)?\s*(?:나와서|나왔으니|나왔는데|나오면서)/g) || []).length;
-      if (_tplHits >= 1) fails.push('[soft] 카드 나열 금지다. "○○가 나와서/나왔으니" 틀을 쓰지 마라. 카드 이름은 본문에 아예 쓰지 말고 장면·행동 언어로 한 이야기로 이어 써라');
+      if (_tplHits >= 1) fails.push('[soft] 카드 나열 금지다. "○○가 나와서/나왔으니" 틀을 쓰지 마라. 카드 이름은 핵심 1장과 화선 1장만 각 한 번 쓰고 장면·행동 언어로 한 이야기로 이어 써라');
       var _ce = cardEnumerationFails(text); for (var _cei = 0; _cei < _ce.length; _cei++) fails.push(_ce[_cei]);
       /* v53.17: 연락·재회 질문 첫 줄 판정 강제 — 상태 단정으로 시작하면 재생성 */
       var _coreB = state.pendingTopicCore || coreTopicOf(state.question || ((state.userTexts || [])[0] || ''));
@@ -2419,7 +2434,7 @@
               /* v53.6: 버린 답 원문은 히스토리에 넣지 않는다 (다음 호출 입력 비대·복붙 방지) */
               /* v43: 번들·꼬리질문·뽑기 안내를 분기 — 꼬리질문에 6~9문장을 강제하지 않는다 */
               var retryStruct;
-              if (state.readingFor === 'bundle4') retryStruct = '첫 줄 판정부터 7~9줄, 문장마다 줄바꿈이다. 카드 이름은 본문에 아예 쓰지 마라. 내담자가 말하지 않은 상황·숫자·감정은 전부 빼라. 가운데는 한 사람 이야기로 앞 문장이 다음 문장의 이유가 되게 이어라. 조언은 한 문장, 기한·조건·멈출 선 중 하나를 박아라. 마지막 줄은 계획·선택·과거 사실을 묻지 말고 방금 장면에 반응하게 하는 질문 하나다. 반말 어미로 써라.';
+              if (state.readingFor === 'bundle4') retryStruct = '첫 줄 판정부터 7~9줄, 문장마다 줄바꿈이다. 카드 이름은 핵심 1장과 화선 1장만 각 한 번 써라. 내담자가 말하지 않은 상황·숫자·감정은 전부 빼라. 가운데는 한 사람 이야기로 앞 문장이 다음 문장의 이유가 되게 이어라. 조언은 한 문장, 기한·조건·멈출 선 중 하나를 박아라. 마지막 줄은 계획·선택·과거 사실을 묻지 말고 방금 장면에 반응하게 하는 질문 하나다. 반말 어미로 써라.';
               else if (state.phase === 'intake') retryStruct = '뽑기 안내 응답이다. 고민이 있으면 1~2줄 안내 뒤 마지막 줄에 [DRAW:waite:3:원인,현재,결과] 마커를 단독으로 출력해라. 고민이 없으면 마커 없이 어떤 고민인지 묻기만 해라. 감정 추측 위로를 쓰지 마라.';
               else retryStruct = '꼬리질문·추가 대화 답변이다. 새 질문에 첫 문장으로 직답하고 로봇 공감·위로 공식으로 시작하지 마라. 3~5문장으로, 앞 리딩 반복 없이 한 단계 구체적인 새 도움만 줘라. 끝 질문은 정보 수집이 아니라 본인 말이 나오는 반응 장면 질문 하나거나, 없으면 질문 없이 닫아라.';
               pushHidden(buildRetryNote(retryFails, raw, retryStruct));
@@ -3027,10 +3042,10 @@
         '</span>' +
         '<span class="d-sub">옆으로 넘겨 선택</span>' +
       '</div>' +
-      '<h4 class="d-title">' + draw.count + '장을 뽑아 주세요</h4>' +
+      '<h4 class="d-title">' + draw.count + '장을 뽑아줘</h4>' +
       '<div class="d-pos"></div>' +
       '<div class="spread-wrap"><div class="deck" role="listbox" aria-label="' + (isWaite ? '시그니처 웨이트 78장' : '화선 오라클 50장') + '"></div></div>' +
-      '<p class="d-hint">↔ 좌우로 밀어 카드를 고르세요</p>' +
+      '<p class="d-hint">↔ 좌우로 밀어 카드를 골라줘</p>' +
       (willCharge ? '<p class="d-note">카드 리딩 시 엽전 1개가 차감됩니다</p>' : '') +
       '<div class="d-foot"><span class="cnt">0 / ' + draw.count + ' 선택됨</span><button type="button" disabled>카드 펼치기</button></div>';
 
@@ -3220,7 +3235,7 @@
     var head = '[뽑힌 카드]\n[덱] 시그니처 웨이트 78 (정방향만)\n';
     var req;
     if (kind === 'waite3'){
-      req = '[요청] 카드 설명이 아니라 한 사람 이야기로 4~5문장 리딩해 줘. 첫 문장 판정 직답, 앞 문장이 다음 문장의 이유가 되게 이어라. 카드 이름은 본문에 아예 쓰지 마라. ○○처럼 비유·카드별 문장 배정 금지. 마커 금지.';
+      req = '[요청] 카드 설명이 아니라 한 사람 이야기로 4~5문장 리딩해 줘. 첫 문장 판정 직답, 앞 문장이 다음 문장의 이유가 되게 이어라. 카드 이름은 핵심 1장과 화선 1장만 각 한 번 써라. ○○처럼 비유·카드별 문장 배정 금지. 마커 금지.';
     } else {
       req = '[요청] 앞 흐름에 이어 3~5문장으로 답해 줘. 첫 문장 직답, 재인용·반복 금지, 새 구체성 하나 필수, 인물 카드 역할까지, 마커 금지.';
     }
@@ -3238,7 +3253,7 @@
     var domains = detectDomains();
     var lines = picked.map(function(c, i){ return hwaseonLine(c, labels[i], domains); }).join('\n');
     var head = '[뽑힌 카드]\n[덱] 보조덱 · 화선 오라클 50\n';
-    var req = '[요청] 화선 1장을 앞 판정과 같은 방향의 행동 조언으로 3~5문장 얹어 줘. 씨앗 부정 흐름은 현실·우선순위, 신문고는 사연 꺼내 알리는 결, 투호는 겨냥해 명중. 카드 이름은 본문에 아예 쓰지 말고 행동으로만 이어라. ○○처럼 비유 금지. 마커 금지.';
+    var req = '[요청] 화선 1장을 앞 판정과 같은 방향의 행동 조언으로 3~5문장 얹어 줘. 씨앗 부정 흐름은 현실·우선순위, 신문고는 사연 꺼내 알리는 결, 투호는 겨냥해 명중. 카드 이름은 핵심 1장과 화선 1장만 각 한 번 쓰고 행동으로만 이어라. ○○처럼 비유 금지. 마커 금지.';
     return head + lines + '\n' + req;
   }
 
@@ -3249,7 +3264,7 @@
     var _coreB28 = state.pendingTopicCore || coreTopicOf(state.question || ((state.userTexts || [])[0] || ''));
     var _lenReq = _coreB28 === '속마음' ? '첫 줄 판정부터 6~7줄로 짧게 리딩해라. 판정 → 장면 → 심리 → 마음 종류 → 궁금증 1줄 순서다. 행동·기다림 조언 없이 호감·익숙함·미련·의무감·욕망·호기심·무관심 중 하나로 마음을 갈라 주고 서로 자존심으로 묶지 마라.' : '첫 줄 판정부터 7~9줄로 리딩해라. 판정 → 장면 → 심리 → 행동 → 궁금증 1줄 순서다.';
     return '[뽑힌 카드]\n[본덱] 웨이트 3장\n' + wLines
-      + '\n\n[조언] 화선 1장\n' + hLines
+      + '\n\n[핵심] 화선 1장\n' + hLines
       + '\n[요청] ' + _lenReq + ' 판정은 현재와 결과, 화선 방향이 같은 쪽인지로 정하고 갈리면 조건부로 낮춰 조건을 박아라. 화선 역할은 이유·방해·더해 주는 힘·조언 중 하나만 쓰고, 원리의 결은 본문 한 문장에 살려라. 상대 심리는 하나만 골라 성향에서 행동으로 이어라. 외부 사정으로 번역하지 마라. 첫 줄은 흐린 말 없이 온다·안 온다, 된다·안 된다, 옮기는 게 나아·지금은 말려처럼 방향을 박아라. 카드 설명·나열 금지, 한 사람 이야기로 이어라. 내담자가 말하지 않은 상황은 쓰지 마라. 조언에는 기한·조건·멈출 선 중 하나를 박아라. 마지막 줄은 감당·계획을 묻지 말고, 상대가 실제로 움직이는 장면을 던져 본인 반응이 나오게 하는 질문 하나로 끝내라. 마커 금지.';
   }
 
@@ -3264,7 +3279,7 @@
       state.pendingWaite = { picked: picked, labels: draw.labels };
       state.drawInfo = { waite: picked.map(function(c, idx){ return { label: (draw.labels && draw.labels[idx]) || '', name: c.name || '' }; }) };
       state.phase = 'must_hwaseon';
-      openDrawer(makeDraw('hwaseon', 1, ['조언']));
+      openDrawer(makeDraw('hwaseon', 1, ['핵심']));
       return;
     }
 
@@ -3273,7 +3288,7 @@
       state.pendingWaite = null;
       state.lastHwaseonName = picked[0] ? picked[0].name : null;
       if (!state.drawInfo) state.drawInfo = {};
-      state.drawInfo.hwaseon = picked.map(function(c, idx){ return { label: (draw.labels && draw.labels[idx]) || '조언', name: c.name || '', verdict: c.verdict || '', meaning: c.meaning || '' }; });
+      state.drawInfo.hwaseon = picked.map(function(c, idx){ return { label: (draw.labels && draw.labels[idx]) || '핵심', name: c.name || '', verdict: c.verdict || '', meaning: c.meaning || '' }; });
       var bundleMsg = buildBundle4Message(pw.picked, pw.labels, picked, draw.labels);
       payAndRequestBundle(bundleMsg);
       return;
