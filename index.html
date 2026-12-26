@@ -1993,6 +1993,9 @@
         if (state.pendingCharge > 0){
           state.pendingCharge = 0;
           if (!isReviewBypass() && !isLoggedIn()){ coins += 1; saveCoins(); }
+        } else {
+          /* 이 턴 차감이 이미 정산됐으면(마커 없이 문구로 뽑기 안내가 온 경우) 새 리딩은 그 차감 1개로 본다 — 2중 차감 방지 */
+          state.freeRedraw = true;
         }
         showAIModel(parsed.text, '웨이트 카드 3장부터 뽑아줘');
         recordTurn(parsed.text);
