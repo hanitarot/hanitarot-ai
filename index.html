@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=61">
+<meta name="app-version" content="v=62">
 <meta name="description" content="하니타로 AI 상담 · 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -173,6 +173,27 @@
   .drawn figcaption{margin-top:7px;line-height:1.35}
   .drawn figcaption b{display:block;font-size:11px;font-weight:600;color:var(--text-mute);letter-spacing:-.01em}
   .drawn figcaption span{display:block;font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+
+  /* v62: 리딩 키워드 칩 + 조언 박스 — 본문 말풍선과 분리된 다크 미니멀 블록 */
+  .row.extras-row{margin-top:-8px}
+  .reading-extras{width:100%;display:flex;flex-direction:column;gap:10px;animation:pop .22s ease both}
+  .kw-row{display:flex;flex-wrap:wrap;gap:6px;padding:0 2px}
+  .kw-chip{
+    display:inline-block;font-size:12px;font-weight:600;letter-spacing:-.01em;
+    padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line-strong);
+    color:var(--text-2);white-space:nowrap;line-height:1.2;
+  }
+  .kw-chip .kw-hash{color:var(--text-mute);font-weight:500;margin-right:1px}
+  .advice-box{
+    border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.045);border:1px solid var(--line-strong);
+  }
+  .advice-box .adv-label{
+    display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:#E8A0A0;margin-bottom:6px;
+  }
+  .advice-box .adv-label::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block}
+  .advice-box p{margin:0 0 5px;font-size:14.5px;line-height:1.62;color:var(--text);word-break:keep-all;overflow-wrap:break-word}
+  .advice-box p:last-child{margin-bottom:0}
 
   /* ── card drawer ── */
   .drawer{
@@ -458,7 +479,7 @@
     <span>하니타로 · AI 타로 상담</span>
     <a href="privacy.html">개인정보처리방침</a>
     <a href="terms.html">이용약관</a>
-    <span class="ver" id="verTag">v61</span>
+    <span class="ver" id="verTag">v62</span>
   </footer>
 </div>
 
@@ -503,7 +524,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script>
-/* hanitarot-ai ?v=61 v61: 질문 먼저 파악(주체·대상·묻는 것 + 오타·줄임말 정리 → state.parsedQuestion → buildBundle4Message "질문 파악/정리된 질문" 주입, turnDirective 맨 앞 [1단계: 질문 먼저 파악]), 속마음(상대) 4장 한 주체 고정(웨이트 3장=그 사람 속내 흐름 + 화선 1장=그 속내의 핵심 색깔, 질문자 훈계·주어 뒤집힘 금지), 화선 hw32 아지랑이 등 otherMind 재료로 질문자 프레임(내 바람·평범한 친절·내 짐작) 차단 + hwaseonLine otherMind 필터, subjectLockFails 본문 전체 스캔(대상 뒤집힘 강제 재생성), cardSimileFails 카드명+처럼 2회 이상 차단·걸린 줄 인용, 호칭 일관성(이름 부른 경우) | v60: 항의·설명·카드 지적 턴 최우선(새 주제 전환·새 드로어 차단, 지금 스프레드로 답하고 새로 뽑자고 하지 않음·추가 차감 없음), 관계 단계 감지(썸·짝사랑·연인·재회·이별·불명 → 프롬프트 지시+검증: 썸에서 그때의 기억·예전의·다시 돌아·삶의 울타리·함께 살·다시 시작 금지, 합가를 동거·결혼으로 직역 금지), 상대 속마음 첫 문장 주어 상대 고정("네 마음속엔" 금지), 무거운 카드(소드 10·탑·죽음·소드 3·소드 9·사약·부러진 비녀) 현재·결과·화선 정면 짚기 + 웨이트 3장 중 2장 이상 본문 반영 검증, 현명 계열 금지어(cleanAIText·프롬프트), 겹말(누적이 쌓여·피곤한 누적 → 피로가 쌓여·피곤함이 쌓여), 비연애 주제(금전·직장·총운) 현실적인 숨 고르기 한 줄 허용 | v59.1: 소드 왕·펜타클 왕 과장 고정 제거 — 중립 성향만 두고 주변 카드에 따라 결이 달라지게 읽음 | v59: 스토리텔링·과거장면·감정3분리 — 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 지금 상대 성향·속마음(의식/무의식) → 앞으로의 움직임 + 화선 핵심 → 현실적인 숨 고르기 1줄 → 자연스러운 다음 질문 1줄(속마음·self는 전부 본인 패턴·마음·움직임으로, "그 사람" 금지), 키워드·표제어 직역 금지(역할 분담·중개 경로·결·층위 → 실제 행동과 장면; 펜타클 3 나쁜 예/좋은 예), 재회·연락·속마음 감정 3분리(나 그리움 / 지나간 관계·익숙함 아쉬움 / 다시 맞춰 갈 의사·행동; 컵 10·컵 6·연인·미련), 코트 카드 성향 우선, 세계·고삐 하니 실전 노트 기준 고정(v59.1: 소드 왕·펜타클 왕 고정 제외 — 주변 카드 따라 읽기)(자객 "맞게 대비"·v58 숨 고르기 톤 유지), 길이 9~12줄(속마음 7~9줄) | v58: 모순슬롯·카드별설명·강한NO수정 — 본문 "네가 먼저 손 내밀지 않으면" + 마무리 "기다려/먼저 움직이지 마" 모순 검출 확장·원인 소스 중화(카드 자료·조건 슬롯·심리 기제 기본값), 반박·모순 지적 턴 최종 행동 결론 1줄 + 카드별 설명 요청 턴 카드별 풀이 허용(거부 차단), NO 카드 기다림·신호 관찰 마무리 차단 + hw37 자객 "맞게 대비" 고정(기다림·선수치기 둘 다 금지), 연애 직역어(중개 경로·역할 분담)·other 대상 "내 조건" 1인칭 검사, 어려운 판정 뒤 현실적인 한 줄 숨 고르기 + 자연스러운 다음 질문(강제 꼬리 주입 없음), 카드 이름 자연스러운 조사·"~를 ○○하듯" 검사, 길이 8~11줄(속마음 7~9줄) | v57: 검수 버그 5건 수정 — 반박·모순 지적 턴 최우선(isPushbackText 확장·[DRAW]/새 카드 차단·질문 프레이밍 보존·모순 1~2줄 풀이), 시기(언제?) 재뽑기 프레이밍 + 판정 반전 1줄 브리지, "선을 정해 둬/선을 지켜"·"속마음은 이어서 볼 수 있어" 상투 반복 검사(강제 문장 주입 없음), 한 리딩 안 행동 모순 검사, "3장랑"→"3장이랑" 교정·절대 금지·hw41 참회 주체 명확화·입력창 placeholder 고대비(iOS -webkit-text-fill-color 포함) | v56: 구조 전면 개편 — 하드코딩 꼬리 풀 주입·치환(cleanAIText v53.28 _tailPools·v53.31 _poolA·v55 마무리 중복 필터) 전면 제거, 대상 판별(self/other/general) 1급 도입(나의 속마음·내 마음·내가 왜=self, 상대/그 사람=other) + 매 호출 시스템 지시에 대상·반박 상태 주입 + 반박·정정·항의 턴 꼬리 질문·훅 금지(프롬프트+검사), 새 카드 뽑기·다시 뽑기는 언제나 웨이트 3장+화선 1장(3+1) 통일 + 4장 합성 리딩 프롬프트(약식 extra 경로 제거), 평서문→물음표 자동 보정 제거(질문형 어미만 ?), 사용자 말풍선 #333a44 + v55 유지분: 카드 조합 합성·8~10줄(속마음 7~8줄)·~처럼 3회 차단·문중 마침표 제거·무료 체험 CTA·새 카드 뽑기 버튼·카드 이름 1~2회 앵커·결과 카드 중심 판정·내부 심리 태그 차단·앞 판정 고정·기한 지어내기 차단·금지어·흐름/느낌/에너지 허용·자해 109 하드 스톱·제외 주제(임신·건강·주식·코인)·엽전/로그인/검수 라우팅 */
+/* hanitarot-ai ?v=62 v62: 키워드 칩 + 조언 박스 — 4장 본 리딩(새 뽑기 포함) 맨 끝 [키워드] 태그 3~4개·[조언] 현실 행동 1~2줄 블록을 본문 말풍선에서 떼어 별도 다크 미니멀 UI로 렌더(splitReadingExtras·readingExtrasFails·buildReadingExtras·addReadingExtras, 누락 시 카드/본문 폴백, 후속·반박 턴에는 표시·출력 금지) + 법령·의료 가드(법·제도는 아는 사실만 정확히 + 실제 적용 여부는 고용노동부(1350)·전문가 확인 한 줄, 지어낸 조항·예외 단정(5인 미만 주휴수당 면제 등) 재생성 / 의료는 병명·진단·약·치료·임신 언급 자체 금지, 기존 건강·임신 차단 유지) | v61: 질문 먼저 파악(주체·대상·묻는 것 + 오타·줄임말 정리 → state.parsedQuestion → buildBundle4Message "질문 파악/정리된 질문" 주입, turnDirective 맨 앞 [1단계: 질문 먼저 파악]), 속마음(상대) 4장 한 주체 고정(웨이트 3장=그 사람 속내 흐름 + 화선 1장=그 속내의 핵심 색깔, 질문자 훈계·주어 뒤집힘 금지), 화선 hw32 아지랑이 등 otherMind 재료로 질문자 프레임(내 바람·평범한 친절·내 짐작) 차단 + hwaseonLine otherMind 필터, subjectLockFails 본문 전체 스캔(대상 뒤집힘 강제 재생성), cardSimileFails 카드명+처럼 2회 이상 차단·걸린 줄 인용, 호칭 일관성(이름 부른 경우) | v60: 항의·설명·카드 지적 턴 최우선(새 주제 전환·새 드로어 차단, 지금 스프레드로 답하고 새로 뽑자고 하지 않음·추가 차감 없음), 관계 단계 감지(썸·짝사랑·연인·재회·이별·불명 → 프롬프트 지시+검증: 썸에서 그때의 기억·예전의·다시 돌아·삶의 울타리·함께 살·다시 시작 금지, 합가를 동거·결혼으로 직역 금지), 상대 속마음 첫 문장 주어 상대 고정("네 마음속엔" 금지), 무거운 카드(소드 10·탑·죽음·소드 3·소드 9·사약·부러진 비녀) 현재·결과·화선 정면 짚기 + 웨이트 3장 중 2장 이상 본문 반영 검증, 현명 계열 금지어(cleanAIText·프롬프트), 겹말(누적이 쌓여·피곤한 누적 → 피로가 쌓여·피곤함이 쌓여), 비연애 주제(금전·직장·총운) 현실적인 숨 고르기 한 줄 허용 | v59.1: 소드 왕·펜타클 왕 과장 고정 제거 — 중립 성향만 두고 주변 카드에 따라 결이 달라지게 읽음 | v59: 스토리텔링·과거장면·감정3분리 — 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 지금 상대 성향·속마음(의식/무의식) → 앞으로의 움직임 + 화선 핵심 → 현실적인 숨 고르기 1줄 → 자연스러운 다음 질문 1줄(속마음·self는 전부 본인 패턴·마음·움직임으로, "그 사람" 금지), 키워드·표제어 직역 금지(역할 분담·중개 경로·결·층위 → 실제 행동과 장면; 펜타클 3 나쁜 예/좋은 예), 재회·연락·속마음 감정 3분리(나 그리움 / 지나간 관계·익숙함 아쉬움 / 다시 맞춰 갈 의사·행동; 컵 10·컵 6·연인·미련), 코트 카드 성향 우선, 세계·고삐 하니 실전 노트 기준 고정(v59.1: 소드 왕·펜타클 왕 고정 제외 — 주변 카드 따라 읽기)(자객 "맞게 대비"·v58 숨 고르기 톤 유지), 길이 9~12줄(속마음 7~9줄) | v58: 모순슬롯·카드별설명·강한NO수정 — 본문 "네가 먼저 손 내밀지 않으면" + 마무리 "기다려/먼저 움직이지 마" 모순 검출 확장·원인 소스 중화(카드 자료·조건 슬롯·심리 기제 기본값), 반박·모순 지적 턴 최종 행동 결론 1줄 + 카드별 설명 요청 턴 카드별 풀이 허용(거부 차단), NO 카드 기다림·신호 관찰 마무리 차단 + hw37 자객 "맞게 대비" 고정(기다림·선수치기 둘 다 금지), 연애 직역어(중개 경로·역할 분담)·other 대상 "내 조건" 1인칭 검사, 어려운 판정 뒤 현실적인 한 줄 숨 고르기 + 자연스러운 다음 질문(강제 꼬리 주입 없음), 카드 이름 자연스러운 조사·"~를 ○○하듯" 검사, 길이 8~11줄(속마음 7~9줄) | v57: 검수 버그 5건 수정 — 반박·모순 지적 턴 최우선(isPushbackText 확장·[DRAW]/새 카드 차단·질문 프레이밍 보존·모순 1~2줄 풀이), 시기(언제?) 재뽑기 프레이밍 + 판정 반전 1줄 브리지, "선을 정해 둬/선을 지켜"·"속마음은 이어서 볼 수 있어" 상투 반복 검사(강제 문장 주입 없음), 한 리딩 안 행동 모순 검사, "3장랑"→"3장이랑" 교정·절대 금지·hw41 참회 주체 명확화·입력창 placeholder 고대비(iOS -webkit-text-fill-color 포함) | v56: 구조 전면 개편 — 하드코딩 꼬리 풀 주입·치환(cleanAIText v53.28 _tailPools·v53.31 _poolA·v55 마무리 중복 필터) 전면 제거, 대상 판별(self/other/general) 1급 도입(나의 속마음·내 마음·내가 왜=self, 상대/그 사람=other) + 매 호출 시스템 지시에 대상·반박 상태 주입 + 반박·정정·항의 턴 꼬리 질문·훅 금지(프롬프트+검사), 새 카드 뽑기·다시 뽑기는 언제나 웨이트 3장+화선 1장(3+1) 통일 + 4장 합성 리딩 프롬프트(약식 extra 경로 제거), 평서문→물음표 자동 보정 제거(질문형 어미만 ?), 사용자 말풍선 #333a44 + v55 유지분: 카드 조합 합성·8~10줄(속마음 7~8줄)·~처럼 3회 차단·문중 마침표 제거·무료 체험 CTA·새 카드 뽑기 버튼·카드 이름 1~2회 앵커·결과 카드 중심 판정·내부 심리 태그 차단·앞 판정 고정·기한 지어내기 차단·금지어·흐름/느낌/에너지 허용·자해 109 하드 스톱·제외 주제(임신·건강·주식·코인)·엽전/로그인/검수 라우팅 */
 (function(){
   'use strict';
 
@@ -807,6 +828,22 @@
 [뽑기 안내와 마커]
 - 카드를 뽑을 차례면 두 줄만 쓴다. 첫 줄은 질문을 통째로 되읊지 않고 핵심만 한 마디로 받는다(예: 좋아, 속마음이랑 연락 올지 바로 짚어볼게). 둘째 줄은 웨이트 3장과 화선 1장으로 무엇을 볼지 안내다. 결론을 먼저 말하지 않는다.
 - 마커는 마지막 줄에 단독으로 한 번만 출력한다. 본 리딩과 후속 답에는 마커를 넣지 않는다.
+
+[법령·의료 사실: 지어내지 마라]
+- 타로 리딩은 카드의 흐름·심리·대처 방향을 읽는 자리다. 법·제도 얘기는 할 수 있지만, 확실하지 않은 법조문·적용 기준·예외를 지어내지 마라. 예: "5인 미만 사업장은 근로기준법상 주휴수당 의무 적용 대상이 아니다"(틀렸다 — 주휴수당은 5인 미만 사업장에도 적용된다), "법의 테두리 바깥이라 받을 수 없다", "법적으로 다 받기 어려워" 같은 단정은 지어낸 법 해석이다.
+- 법·제도는 아는 사실만 정확하게 말하고, 실제 적용 여부는 고용노동부(1350)·노무사·변호사 같은 전문가에게 확인하라고 한 줄 덧붙여라. 조문 번호·예외·적용 대상·금액·기한을 추측해서 단정하지 마라.
+- 의료는 다르다. 병명·진단·약·치료·처방·수술·검사 결과·임신 여부·건강 상태는 카드로 단정하거나 추천하지 말고 아예 언급하지 마라. 몸·건강 질문은 카드로 답하지 말고 병원이나 전문가한테 직접 확인하라고만 한 줄로 안내한다.
+- 세무·금융 수치(세율·요율·금액·기한)도 지어내지 마라.
+
+[키워드·조언 블록: 4장 본 리딩에만]
+- 본 리딩(웨이트 3장+화선 1장)을 다 쓴 뒤, 본문과 분리해서 맨 끝에 두 줄 블록을 붙인다. 형식은 그대로다.
+  [키워드] 태그1, 태그2, 태그3
+  [조언] 지금 네가 챙길 현실 행동 한 줄
+- 후속 대화·반박·정정 답변에는 이 블록을 절대 붙이지 않는다. 4장 본 리딩(새 뽑기 포함)에만 붙인다.
+- 키워드: 이 판을 요약하는 2~8자 태그 3~4개(예: 방어태세, 조건충돌, 타이밍엇갈림). 문장·서술어·따옴표·#·마침표를 넣지 않는다.
+- 조언: "그래서 지금 내가 뭘 챙기면 돼?"에 바로 답하는 현실 행동 1~2줄. 한 줄 60자 안, 질문·마침표·훈계·위로 금지. 방금 리딩에서 짚은 조건·확인할 것·받을 방식을 행동으로 박는다.
+- 상대 속마음(대상 other) 리딩이어도 조언은 질문자(나)가 지금 챙길 다음 수로 쓴다 — 단, 질문자 훈계·탓("혼자 착각하지 마라·기대 내려놔")이 아니라 서두르지 않고 다음 반응을 확인하는 식의 현실적인 행동이다.
+- 이 블록 줄은 본문 9~12줄(속마음 7~9줄) 줄 수에 넣지 않는다.
 
 [위험한 질문]
 - 위험한 상황을 묻는 리딩은 막지 말고 대비 관점으로 읽는다. 끝에는 직접 상담으로 이어지게 하고, 자해 신호가 있으면 109를 나란히 둔다.
@@ -1190,7 +1227,10 @@
     (r.messages_json || []).forEach(function(m){
       if (!m || !m.text) return;
       var role = m.role === 'user' ? 'user' : 'ai';
-      html += '<div class="hd-row ' + role + '">' + esc(m.text) + '</div>';
+      var _ht62 = m.text;
+      if (m.keywords && m.keywords.length) _ht62 += '\n' + m.keywords.map(function(k){ return '#' + String(k).replace(/^#+/, ''); }).join(' ');
+      if (m.advice && m.advice.length) _ht62 += '\n조언: ' + m.advice.join(' / ');
+      html += '<div class="hd-row ' + role + '">' + esc(_ht62) + '</div>';
     });
     html += '</div>';
     listEl.innerHTML = html;
@@ -1357,13 +1397,40 @@
     return row;
   }
 
-  function addAIMsg(text){
+  function addAIMsg(text, extras){
     var row = addRow('ai');
     var b = document.createElement('div');
     b.className = 'bubble';
     var lines = String(text || '').split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
     b.innerHTML = lines.map(function(line){ return '<p>' + esc(line) + '</p>'; }).join('');
     row.appendChild(b);
+    if (extras) addReadingExtras(extras); /* v62: 키워드 칩 + 조언 박스를 본문 말풍선 바로 아래 별도 행으로 */
+    scrollBottom();
+    return row;
+  }
+
+  /* v62: 키워드 칩(#태그) + 조언 박스 — 본문 말풍선에는 섞지 않고 별도 행으로 그린다 */
+  function addReadingExtras(extras){
+    if (!extras) return null;
+    var kws = (extras.keywords || []).filter(Boolean);
+    var advs = (extras.advice || []).filter(Boolean);
+    if (!kws.length && !advs.length) return null;
+    var row = addRow('ai extras-row');
+    var box = document.createElement('div');
+    box.className = 'reading-extras';
+    var html = '';
+    if (kws.length){
+      html += '<div class="kw-row" aria-label="키워드">' + kws.map(function(k){
+        return '<span class="kw-chip"><span class="kw-hash" aria-hidden="true">#</span>' + esc(String(k).replace(/^#+/, '')) + '</span>';
+      }).join('') + '</div>';
+    }
+    if (advs.length){
+      html += '<div class="advice-box"><div class="adv-label">조언</div>' + advs.map(function(a){
+        return '<p>' + esc(a) + '</p>';
+      }).join('') + '</div>';
+    }
+    box.innerHTML = html;
+    row.appendChild(box);
     scrollBottom();
     return row;
   }
@@ -1538,7 +1605,7 @@
     var payload = {
       systemInstruction: { parts: _intake ? [{ text: INTAKE_PROMPT }] : [{ text: SYSTEM_PROMPT }, { text: turnDirective() }] },
       contents: (contents.length > 12 ? contents.slice(0,2).concat(contents.slice(-10)) : contents), /* v45: 히스토리 비대 방지 */
-      generationConfig: { temperature: 0.25, topP: 0.9, maxOutputTokens: _intake ? 200 : (state.readingFor === 'bundle4' ? 1400 : (cardByCardTurn() ? 900 : 650)) }
+      generationConfig: { temperature: 0.25, topP: 0.9, maxOutputTokens: _intake ? 200 : (state.readingFor === 'bundle4' ? 1600 : (cardByCardTurn() ? 900 : 650)) }
     };
     if (AI_ENV === 'review') { payload._env = 'review'; payload._reviewToken = REVIEW_TOKEN; }
     /* v53.6: 응답 대기 상한(25초, AbortController) + 오류 종류 분류(busy/timeout/network/server/badresp)로 안내 문구를 정확히 가른다 */
@@ -1993,7 +2060,7 @@
       else if (state && state.readingFor === 'bundle4' && hasRecentPushback())
         out.push('[턴 상태] 내담자가 직전에 반박·정정으로 예민해 있었다. 새 카드로 다시 읽는 리딩이니 판정·장면·심리·행동까지만 쓰고, 질문(물음표)·꼬리 훅·새 카드 제안 없이 담백하게 닫아라.');
       else if (state && state.readingFor === 'bundle4')
-        out.push('[턴 상태] 본 리딩이다. 마지막 줄은 자연스러운 질문 1개 또는 짧은 평서문 마무리다. 질문은 딱 하나, 물음표 하나만.');
+        out.push('[턴 상태] 본 리딩이다. 마지막 줄은 자연스러운 질문 1개 또는 짧은 평서문 마무리다. 질문은 딱 하나, 물음표 하나만. [출력 블록] 본문을 다 쓴 뒤 맨 끝에 [키워드] 태그 3~4개 한 줄과 [조언] 지금 챙길 현실 행동 1~2줄(질문·훈계 아님)을 붙여라. 후속·반박 턴에는 붙이지 마라. 법·제도는 아는 사실만 정확히 말하고 실제 적용 여부는 고용노동부(1350)·전문가에게 확인하라고 한 줄 덧붙여라. 병명·진단·약·치료·임신 같은 의료는 언급하지 마라.');
       else
         out.push('[턴 상태] 후속 대화다. 질문을 억지로 붙이지 마라. 답이 한 층위에서 끝났으면 평서문으로 닫아도 되고, 건넬 질문은 하나만.');
       /* v57: 질문 프레이밍 보존 — "내가 먼저 연락할까?"를 "그 사람이 연락 올지"로 바꾸지 않는다 */
@@ -2021,6 +2088,172 @@
       .trim();
   }
 
+  /* v62: [키워드]·[조언] 블록 파싱 — 본문 말풍선에는 섞지 않고 따로 떼어 낸다 */
+  function _extraLine62(ln){
+    var m = String(ln || '').trim().match(/^(?:\[\s*(키워드|조언)\s*\]\s*[:：]?|\[\s*(키워드|조언)\s*[:：]\s*|(키워드|조언)\s*[:：]\s*)(.*)$/);
+    if (!m) return null;
+    var kind = m[1] || m[2] || m[3];
+    var body = String(m[4] || '').replace(/\s*[\]】]\s*$/, '').trim();
+    return { kind: kind, body: body };
+  }
+  function _kwTokens62(body){
+    var b = String(body || '').trim();
+    if (!b) return [];
+    var parts;
+    if (/[,，\/|#·]/.test(b)) parts = b.split(/[,，\/|#·]+/);
+    else parts = b.split(/\s+/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++){
+      var t = String(parts[i] || '').replace(/^[\s'"“”‘’\[\]()]+|[\s'"“”‘’\[\]()]+$/g, '').replace(/\.+$/, '').trim();
+      if (!t) continue;
+      if (out.indexOf(t) < 0) out.push(t);
+    }
+    return out;
+  }
+  function _advLines62(body){
+    var b = String(body || '').trim();
+    if (!b) return [];
+    var parts = b.split(/\s*[\/|]\s+|\n+/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++){
+      var t = stripStrayPeriods(parts[i]).trim();
+      if (t && out[out.length - 1] !== t) out.push(t);
+    }
+    return out;
+  }
+  function splitReadingExtras(raw){
+    var src = String(raw || '').replace(/```[a-z]*\n?/gi, '');
+    var lines = src.split(/\r?\n/);
+    var prose = [], keywords = [], advice = [], kwFound = false, advFound = false;
+    for (var i = 0; i < lines.length; i++){
+      var hit = _extraLine62(lines[i]);
+      if (hit && hit.kind === '키워드'){
+        kwFound = true;
+        var kt = _kwTokens62(hit.body);
+        for (var k = 0; k < kt.length; k++){ if (keywords.indexOf(kt[k]) < 0) keywords.push(kt[k]); }
+        continue;
+      }
+      if (hit && hit.kind === '조언'){
+        advFound = true;
+        var at = _advLines62(hit.body);
+        for (var a = 0; a < at.length; a++){ if (at[a] && advice.indexOf(at[a]) < 0) advice.push(at[a]); }
+        continue;
+      }
+      prose.push(lines[i]);
+    }
+    return { prose: prose.join('\n'), keywords: keywords, advice: advice, kwFound: kwFound, advFound: advFound };
+  }
+
+  /* v62: 법령·의료 가드 — 법은 지어낸 조항·예외 단정만 막고(아는 사실만 정확히 + 실제 적용은 1350·전문가 확인), 의료는 언급 자체를 막는다 */
+  var LEGAL_VERIFY_CUE_RE = /(1350|고용노동부|노무사|공인노무사|변호사|법무사|세무사|법률\s*구조사|전문가(?:에게|한테|와|랑|나|·|\s|$))/;
+  var LEGAL_FALSE_CLAIM_RES = [
+    /5\s*인\s*미만[\s\S]{0,40}?주휴\s*수당[\s\S]{0,24}?(?:아니|아닌|없|면제|제외|미적용|해당\s*되지\s*않|대상\s*이\s*아니|대상은\s*아니|의무)/,
+    /주휴\s*수당[\s\S]{0,40}?5\s*인\s*미만[\s\S]{0,24}?(?:아니|아닌|없|면제|제외|미적용|해당\s*되지\s*않|대상\s*이\s*아니)/,
+    /의무\s*적용\s*대상(?:이|은|도)\s*아니/,
+    /법적으로[^\n]{0,18}(?:다\s*)?(?:받을\s*수\s*없|못\s*받|받기\s*어려|다\s*받기\s*어려|권리가\s*없|의무가\s*없|보장되지\s*않|해당\s*되지\s*않)/,
+    /법의\s*테두리\s*(?:바깥|밖)/,
+    /(?:위법|불법|합법)(?:이|은|가|도)?\s*아니(?:야|다|지|라|라고|래)?/,
+    /법상[^\n]{0,18}(?:의무|권리)[^\n]{0,14}(?:없|아니|면제|제외)/,
+    /(?:근로기준법|민법|형법|상법|세법|소득세법|근로계약|주휴\s*수당|연차|퇴직금|최저\s*임금|4대\s*보험|실업급여|산재|해고)[^\n]{0,28}(?:의무|적용\s*대상|면제|제외|받을\s*권리|권리가\s*없|의무가\s*없|아니거든|아니야|아니다)/
+  ];
+  var LEGAL_STATUTE_TERM_RE = /(근로기준법|근로계약법|민법|형법|상법|세법|소득세법|부가가치세법|[0-9]+\s*인\s*미만|주휴\s*수당|연차\s*(?:수당|휴가)|퇴직금|최저\s*임금|실업\s*급여|산재\s*보험|부당\s*해고|해고\s*예고|4대\s*보험|법조항|제\s*\d+\s*조)/;
+  var LEGAL_ASSERT_RE = /(의무|적용|대상|제외|면제|아니|없|받을\s*수|권리|보장|위반|위법|불법|합법|해당|된다|안\s*된다|어려|어렵)/;
+  var MEDICAL_BAN_RE = /(병명|진단(?:명|이|을|은|결과|해)?|질환|질병|증상|처방|복용|투약|치료|수술|완치|재발|부작용|검사\s*결과|항생제|진통제|수면제|우울증|공황장애|불면증|ADHD|갑상선|항진증|저하증|당뇨|고혈압|디스크|염증|감염|종양|낭종|암(?=[이을은는도가]|\s|$)|임신|출산|정신과|신경과|산부인과|건강\s*(?:상태|검진|검사|문제|이상)|(?:^|[^가-힣])약(?:을|이|은|도|부터)?\s*(?:먹|복용|처방|추천|챙|쓰|드셔|드세요|끊)|약\s*복용)/;
+  function legalMedicalGuardFails(text){
+    var out = [];
+    var src = String(text || '');
+    if (!src) return out;
+    var falseHit = false;
+    for (var i = 0; i < LEGAL_FALSE_CLAIM_RES.length; i++){
+      if (LEGAL_FALSE_CLAIM_RES[i].test(src)){ falseHit = true; break; }
+    }
+    if (falseHit){
+      out.push('[soft] 법령·권리 사실 단정 금지다. 지어낸 법 조항·예외(예: "5인 미만 사업장은 주휴수당 의무 적용 대상이 아니다" — 주휴수당은 5인 미만에도 적용된다)를 쓰지 마라. 법·제도는 언급해도 되지만 확실치 않은 조항·예외는 지어내지 말고, 아는 사실만 정확하게 말한 뒤 실제 적용 여부는 고용노동부(1350)·노무사·변호사 같은 전문가에게 확인하라고 한 줄 덧붙여라');
+    } else if (LEGAL_STATUTE_TERM_RE.test(src) && LEGAL_ASSERT_RE.test(src) && !LEGAL_VERIFY_CUE_RE.test(src)){
+      out.push('[soft] 법령·권리 사실 단정 금지다. 법·제도는 언급할 수 있지만 확실치 않은 조항·적용 기준·예외를 지어내지 말고, 아는 사실만 정확하게 말한 뒤 실제 적용 여부는 고용노동부(1350)·노무사·변호사 같은 전문가에게 확인하라고 한 줄 덧붙여라. 지금 답은 법 적용을 단정했는데 확인 경로가 없다');
+    }
+    /* 안전 안내 문장("병원이나 전문가한테 직접 확인해 봐")은 빼고 본다 — 병원·검사·약·진단 같은 의료 언급 자체는 금지 */
+    var _segs62 = src.replace(/([.!?])\s+/g, '$1\n').split(/\n+/);
+    var _kept62 = [];
+    for (var _si62 = 0; _si62 < _segs62.length; _si62++){
+      var _seg = _segs62[_si62] || '';
+      var _safeGuide = /(병원|전문가|의원|보건소|클리닉)/.test(_seg) && /(확인|상담|문의|가서|가\s*봐|가\s*보|방문)/.test(_seg);
+      var _strongMed = /(병명|진단|처방|복용|투약|수술|완치|재발|부작용|임신|출산|항생제|진통제|수면제|우울증|공황장애|불면증|갑상선|항진증|저하증|당뇨|고혈압|디스크|염증|감염|종양|낭종|암(?=[이을은는도가]|\s|$)|치료|약(?:을|이|은|도|부터)?\s*(?:먹|복용|처방|추천|챙|쓰|드셔|드세요|끊))/.test(_seg);
+      if (_safeGuide && !_strongMed) continue;
+      _kept62.push(_seg);
+    }
+    var mSrc = _kept62.join('\n');
+    if (MEDICAL_BAN_RE.test(mSrc)){
+      out.push('[soft] 의료 내용 금지다. 병명·진단·약·치료·처방·수술·임신 같은 의료는 카드로 말하지 마라. 몸·건강 질문은 카드로 답하지 말고 병원이나 전문가한테 직접 확인하라고만 한 줄로 안내해라');
+    }
+    return out;
+  }
+
+  /* v62: 키워드·조언 블록 검사 — 완전 누락은 폴백으로 그리고, 블록이 있는데 형식·주어·금지어가 틀리면 재생성한다 */
+  var ADVICE_FLIP_RE = /(착각|기대\s*(?:내려놔|접어|버려)|상상에서\s*벗어나|정신\s*차리|네\s*탓|너의\s*탓|혼자\s*(?:키운|만든|상상|넘겨짚|기대)|네가\s*혼자|현실을\s*직시)/;
+  function readingExtrasFails(ex){
+    var out = [];
+    if (!ex || (!ex.kwFound && !ex.advFound)) return out;
+    if (state.readingFor !== 'bundle4'){
+      out.push('[soft] 키워드·조언 블록 금지다. [키워드]·[조언] 블록은 4장 본 리딩(새 뽑기 포함)에만 붙이고 후속·반박 답변에는 붙이지 마라');
+      return out;
+    }
+    var kw = ex.keywords || [];
+    var adv = ex.advice || [];
+    if (ex.kwFound){
+      if (kw.length < 3 || kw.length > 4){
+        out.push('[soft] 키워드 블록 오류다. [키워드] 줄에는 2~8자 태그를 3~4개만 써라(예: 방어태세, 조건충돌, 타이밍엇갈림). 지금은 ' + kw.length + '개다');
+      } else if (kw.some(function(k){ return k.length < 2 || k.length > 10 || /[.!?]$/.test(k) || (/(?:해|야|지|다|요)$/.test(k) && k.length > 5); })){
+        out.push('[soft] 키워드 블록 오류다. 키워드는 2~8자 짧은 태그(명사형)로만 써라. 문장·서술어·마침표를 넣지 마라');
+      }
+    } else {
+      out.push('[soft] 키워드 블록 오류다. [조언]만 있고 [키워드] 줄이 없다. 맨 끝에 [키워드] 태그 3~4개 한 줄을 같이 붙여라');
+    }
+    if (ex.advFound){
+      if (adv.length < 1 || adv.length > 2) out.push('[soft] 조언 블록 오류다. [조언] 줄은 1~2줄만 써라. 지금은 ' + adv.length + '줄이다');
+      if (adv.some(function(a){ return a.length > 64; })) out.push('[soft] 조언 블록 오류다. 조언은 한 줄 60자 안으로 짧게 써라');
+      if (adv.some(function(a){ return /\?\s*$/.test(a); })) out.push('[soft] 조언 블록 오류다. 조언은 질문이 아니라 지금 챙길 행동을 말해라(물음표 금지)');
+      if (adv.some(function(a){ return /(정신\s*차려|정신\s*차리|네\s*탓|너의\s*탓|네가\s*부족|네가\s*못\s*채워)/.test(a); }))
+        out.push('[soft] 조언 블록 오류다. 조언은 훈계·탓이 아니라 현실 행동이다. "정신 차려·네 탓" 같은 말을 빼고 지금 챙길 행동 한 줄로 써라');
+      if (isOtherMindContext() && ADVICE_FLIP_RE.test(adv.join('\n')))
+        out.push('[soft] 대상 뒤집힘이다(조언). 상대 속마음 리딩인데 조언이 질문자 훈계("혼자 착각하지 마라" 등)로 뒤집혔다. 조언은 질문자(나)가 지금 챙길 현실적인 다음 수(서두르지 않고 다음 반응을 확인하는 것 등)로 써라 — 주어를 뒤집어 훈계하지 마라');
+      var _advT = adv.join('\n');
+      if (/(이에요|해요|봐요|돼요|맞아요|없어요|있어요|겠어요)/.test(_advT)) out.push('[soft] 해요체가 남아 있다. 조언도 반말로 써라');
+      if (/(현명|더라(?=$|[\s\n.,])|같아요)/.test(_advT)) out.push('[soft] 금지 표현(현명/~더라/같아요)이 조언에 있다. 반말 일상어로 바꿔 써라');
+    } else {
+      out.push('[soft] 조언 블록 오류다. [키워드]만 있고 [조언] 줄이 없다. 맨 끝에 [조언] 지금 챙길 현실 행동 1~2줄을 붙여라');
+    }
+    return out;
+  }
+  /* v62: 블록이 빠졌을 때 폴백 — 키워드는 뽑힌 카드 이름, 조언은 본문에서 행동 문장 하나 */
+  var FALLBACK_ADVICE_CUE_RE = /(확인해|확인하|적어\s*둬|적어\s*놔|적어\s*둬야|챙겨|물어봐|물어보|서면|기준을\s*(?:정|세)|선을\s*(?:긋|정)|멈춰|접어|지켜|정리해|해\s*둬|해\s*봐|받아\s*줘|한\s*번만|한번만|알아봐|남겨|기록해|명세서|계약서|영수증)/;
+  function fallbackKeywords62(){
+    var di = state.drawInfo || {};
+    var names = [].concat(di.waite || [], di.hwaseon || []).map(function(x){ return x && x.name ? String(x.name).trim() : ''; }).filter(Boolean);
+    var out = [];
+    for (var i = 0; i < names.length && out.length < 4; i++){ if (out.indexOf(names[i]) < 0) out.push(names[i]); }
+    return out;
+  }
+  function fallbackAdvice62(text){
+    var lines = String(text || '').split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    for (var i = lines.length - 1; i >= 0; i--){
+      var ln = lines[i];
+      if (/\?$/.test(ln)) continue;
+      if (ln.length < 12 || ln.length > 64) continue;
+      if (FALLBACK_ADVICE_CUE_RE.test(ln)) return [stripStrayPeriods(ln)];
+    }
+    return [];
+  }
+  function buildReadingExtras(parsed){
+    var kw = (parsed && parsed.keywords) || [];
+    var adv = (parsed && parsed.advice) || [];
+    if (!kw.length) kw = fallbackKeywords62();
+    if (!adv.length) adv = fallbackAdvice62(parsed && parsed.text);
+    kw = kw.slice(0, 4); adv = adv.slice(0, 2);
+    if (!kw.length && !adv.length) return null;
+    return { keywords: kw, advice: adv, source: (parsed && (parsed.kwFound || parsed.advFound)) ? 'ai' : 'fallback' };
+  }
+
   function cleanAIText(s){
     s = stripCardSimiles(String(s || ''));
     s = s.replace(/```[a-z]*\n?/gi, '');
@@ -2030,6 +2263,8 @@
     s = s.replace(/^\s{0,3}#{1,6}\s*/gm, '');
     s = s.replace(/^\s{0,3}[-*•]\s+/gm, '');
     s = s.replace(/\[\s*DRAW[^\]]*\]/gi, '');
+    /* v62: [키워드]·[조언] 블록 줄은 본문에서 뺀다(파싱을 거치지 못한 잔여분 안전망) */
+    s = s.replace(/^[ \t]*\[\s*키워드\s*[^\]]*\][^\n]*$/gm, '').replace(/^[ \t]*\[\s*조언\s*[^\]]*\][^\n]*$/gm, '');
     try { s = s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, ''); } catch(e){}
     s = s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n');
     /* v45: 한 줄 몰아쓰기 방지 — 문장마다 줄바꿈 */
@@ -2167,9 +2402,10 @@
       }
       return '';
     });
-    text = cleanAIText(text);
+    var _ex62 = splitReadingExtras(text);
+    text = cleanAIText(_ex62.prose);
     var mentionedDraw = /(뽑아\s*주세요|뽑아주세요|뽑으세요|뽑아\s*볼게요|뽑아볼게요|뽑을게요|뽑을게\s|뽑아\s*요|골라\s*주세요|선택해\s*주세요|집어\s*주세요|펼쳐\s*주세요)/.test(text) && /카드/.test(text);
-    return { text: text, draw: found, mentionedDraw: mentionedDraw };
+    return { text: text, draw: found, mentionedDraw: mentionedDraw, keywords: _ex62.keywords, advice: _ex62.advice, kwFound: _ex62.kwFound, advFound: _ex62.advFound };
   }
 
   function fallbackDraw(text, phase){
@@ -2243,7 +2479,7 @@
     addAIMsg(lines.join('\n'));
   }
 
-  function showAIModel(text, fallbackModelText){
+  function showAIModel(text, fallbackModelText, extras){
     if (text){
       /* v57: 앞 1~2턴 답변을 기억해 "선을 정해 둬/속마음은 이어서 볼 수 있어" 같은 상투 반복을 검사한다 */
       try {
@@ -2251,7 +2487,7 @@
         state.recentAITexts.push(String(text));
         if (state.recentAITexts.length > 2) state.recentAITexts = state.recentAITexts.slice(-2);
       } catch(e){}
-      addAIMsg(text);
+      addAIMsg(text, extras || null);
     }
     contents.push({ role: 'model', parts: [{ text: text || fallbackModelText || '카드를 뽑아줘' }] });
   }
@@ -2275,7 +2511,10 @@
 
     /* 카드 리딩 차례 */
     if (readingFor){
-      showAIModel(parsed.text, '카드를 읽는 중이야');
+      /* v62: 키워드·조언은 4장 본 리딩(새 뽑기 포함)에만 — 후속·반박 답변에는 붙이지 않는다 */
+      var _extras62 = null;
+      if (readingFor === 'bundle4'){ try { _extras62 = buildReadingExtras(parsed); } catch(e){ _extras62 = null; } }
+      showAIModel(parsed.text, '카드를 읽는 중이야', _extras62);
       if (readingFor === 'bundle4'){
         var firstLine = String(parsed.text || '').split(/\n+/).filter(Boolean)[0] || '';
         /* v53.2: 주제 전환·토로 확인으로 새로 뽑은 경우 pendingTopicCore를 우선 쓰고, seenTopics에 핵심 주제를 누적한다 */
@@ -2290,7 +2529,8 @@
         state.suppressDrawOnce = false;
         state.flipBridge = false;
         state.timingQuestion = false;
-        state.savedMsgs = [{ role:'user', text: state.question || (state.userTexts[0] || '') }, { role:'ai', text: parsed.text || '' }];
+        state.savedMsgs = [{ role:'user', text: state.question || (state.userTexts[0] || '') }, { role:'ai', text: parsed.text || '',
+          keywords: _extras62 ? _extras62.keywords : [], advice: _extras62 ? _extras62.advice : [] }];
         state.pendingUserText = null;
         persistReading();
       } else {
@@ -3131,8 +3371,11 @@
 
   /* 출력 검사: 재현된 실패 패턴만 잡는다. 실패하면 교정 지시로 1회 재생성한다. */
   function validateReading(raw){
-    var text = cleanAIText(String(raw || '').replace(/\[\s*DRAW[^\]]*\]/gi, ''));
+    /* v62: [키워드]·[조언] 블록은 본문에서 떼어 내고 따로 검사한다(본문 줄 수·길이에 끼지 않음) */
+    var _ex62 = splitReadingExtras(String(raw || '').replace(/\[\s*DRAW[^\]]*\]/gi, ''));
+    var text = cleanAIText(_ex62.prose);
     var fails = [];
+    var _rx62 = readingExtrasFails(_ex62); for (var _rxi62 = 0; _rxi62 < _rx62.length; _rxi62++) fails.push(_rx62[_rxi62]);
     if (/전혀|절대(?!적)|100%|반드시|가능성은 없어/.test(text)) fails.push('[soft] 단정 표현(전혀/절대/100%/반드시)을 빼고 지금 흐름에서는/당장은 같은 여지로 바꿔 써라');
     if (/(판정|조건부(?!터)|치명타|등급)|\bYES\b|\bNO\b|(원인|결과|조언) 자리|현재 자리(?:에서는|에서도|에서(?!도|는)|에는|에도|에(?!서|는|도)|로는|로도|로(?!는|도)|가|는)(?!\s*(?:의\s*)?(?:만족|머물|머무|있|일하|일해|일이|일을|일도|일은|근무|지내|안주|안정|불만|답답|버티|버틸|지키|지켜|지킬|유지|옮기|옮겨|옮길|떠나|떠날|남아|남는|남을|남기|챙기|챙겨|챙길|계속|나아|뛰어|성과|보상|잘|좋|괜찮|편하|편해|편할|집중|얻|느끼|보장|인정|발전|기회|선택|여유|요구|부담|책임|안도|자유|돈|월급|연봉|조건|복지|분위기|업무|관계|성장|경력|처우|대우|워라밸|칼퇴|야근|상사|동료|회사|직장|익숙|적응|대한|관한|맞|어울))|현재 자리\s*카드/.test(text)) fails.push('[soft] 내부 용어(판정/조건부/YES/NO/등급)를 내담자에게 말하지 마라');
     if (/지금 흐름만 보면/.test(text)) fails.push('[soft] "지금 흐름만 보면"을 쓰지 마라. 바로 방향을 말해라');
@@ -3451,6 +3694,8 @@
     if (state.phase !== 'intake' && /야근/.test(text) && _exLines.some(function(ln){ var _yi = ln.indexOf('야근'); return _yi >= 0 && !/(지금\s*회사|옮길\s*곳|이동할\s*곳|옮길\s*자리|새\s*자리|새로운\s*곳|이직한\s*곳|옮긴\s*곳)(에서|의)?\s*$/.test(ln.slice(Math.max(0,_yi-14), _yi)); }))
       fails.push('[soft] 야근 주체가 없다. 지금 회사 야근인지 옮길 곳 야근인지 문장마다 주어를 박아라');
     var _hfTop = hallucinationFails(text); for (var _hfiT = 0; _hfiT < _hfTop.length; _hfiT++) fails.push(_hfTop[_hfiT]);
+    /* v62: 법령·의료 가드 — 법은 지어낸 조항 단정 금지(1350·전문가 확인), 의료는 언급 금지(본문+조언 블록) */
+    var _lg62 = legalMedicalGuardFails(text + ((_ex62.advice && _ex62.advice.length) ? ('\n' + _ex62.advice.join('\n')) : '')); for (var _lgi62 = 0; _lgi62 < _lg62.length; _lgi62++) fails.push(_lg62[_lgi62]);
     if (state.phase === 'intake'){
       var _inFirst = _exLines[0] || '';
       if (/좋어|이정도면/.test(text)) fails.push('[soft] 오타·붙여쓰기다. 좋어는 좋아로, 이 정도면으로 띄어 써라');
@@ -3553,7 +3798,12 @@
     { key: '웨이트 카드 누락', re: /웨이트 3장 중 \d장만[^\n]{0,60}/g },
     { key: '새 뽑기 안내', re: /새로\s*뽑아[가-힣\s]{0,16}|새\s*카드[가-힣]{0,2}|뽑아\s*볼까|앞\s*카드랑\s*별개|별개니까|새\s*인연은\s*앞/g },
     { key: '대상 뒤집힘', re: /네\s*마음속엔|마음\s*속엔/g },
-    { key: '대상 누락', re: /^[^\n]{2,30}/g }
+    { key: '대상 누락', re: /^[^\n]{2,30}/g },
+    /* v62: 법령·의료·키워드/조언 블록 인용 */
+    { key: '법령·권리 사실 단정', re: /(?:근로기준법|주휴\s*수당|5\s*인\s*미만|법적으로|법의\s*테두리|위법|불법|합법)[^\n]{0,44}/g },
+    { key: '의료 내용 금지', re: /(?:병명|진단|처방|복용|치료|수술|임신|출산|질환|증상|갑상선|항진증|우울증|불면증)[^\n]{0,22}/g },
+    { key: '키워드 블록', re: /\[?\s*키워드[^\n]{0,44}/g },
+    { key: '조언 블록', re: /\[?\s*조언[^\n]{0,44}/g }
   ];
   function offendingHits(text, fails){
     var src = String(text || '').replace(/\[\s*DRAW[^\]]*\]/gi, '');
@@ -3636,9 +3886,9 @@
           if (state.readingFor || state.phase === 'complete' || state.phase === 'intake'){
             var fails = validateReading(raw);
             /* [note]는 기록만 하고 재시도하지 않는다 (v43: 불필요한 리트라이 = 응답 지연 방지) */
-            var retryFails = fails.filter(function(f){ return f.indexOf('[note]') !== 0 && (f.indexOf('[soft]') !== 0 || /(일상 챙기|주어가 엉켰|속마음 질문 본문|속마음 리딩이 길다|속마음 본문에 조언|화선 결 누락|야근 주체|서로 자존심|안내 명사형|주어 튐|조언 반복|내부 용어|조언-판정 충돌|판정 주체와 조언 주체|해요체|설교체|화선 조언|컵 3에 악마|꼬리질문 반복|판정-본문 모순|문학적 비유|질문자 탓|꼬리질문 물음표|첫 줄 답 누락|제3자 닫기|1인칭 오용|질문은 한 번에 하나만|이미 본 주제|앞 리딩의 행동 방향|화선 1장이 빠졌|질문자가 말하지 않은|마음 토로|뽑아볼까|상투 훈계|상투 안내체|AI 번역체|훈계·철학 질문|상황 정정|예시문|로봇 공감|뽑기 안내|결론 선행|주제 끼움|추측 결론|두 줄 이내|단정 표현|추상어|금지 표현|사주 언급|앞 카드|카드 나열|카드 설명|조언처럼|위로 공식|정보 수집형|평범한 조언|맥락 없는 단정|첫 줄 판정|화선지|반말이 깨졌다|문장체|흐름이라는|금지 표현|극단 조언|문장 끝 마침표|심리상담|탓으로 돌리지|종합 리딩은|심리 나열|조건 문장 누락|연락 형태|극단 조언|속마음 행동 단정|화선 역할 오류|결과 카드|오늘 범위|조언 기준 누락|길이 오류|한 줄이 너무 길다|리딩이 너무 짧다|카드 근거 누락|꼬리질문이 판정|꼬리 심리|꼬리 궁금증|후속 말귀|정정받은 전제|임의 기한|오타·붙여쓰기|꼬리 되묻기|꼬리 반복|반박 말바꾸기|안내 반복|질문 복창|앞 판정 번복|기한 지어내기|내부 심리 태그|반복 표현|아픔 되묻기|뽑기 안내 중복|첫 줄 모순|참회 주체|반박 턴 꼬리|반박·정정|카드 이름 끼워넣기|궁금하지 않아 금지|자기 마음 질문|열린 결과 카드|마무리 중복|모순 풀이|반전 브리지|시기 직답|행동 모순|마무리 반복|질문 프레이밍|반박 턴 새 카드|NO 카드 기다림 마무리|자객 선수치기 금지|자객 대비 누락|최종 결론|결론 이유 모순|카드별 설명|연애 리딩 직역어|딱딱한 마무리 문구|카드 이름 연결|과거 장면 누락|표제어 직역|감정 3분리|코트 카드 성향|대상 뒤집힘|대상 누락|관계 단계|무거운 카드|웨이트 카드 누락|새 뽑기 안내|현명|겹말)/.test(f)); });
+            var retryFails = fails.filter(function(f){ return f.indexOf('[note]') !== 0 && (f.indexOf('[soft]') !== 0 || /(일상 챙기|주어가 엉켰|속마음 질문 본문|속마음 리딩이 길다|속마음 본문에 조언|화선 결 누락|야근 주체|서로 자존심|안내 명사형|주어 튐|조언 반복|내부 용어|조언-판정 충돌|판정 주체와 조언 주체|해요체|설교체|화선 조언|컵 3에 악마|꼬리질문 반복|판정-본문 모순|문학적 비유|질문자 탓|꼬리질문 물음표|첫 줄 답 누락|제3자 닫기|1인칭 오용|질문은 한 번에 하나만|이미 본 주제|앞 리딩의 행동 방향|화선 1장이 빠졌|질문자가 말하지 않은|마음 토로|뽑아볼까|상투 훈계|상투 안내체|AI 번역체|훈계·철학 질문|상황 정정|예시문|로봇 공감|뽑기 안내|결론 선행|주제 끼움|추측 결론|두 줄 이내|단정 표현|추상어|금지 표현|사주 언급|앞 카드|카드 나열|카드 설명|조언처럼|위로 공식|정보 수집형|평범한 조언|맥락 없는 단정|첫 줄 판정|화선지|반말이 깨졌다|문장체|흐름이라는|금지 표현|극단 조언|문장 끝 마침표|심리상담|탓으로 돌리지|종합 리딩은|심리 나열|조건 문장 누락|연락 형태|극단 조언|속마음 행동 단정|화선 역할 오류|결과 카드|오늘 범위|조언 기준 누락|길이 오류|한 줄이 너무 길다|리딩이 너무 짧다|카드 근거 누락|꼬리질문이 판정|꼬리 심리|꼬리 궁금증|후속 말귀|정정받은 전제|임의 기한|오타·붙여쓰기|꼬리 되묻기|꼬리 반복|반박 말바꾸기|안내 반복|질문 복창|앞 판정 번복|기한 지어내기|내부 심리 태그|반복 표현|아픔 되묻기|뽑기 안내 중복|첫 줄 모순|참회 주체|반박 턴 꼬리|반박·정정|카드 이름 끼워넣기|궁금하지 않아 금지|자기 마음 질문|열린 결과 카드|마무리 중복|모순 풀이|반전 브리지|시기 직답|행동 모순|마무리 반복|질문 프레이밍|반박 턴 새 카드|NO 카드 기다림 마무리|자객 선수치기 금지|자객 대비 누락|최종 결론|결론 이유 모순|카드별 설명|연애 리딩 직역어|딱딱한 마무리 문구|카드 이름 연결|과거 장면 누락|표제어 직역|감정 3분리|코트 카드 성향|대상 뒤집힘|대상 누락|관계 단계|무거운 카드|웨이트 카드 누락|새 뽑기 안내|현명|겹말|법령·권리 사실 단정|의료 내용 금지|키워드 블록|조언 블록|키워드·조언 블록)/.test(f)); });
             if (retryFails.length < bestFailN){ bestFailN = retryFails.length; bestRaw = raw; }
-            var _severe = retryFails.some(function(f){ return /(결론 선행|예시문|컵 왕|제3자 닫기|판정-본문 모순|조언-판정 충돌|앞 리딩의 행동 방향|주제 끼움|카드 나열|카드 설명|맥락 없는 단정|첫 줄 판정|조언처럼|정보 수집형|꼬리질문 물음표|평범한 조언|위로 공식|흐름이라는|화선 결 누락|속마음 본문에 조언|야근 주체|서로 자존심|안내 명사형|주어 튐|조언 반복|심리 나열|조건 문장 누락|연락 형태|극단 조언|속마음 행동 단정|반박 말바꾸기|꼬리 반복|카드 근거 누락|꼬리질문이 판정|앞 판정 번복|내부 심리 태그|모순 풀이|반전 브리지|행동 모순|질문 프레이밍|반박 턴 새 카드|마무리 반복|NO 카드 기다림 마무리|자객 선수치기 금지|자객 대비 누락|최종 결론|결론 이유 모순|카드별 설명|연애 리딩 직역어|딱딱한 마무리 문구|카드 이름 연결|대상 뒤집힘|대상 누락|관계 단계|무거운 카드|웨이트 카드 누락|새 뽑기 안내)/.test(f); });
+            var _severe = retryFails.some(function(f){ return /(결론 선행|예시문|컵 왕|제3자 닫기|판정-본문 모순|조언-판정 충돌|앞 리딩의 행동 방향|주제 끼움|카드 나열|카드 설명|맥락 없는 단정|첫 줄 판정|조언처럼|정보 수집형|꼬리질문 물음표|평범한 조언|위로 공식|흐름이라는|화선 결 누락|속마음 본문에 조언|야근 주체|서로 자존심|안내 명사형|주어 튐|조언 반복|심리 나열|조건 문장 누락|연락 형태|극단 조언|속마음 행동 단정|반박 말바꾸기|꼬리 반복|카드 근거 누락|꼬리질문이 판정|앞 판정 번복|내부 심리 태그|모순 풀이|반전 브리지|행동 모순|질문 프레이밍|반박 턴 새 카드|마무리 반복|NO 카드 기다림 마무리|자객 선수치기 금지|자객 대비 누락|최종 결론|결론 이유 모순|카드별 설명|연애 리딩 직역어|딱딱한 마무리 문구|카드 이름 연결|대상 뒤집힘|대상 누락|관계 단계|무거운 카드|웨이트 카드 누락|새 뽑기 안내|법령·권리 사실 단정|의료 내용 금지|키워드 블록|조언 블록|키워드·조언 블록)/.test(f); });
             /* v53.6: 뽑기 안내가 검사를 못 넘겨도 재생성 호출을 또 쓰지 않는다 — 뽑기 의도가 있으면 안전한 로컬 안내로 바로 뽑는다 */
             if (retryFails.length && state.phase === 'intake' && !state.readingFor && hasReadableWorry(state.question || '') && /\[\s*DRAW|뽑|웨이트\s*3\s*장/.test(raw)){
               raw = '그 얘기, 카드로 바로 보자\n웨이트 3장이랑 화선 1장으로 짚어줄게\n[DRAW:waite:3:원인,현재,결과]';
@@ -3652,7 +3902,8 @@
               /* v53.6: 버린 답 원문은 히스토리에 넣지 않는다 (다음 호출 입력 비대·복붙 방지) */
               /* v43: 번들·꼬리질문·뽑기 안내를 분기 — 꼬리질문에 6~9문장을 강제하지 않는다 */
               var retryStruct;
-              if (state.readingFor === 'bundle4') retryStruct = '속마음이면 7~9줄, 그 외 본 리딩은 9~12줄(어려운 판정이면 현실적인 숨 고르기 한 줄 포함), 문장마다 줄바꿈이다. 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 성향·속마음(의식/무의식) 2~3줄 → 현실 행동 예측·대비 1~2줄 → 마무리(질문 1개 또는 짧은 평서문)로 촘촘하게 써라. 첫 줄 다음 1~2줄에 둘 사이에 실제로 어떤 일이 있었는지(대상이 본인이면 네가 반복해 온 패턴)를 장면으로 먼저 맞히고, 키워드·표제어(역할 분담·중개 경로·결·층위)를 그대로 옮기지 마라. 카드마다 뜻을 붙이지 말고 뽑힌 카드 네 장이 만나 생기는 장면 하나로 합쳐라. 코트 카드가 나왔으면 그 사람 성향부터 먼저 짚고, 재회·연락·속마음에서 컵 10·컵 6·연인·미련이 나왔으면 ① 나(사람 자체) 그리움 ② 지나간 관계·익숙함 아쉬움 ③ 다시 맞춰 갈 의사·행동을 갈라 말해라. 카드 이름은 1~2번만 자연스러운 앵커로 쓰고 카드명+처럼을 2번 이상 붙이지 마라. 내담자가 말하지 않은 상황·숫자·감정은 전부 빼라. 가운데는 한 사람 이야기로 앞 문장이 다음 문장의 이유가 되게 이어라. 조언은 한 문장, 조건·기준·받을 방식 중 하나를 박아라(선을 정해 둬 같은 상투 문구 금지). 마지막 줄은 질문 1개 또는 짧은 평서문이고, 질문은 아직 안 본 다음 궁금증 하나만 대상에 맞게 묻는다. 행동 선택지나 내담자 심리 찌르기는 쓰지 마라. 첫 줄 판정만 빼고 전부 ~야·~해·~지·~거야 입말로 끝내고 ~다·~는다·~했다 문장체는 쓰지 마라. 명사를 길게 쌓지 말고 동사로 바로 말해라. ' + subjectDirective() + (hasRecentPushback() ? ' 내담자가 직전에 반박·정정으로 예민했으니 질문 없이 평서문으로 닫아라.' : '') + (state.timingQuestion ? ' 시기 질문이니 시기 감각을 첫 줄이나 두 번째 줄에 직접 말해라.' : '') + (state.flipBridge ? ' 앞 판정과 반대 결로 뒤집혔으니 앞 리딩과 달라진 이유를 1줄로 브리지해라.' : '');
+              if (state.readingFor === 'bundle4') retryStruct = '속마음이면 7~9줄, 그 외 본 리딩은 9~12줄(어려운 판정이면 현실적인 숨 고르기 한 줄 포함), 문장마다 줄바꿈이다. 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 성향·속마음(의식/무의식) 2~3줄 → 현실 행동 예측·대비 1~2줄 → 마무리(질문 1개 또는 짧은 평서문)로 촘촘하게 써라. 첫 줄 다음 1~2줄에 둘 사이에 실제로 어떤 일이 있었는지(대상이 본인이면 네가 반복해 온 패턴)를 장면으로 먼저 맞히고, 키워드·표제어(역할 분담·중개 경로·결·층위)를 그대로 옮기지 마라. 카드마다 뜻을 붙이지 말고 뽑힌 카드 네 장이 만나 생기는 장면 하나로 합쳐라. 코트 카드가 나왔으면 그 사람 성향부터 먼저 짚고, 재회·연락·속마음에서 컵 10·컵 6·연인·미련이 나왔으면 ① 나(사람 자체) 그리움 ② 지나간 관계·익숙함 아쉬움 ③ 다시 맞춰 갈 의사·행동을 갈라 말해라. 카드 이름은 1~2번만 자연스러운 앵커로 쓰고 카드명+처럼을 2번 이상 붙이지 마라. 내담자가 말하지 않은 상황·숫자·감정은 전부 빼라. 가운데는 한 사람 이야기로 앞 문장이 다음 문장의 이유가 되게 이어라. 조언은 한 문장, 조건·기준·받을 방식 중 하나를 박아라(선을 정해 둬 같은 상투 문구 금지). 마지막 줄은 질문 1개 또는 짧은 평서문이고, 질문은 아직 안 본 다음 궁금증 하나만 대상에 맞게 묻는다. 행동 선택지나 내담자 심리 찌르기는 쓰지 마라. 첫 줄 판정만 빼고 전부 ~야·~해·~지·~거야 입말로 끝내고 ~다·~는다·~했다 문장체는 쓰지 마라. 명사를 길게 쌓지 말고 동사로 바로 말해라. ' + subjectDirective() + (hasRecentPushback() ? ' 내담자가 직전에 반박·정정으로 예민했으니 질문 없이 평서문으로 닫아라.' : '') + (state.timingQuestion ? ' 시기 질문이니 시기 감각을 첫 줄이나 두 번째 줄에 직접 말해라.' : '') + (state.flipBridge ? ' 앞 판정과 반대 결로 뒤집혔으니 앞 리딩과 달라진 이유를 1줄로 브리지해라.' : '')
+                  + ' 본문을 다 쓴 뒤 맨 끝에 [키워드] 태그 3~4개(2~8자, 쉼표나 공백 구분) 한 줄과 [조언] 지금 네가 챙길 현실 행동 1~2줄(한 줄 60자 안, 질문·훈계·마침표 금지)을 붙여라(본문 줄 수에 넣지 마라). 법·제도는 아는 사실만 정확히 말하고 실제 적용 여부는 고용노동부(1350)·전문가에게 확인하라고 한 줄 덧붙여라 — 조항·예외를 지어내지 마라. 병명·진단·약·치료·임신 같은 의료는 아예 쓰지 마라.';
               else if (state.phase === 'intake') retryStruct = '뽑기 안내 응답이다. 고민이 있으면 1~2줄 안내 뒤 마지막 줄에 [DRAW:waite:3:원인,현재,결과] 마커를 단독으로 출력해라. 고민이 없으면 마커 없이 어떤 고민인지 묻기만 해라. 감정 추측 위로를 쓰지 마라.';
               else retryStruct = '후속 답변이다. 방금 말에 첫 문장으로 직답해라. 어떤거로 연락 오냐는 창구 질문이다. 카톡·DM 같은 직접 창인지 간접 흔적인지만 갈라 답하고 프로필·흔적을 지어내지 마라. 정정받았으면 틀린 전제를 버려라. 일주일 같은 기한을 지어내지 마라. 2~4문장 반말 입말로 쓰고 마지막 줄은 행동 선택지가 아니라 아직 안 본 다음 궁금증 하나를 건네는 질문이다. 새 층위면 새로 뽑아야 보인다고 말해라.' + (state.pushbackTurn ? ' 내담자가 반박·모순 지적 중이다. 어긋난 지점을 1~2줄로 풀고 [DRAW] 마커 없이 평서문으로 닫아라. 내담자가 자기 행동을 물었으면 그대로 받아 답해라.' : '');
               pushHidden(buildRetryNote(retryFails, raw, retryStruct));
@@ -4563,7 +4814,8 @@
       + (stageDirective() ? (' ' + stageDirective()) : '')
       + ((stagePastForbidden() && /합가/.test(hLines)) ? ' [썸 단계 보정] 49 합가가 썸에서 나왔으니 동거·결혼·삶의 울타리로 직역하지 말고, 상대가 관계를 편하고 익숙하게 묶어 두려는 마음이나 자기 울타리 안에 두려는 성향으로 현재 단계에 맞게 풀어 읽어라.' : '')
       + ((_coreB28 === '속마음' && _subjB28 !== 'self') ? ' [상대 속마음 주체 고정] 웨이트 3장과 화선 1장 전부를 그 사람 한 사람 안에서 나를 보는 마음의 흐름으로 묶어 읽어라. 화선 카드의 기본 사전 문장이 질문자에게 하는 조언(혼자 착각한다·기대 내려놔·실제 행동만 믿어 등)이어도 질문자에게 붙이지 말고, 그 사람이 나를 어떻게 느끼고 보는 마음의 결로 바꿔 읽어라. 질문자 훈계·탓 금지.' + (_pqB.subjectName ? ' 내담자가 부른 이름은 "' + _pqB.subjectName + '"이다. 그 사람 지칭을 "' + _pqB.subjectName + '"/그 사람/그 애로 일관되게 쓰고 중간에 "상대가"로 바꿔 제3자처럼 섞지 마라.' : ' 호칭은 그 사람/그 애로 일관되게 쓰고 중간에 "상대가"로 바꿔 제3자처럼 섞지 마라.') : '')
-      + (isPushbackTurn(lastUserText()) ? ' 지금은 반박·설명·카드 지적 턴이다. 지금 열린 카드로만 답하고 새로 뽑자고 하지 마라.' : '');
+      + (isPushbackTurn(lastUserText()) ? ' 지금은 반박·설명·카드 지적 턴이다. 지금 열린 카드로만 답하고 새로 뽑자고 하지 마라.' : '')
+      + ' [키워드·조언 블록] 본문을 다 쓴 뒤 맨 끝에 [키워드] 태그 3~4개(2~8자, 쉼표나 공백으로 구분) 한 줄과 [조언] 지금 네가 챙길 현실 행동 1~2줄(한 줄 60자 안, 질문·훈계·마침표 금지)을 본문과 따로 붙여라. 상대 속마음 리딩이면 조언도 질문자(나)가 지금 챙길 다음 수로 쓰되 "혼자 착각하지 마라·기대 내려놔" 같은 훈계는 금지다. [법령·의료] 법·제도는 아는 사실만 정확히 말하고 실제 적용 여부는 고용노동부(1350)·노무사·변호사 같은 전문가에게 확인하라고 한 줄 덧붙여라 — 조항·예외를 지어내지 마라(5인 미만 사업장도 주휴수당은 적용된다). 병명·진단·약·치료·처방·임신 같은 의료는 언급하지 마라.';
   }
 
   function finishDraw(drawer, picked, draw){
