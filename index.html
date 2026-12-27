@@ -4262,6 +4262,8 @@
     var terms = String(wm.kw || '').split(/[·,、\/]/).map(function(x){ return x.replace(/\(.*?\)/g, '').replace(/\s+/g, '').trim(); }).filter(function(x){ return x.length >= 2 && !WAITE_REFLECT_STOP[x]; });
     var extra = WAITE_REFLECT_EXTRA[c.id] || [];
     terms = terms.concat(extra);
+    /* v66: 금전·직장·사업·총운(비연애)의 세계는 완성·마무리·마일스톤·다음 단계·새 국면 전환·확장으로 반영해도 통과 */
+    if (c.id === 'world' && isNonLoveContext66()) terms = terms.concat(['완성','마무리','매듭','마일스톤','성취','다음 단계','새 국면','전환','확장','한 사이클','도약']);
     for (var i = 0; i < terms.length; i++){
       var t = terms[i];
       if (!t || t.length < 2) continue;
