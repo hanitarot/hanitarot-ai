@@ -1762,7 +1762,7 @@
     _lines = _lines.map(function(ln){
       ln = ln.replace(/하기를\s*볼게/g, '을 볼게')
              .replace(/(확인하기|알아보기|보기|하기)$/, '볼게');
-      ln = ln.replace(/감시하거나[^\n]{0,24}시선 속에서/g, '부담을 느끼며').replace(/선을 멈춰라/g,'선을 지켜').replace(/선을 멈춰/g,'선을 지켜');
+      ln = ln.replace(/감시하거나[^\n]{0,24}시선 속에서/g, '부담을 느끼며').replace(/선을 멈춰라/g,'거기서 접어').replace(/선을 멈춰/g,'거기서 접어');
       /* 야근 주어: 줄면/줄고는 옮길 곳, 많다는 지금 회사로 박는다 */
       ln = ln.replace(/(^|[^가-힣])(야근이\s+(?:실제로\s+)?(?:줄면|줄고|줄어들면|줄어들지|사라지면))/g, function(m,a,b){
         return /(옮길\s*곳|이동할\s*곳|옮길\s*자리|새\s*자리|새로운\s*곳)/.test(ln.slice(0, ln.indexOf(b))) ? m : a + '옮길 곳에서 ' + b;
