@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=68">
+<meta name="app-version" content="v=68.1">
 <meta name="description" content="하니타로 AI 상담 · 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -479,14 +479,11 @@
   .cover-beta{display:inline-flex;align-items:center;margin-top:15px;padding:4px 11px;border-radius:999px;
     border:1px solid rgba(236,230,216,.16);background:rgba(236,230,216,.04);
     font-size:10.5px;font-weight:600;letter-spacing:.12em;color:#9CA0A9}
-  .cover-tagline{margin:27px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
-  .cover-tagline strong{font-size:16.5px;font-weight:600;letter-spacing:-.02em;color:#E4E1D9;line-height:1.5}
-  .cover-tagline span{font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--text-mute);line-height:1.55}
-  .cover-note{margin:23px 0 0;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
+  .cover-note{margin:26px 0 0;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
     background:rgba(236,230,216,.045);border:1px solid rgba(236,230,216,.15);
     font-size:12px;font-weight:600;letter-spacing:-.01em;color:#D4D1C8;word-break:keep-all}
   .cover-note .coin-dot{width:6px;height:6px;background:#D9B46A}
-  .cover-cta{margin-top:31px;width:100%;max-width:296px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .cover-cta{margin-top:30px;width:100%;max-width:296px;display:flex;flex-direction:column;align-items:center;gap:2px}
   .cover-start{
     width:100%;height:52px;appearance:none;border:1px solid rgba(255,255,255,.35);border-radius:15px;cursor:pointer;
     background:linear-gradient(180deg,#F6F2E9 0%,#E6E0D2 100%);color:#141416;
@@ -495,10 +492,11 @@
     transition:transform .14s ease, box-shadow .18s ease, filter .18s ease;
   }
   .cover-start:active{transform:translateY(1px) scale(.988);filter:brightness(.97);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+  .cover-deck{margin-top:11px;font-size:11px;font-weight:500;letter-spacing:.02em;color:#7A7E88;line-height:1.4}
   .cover-login{
     appearance:none;background:transparent;border:none;cursor:pointer;
     font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.01em;
-    color:var(--text-mute);padding:12px 18px;border-radius:999px;transition:color .15s;
+    color:var(--text-mute);padding:8px 18px 12px;border-radius:999px;transition:color .15s;
   }
   .cover-login:active{color:#E4E1D9}
   .cover-login[hidden]{display:none !important}
@@ -523,20 +521,17 @@
       <h1 class="cover-title">하니타로</h1>
       <p class="cover-sub">AI 타로 상담</p>
       <span class="cover-beta">시범 버전</span>
-      <div class="cover-tagline">
-        <strong>웨이트 3장 · 화선 1장</strong>
-        <span>돌려 말하지 않고 바로 짚어줘</span>
-      </div>
-      <div class="cover-note" id="coverNote"><span class="coin-dot" aria-hidden="true"></span><span id="coverNoteText">비로그인 무료 1회 · 엽전 1개 기본 제공</span></div>
+      <div class="cover-note" id="coverNote"><span class="coin-dot" aria-hidden="true"></span><span id="coverNoteText">첫 질문 무료</span></div>
       <div class="cover-cta">
-        <button class="cover-start" id="coverStart" type="button">무료로 시작하기</button>
+        <button class="cover-start" id="coverStart" type="button">입장하기</button>
+        <div class="cover-deck" id="coverDeck">타로 3장 · 화선 1장</div>
         <button class="cover-login" id="coverLogin" type="button">로그인</button>
       </div>
     </div>
     <footer class="cover-foot">
       <a href="privacy.html">개인정보처리방침</a>
       <a href="terms.html">이용약관</a>
-      <span class="ver" id="coverVer">v68</span>
+      <span class="ver" id="coverVer">v68.1</span>
     </footer>
   </section>
 
@@ -577,7 +572,7 @@
     <span>하니타로 · AI 타로 상담</span>
     <a href="privacy.html">개인정보처리방침</a>
     <a href="terms.html">이용약관</a>
-    <span class="ver" id="verTag">v68</span>
+    <span class="ver" id="verTag">v68.1</span>
   </footer>
 </div>
 
@@ -622,7 +617,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script>
-/* hanitarot-ai ?v=68 v68: 다크 미니멀 커버(랜딩) 화면 신설 — 채팅 앞 첫 화면(로고·하니타로·AI 타로 상담·시범 버전 배지·태그라인·비로그인 무료 1회/엽전 1개 기본 제공 안내·무료로 시작하기 CTA·로그인·footer) + OAuth 콜백(해시/쿼리 access_token·code) 자동 채팅 진입 + ?env=review 커버 유지·검수 배지 + 새 상담은 채팅 안 유지 + 상태별 커버 문구(비로그인 무료 1회·사용 완료·로그인 엽전 잔액) + 엽전 가격 금액 문구 제거(충전 모달 "엽전 1개가 차감돼", 가격 미확정으로 금액 비노출·커버에도 금액 없음) | v67: IMG_2017 근본 수정 — 되묻기 답("아무사이아닌데 잠은잤어")이 정규식 밖이면 state.question이 답으로 덮여 hasReadableWorry=false → 확인 문구만 띄우고 3+1 드로어가 안 열리던 것(되묻기 답은 관계·성별 단어가 없어도 원래 질문에 합쳐 보존·clarifyAnswered67) + 확인 문구("그럼 … 바로 뽑아 볼게")는 [DRAW] 없어도 즉시 드로어 + 되묻기 두 번 연속 금지(clarifyAsked67 하드 캡) + "뽑아·뽑아줘·응·응 뽑아" 대기 중·확인 문구 직후 즉시 뽑기(pendingDraw67·isDrawConsent67·findPendingQuestion67) + 관계·성별 정규식 보강(썸 타는·그남·그녀·남자/여자 이름 오인 제거 → "썸 타는 남자 속마음" 되묻기 루프 수정) + 주체 정정 턴("내 속마음이라고") 원래 주제 살려 주체만 교체 + 27 신문고 체면 오독 차단(일 생기면 말로 꺼내 호소·신고·요구하는 행동 카드) + "그 사람이 먼저 연락해올까" 마무리 질문 방향 뒤집힘("네가 먼저 안부 건네볼까") 차단 + 봉선화·신문고 화선 결 검사 + 마무리 3겹 반복·다정 줄 훈계("기준을 세워두면 좋겠어")·"기준부터 세워" 추상 조언·코칭 질문("~보게 될까?") 차단 + bare "연애운알려줘"·"연락운"은 상태 없으면 짧게 한 줄 되묻기(원문 따옴표 되읊기 제거) + buildBundle4Message 맨 위 4줄 체크리스트 + adviceConsistencyFails 과거 서술·비교문("거리를 두며 닫아버렸어"·"손절하기보다") _dist64 오탐 수정 | v66: 본문↔[조언] 방향 일치(열린·화해 본문 vs "선 긋고·거리를 지켜·차단" [조언] 차단, 닫힌 본문 vs "먼저 손 내밀어·연락해" [조언] 차단) + 손절 질문 첫 줄 직답(유지/거리 두기/손절) + 단절형 NO 4종(사약·칼부림·문전박대·부러진 비녀) 본문·[조언] "한 번만 지켜봐·신호를 보낼 때까지·먼저 움직일 때까지·기다려봐" 차단(37 자객은 "맞게 대비" 유지·제외) + 금전 어색 은유("들어오는 지갑을 닫"→"새는 지갑을 닫") + [조언] ~라 명령조 제거(막아라→막아·끊어라→끊어·내려놓아라→내려놔·해라→해) + 역질문("~할 것 같아?·손에 쥐어야 할 것 같아?·건네올 것 같아?") 차단→~볼까 + 금전·직장 세계 보정(완성·마일스톤·새 국면, 관계 폐쇄성 고정 금지) + X의 속마음 이름 끝 '의' 제거("싢리아의가·싢리아의의" 교정) + 속마음 질문에 관계·성별 없으면 4장 뽑기 전 한 줄 확인(무슨 사이·남자/여자) | v65: 시그니처 톤(본문 전체 직설 팩폭·현실 장면 + 맨 마지막 딱 1줄 담백한 다정 → 부담 없는 다음 질문 1줄 → [키워드]·[조언]) + 카드 이름 0~1번만(꼭 짚을 핵심만, 나머지는 이름 없이 장면으로 — 카드명+처럼 1번까지·이름 남발/3장 이상 나열 차단, 0번 허용) + 스토리텔링·본 리딩 출력·마무리 리듬·숨 고르기 중복 블록 하나로 통합 + 고용노동부(1350)·노무사 확인 안내는 수당·주휴수당·퇴직금·체불·임금·부당해고·근로기준법·계약서·위약금 같은 법적 쟁점 직접 언급 때만(상사 스트레스·이직 일반 질문엔 금지, 동업·투자·계약은 변호사·세무사, 의료 언급 금지 유지) + 존재론적 위기(왜 사는걸까·왜 사냐고)는 차가운 뽑기 안내 루프 대신 Gemini가 따뜻하게 답하고 109 선택지, 실질 메시지는 모두 Gemini로(빈 입력·기호만 짧게 안내, 같은 캔드 문구 반복 루프 제거) | v64: 사실고수(반박 때 실제 카드·실제 앞말 확인, 없는 카드 맞장구·거짓 사과·하지 않은 말 인정 금지) + 질문 방향 고정(내가 먼저 연락하면 받아줄까 ≠ 먼저 연락 올까) + 썸 과거 표현 차단(다시 예전처럼·예전 관계·돌아갈 수) + 속마음 본문 행동 명령 제거·숙제/무거운 질문 차단 + 브리지 결론 유예([DRAW] 전 판정 선행 금지) + 모든 4장 본 리딩 마무리 리듬(담백한 현실 완충 1줄 → 부담 없는 다음 질문 1줄) + 컵 10 노트 정렬(삶에 자리 잡은 관계·소속감·생활과 미래의 완성도, 그림자 괴리·미래 아쉬움·소속감 상실, 사람 그리움≠함께 누리려던 삶 그리움·과거 행복≠재회 의사) + 재회 가능성 표현(확정 단정 금지) + 새 인연 상대 성향·특징 자리 + 신문고·투호 주체 고정·내면 태그/조언 ~라 정리 | v63: 억지 재뽑기 제지(isRedrawInsist·REDRAW_NUDGE·드로어/버튼 차단, 기존 판 핵심 카드+화선 근거 설명) + 매달림 훈계 차단(안 될 걸 알면서도·네 자리를 지켜야 해·숙제형 마지막 질문 검사, 달래기 1줄→다음 궁금증 1줄) + 첫날밤 조건부(악마 단독 또는 악마·완드에이스·세계·여황제·전차 중 둘 이상일 때만 몸의 끌림, 아니면 새로 시작·설렘·긴장) + 입력창 placeholder/입력 글씨 고대비 강화 | v62: 키워드 칩 + 조언 박스 — 4장 본 리딩(새 뽑기 포함) 맨 끝 [키워드] 태그 3~4개·[조언] 현실 행동 1~2줄 블록을 본문 말풍선에서 떼어 별도 다크 미니멀 UI로 렌더(splitReadingExtras·readingExtrasFails·buildReadingExtras·addReadingExtras, 누락 시 카드/본문 폴백, 후속·반박 턴에는 표시·출력 금지) + 법령·의료 가드(법·제도는 아는 사실만 정확히 + 실제 적용 여부는 고용노동부(1350)·전문가 확인 한 줄, 지어낸 조항·예외 단정(5인 미만 주휴수당 면제 등) 재생성 / 의료는 병명·진단·약·치료·임신 언급 자체 금지, 기존 건강·임신 차단 유지) | v61: 질문 먼저 파악(주체·대상·묻는 것 + 오타·줄임말 정리 → state.parsedQuestion → buildBundle4Message "질문 파악/정리된 질문" 주입, turnDirective 맨 앞 [1단계: 질문 먼저 파악]), 속마음(상대) 4장 한 주체 고정(웨이트 3장=그 사람 속내 흐름 + 화선 1장=그 속내의 핵심 색깔, 질문자 훈계·주어 뒤집힘 금지), 화선 hw32 아지랑이 등 otherMind 재료로 질문자 프레임(내 바람·평범한 친절·내 짐작) 차단 + hwaseonLine otherMind 필터, subjectLockFails 본문 전체 스캔(대상 뒤집힘 강제 재생성), cardSimileFails 카드명+처럼 2회 이상 차단·걸린 줄 인용, 호칭 일관성(이름 부른 경우) | v60: 항의·설명·카드 지적 턴 최우선(새 주제 전환·새 드로어 차단, 지금 스프레드로 답하고 새로 뽑자고 하지 않음·추가 차감 없음), 관계 단계 감지(썸·짝사랑·연인·재회·이별·불명 → 프롬프트 지시+검증: 썸에서 그때의 기억·예전의·다시 돌아·삶의 울타리·함께 살·다시 시작 금지, 합가를 동거·결혼으로 직역 금지), 상대 속마음 첫 문장 주어 상대 고정("네 마음속엔" 금지), 무거운 카드(소드 10·탑·죽음·소드 3·소드 9·사약·부러진 비녀) 현재·결과·화선 정면 짚기 + 웨이트 3장 중 2장 이상 본문 반영 검증, 현명 계열 금지어(cleanAIText·프롬프트), 겹말(누적이 쌓여·피곤한 누적 → 피로가 쌓여·피곤함이 쌓여), 비연애 주제(금전·직장·총운) 현실적인 숨 고르기 한 줄 허용 | v59.1: 소드 왕·펜타클 왕 과장 고정 제거 — 중립 성향만 두고 주변 카드에 따라 결이 달라지게 읽음 | v59: 스토리텔링·과거장면·감정3분리 — 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 지금 상대 성향·속마음(의식/무의식) → 앞으로의 움직임 + 화선 핵심 → 현실적인 숨 고르기 1줄 → 자연스러운 다음 질문 1줄(속마음·self는 전부 본인 패턴·마음·움직임으로, "그 사람" 금지), 키워드·표제어 직역 금지(역할 분담·중개 경로·결·층위 → 실제 행동과 장면; 펜타클 3 나쁜 예/좋은 예), 재회·연락·속마음 감정 3분리(나 그리움 / 지나간 관계·익숙함 아쉬움 / 다시 맞춰 갈 의사·행동; 컵 10·컵 6·연인·미련), 코트 카드 성향 우선, 세계·고삐 하니 실전 노트 기준 고정(v59.1: 소드 왕·펜타클 왕 고정 제외 — 주변 카드 따라 읽기)(자객 "맞게 대비"·v58 숨 고르기 톤 유지), 길이 9~12줄(속마음 7~9줄) | v58: 모순슬롯·카드별설명·강한NO수정 — 본문 "네가 먼저 손 내밀지 않으면" + 마무리 "기다려/먼저 움직이지 마" 모순 검출 확장·원인 소스 중화(카드 자료·조건 슬롯·심리 기제 기본값), 반박·모순 지적 턴 최종 행동 결론 1줄 + 카드별 설명 요청 턴 카드별 풀이 허용(거부 차단), NO 카드 기다림·신호 관찰 마무리 차단 + hw37 자객 "맞게 대비" 고정(기다림·선수치기 둘 다 금지), 연애 직역어(중개 경로·역할 분담)·other 대상 "내 조건" 1인칭 검사, 어려운 판정 뒤 현실적인 한 줄 숨 고르기 + 자연스러운 다음 질문(강제 꼬리 주입 없음), 카드 이름 자연스러운 조사·"~를 ○○하듯" 검사, 길이 8~11줄(속마음 7~9줄) | v57: 검수 버그 5건 수정 — 반박·모순 지적 턴 최우선(isPushbackText 확장·[DRAW]/새 카드 차단·질문 프레이밍 보존·모순 1~2줄 풀이), 시기(언제?) 재뽑기 프레이밍 + 판정 반전 1줄 브리지, "선을 정해 둬/선을 지켜"·"속마음은 이어서 볼 수 있어" 상투 반복 검사(강제 문장 주입 없음), 한 리딩 안 행동 모순 검사, "3장랑"→"3장이랑" 교정·절대 금지·hw41 참회 주체 명확화·입력창 placeholder 고대비(iOS -webkit-text-fill-color 포함) | v56: 구조 전면 개편 — 하드코딩 꼬리 풀 주입·치환(cleanAIText v53.28 _tailPools·v53.31 _poolA·v55 마무리 중복 필터) 전면 제거, 대상 판별(self/other/general) 1급 도입(나의 속마음·내 마음·내가 왜=self, 상대/그 사람=other) + 매 호출 시스템 지시에 대상·반박 상태 주입 + 반박·정정·항의 턴 꼬리 질문·훅 금지(프롬프트+검사), 새 카드 뽑기·다시 뽑기는 언제나 웨이트 3장+화선 1장(3+1) 통일 + 4장 합성 리딩 프롬프트(약식 extra 경로 제거), 평서문→물음표 자동 보정 제거(질문형 어미만 ?), 사용자 말풍선 #333a44 + v55 유지분: 카드 조합 합성·8~10줄(속마음 7~8줄)·~처럼 3회 차단·문중 마침표 제거·무료 체험 CTA·새 카드 뽑기 버튼·카드 이름 1~2회 앵커·결과 카드 중심 판정·내부 심리 태그 차단·앞 판정 고정·기한 지어내기 차단·금지어·흐름/느낌/에너지 허용·자해 109 하드 스톱·제외 주제(임신·건강·주식·코인)·엽전/로그인/검수 라우팅 */
+/* hanitarot-ai ?v=68.1 v68.1: 커버 문구 정리 — CTA "무료로 시작하기"→"입장하기"(로그인·사용완료·검수 상태 모두 입장하기) · 태그라인 줄(웨이트 3장 · 화선 1장 / 돌려 말하지 않고 바로 짚어줘) 완전 제거 · CTA 아래 11px muted "타로 3장 · 화선 1장" · 비로그인 안내 pill "비로그인 무료 1회 · 엽전 1개 기본 제공"→"첫 질문 무료" · 금액 문구 0 유지 · OAuth 우회·검수 배지·로그인 모달·채팅 로직 무변경 | v68: 다크 미니멀 커버(랜딩) 화면 신설 — 채팅 앞 첫 화면(로고·하니타로·AI 타로 상담·시범 버전 배지·태그라인·비로그인 무료 1회/엽전 1개 기본 제공 안내·무료로 시작하기 CTA·로그인·footer) + OAuth 콜백(해시/쿼리 access_token·code) 자동 채팅 진입 + ?env=review 커버 유지·검수 배지 + 새 상담은 채팅 안 유지 + 상태별 커버 문구(비로그인 무료 1회·사용 완료·로그인 엽전 잔액) + 엽전 가격 금액 문구 제거(충전 모달 "엽전 1개가 차감돼", 가격 미확정으로 금액 비노출·커버에도 금액 없음) | v67: IMG_2017 근본 수정 — 되묻기 답("아무사이아닌데 잠은잤어")이 정규식 밖이면 state.question이 답으로 덮여 hasReadableWorry=false → 확인 문구만 띄우고 3+1 드로어가 안 열리던 것(되묻기 답은 관계·성별 단어가 없어도 원래 질문에 합쳐 보존·clarifyAnswered67) + 확인 문구("그럼 … 바로 뽑아 볼게")는 [DRAW] 없어도 즉시 드로어 + 되묻기 두 번 연속 금지(clarifyAsked67 하드 캡) + "뽑아·뽑아줘·응·응 뽑아" 대기 중·확인 문구 직후 즉시 뽑기(pendingDraw67·isDrawConsent67·findPendingQuestion67) + 관계·성별 정규식 보강(썸 타는·그남·그녀·남자/여자 이름 오인 제거 → "썸 타는 남자 속마음" 되묻기 루프 수정) + 주체 정정 턴("내 속마음이라고") 원래 주제 살려 주체만 교체 + 27 신문고 체면 오독 차단(일 생기면 말로 꺼내 호소·신고·요구하는 행동 카드) + "그 사람이 먼저 연락해올까" 마무리 질문 방향 뒤집힘("네가 먼저 안부 건네볼까") 차단 + 봉선화·신문고 화선 결 검사 + 마무리 3겹 반복·다정 줄 훈계("기준을 세워두면 좋겠어")·"기준부터 세워" 추상 조언·코칭 질문("~보게 될까?") 차단 + bare "연애운알려줘"·"연락운"은 상태 없으면 짧게 한 줄 되묻기(원문 따옴표 되읊기 제거) + buildBundle4Message 맨 위 4줄 체크리스트 + adviceConsistencyFails 과거 서술·비교문("거리를 두며 닫아버렸어"·"손절하기보다") _dist64 오탐 수정 | v66: 본문↔[조언] 방향 일치(열린·화해 본문 vs "선 긋고·거리를 지켜·차단" [조언] 차단, 닫힌 본문 vs "먼저 손 내밀어·연락해" [조언] 차단) + 손절 질문 첫 줄 직답(유지/거리 두기/손절) + 단절형 NO 4종(사약·칼부림·문전박대·부러진 비녀) 본문·[조언] "한 번만 지켜봐·신호를 보낼 때까지·먼저 움직일 때까지·기다려봐" 차단(37 자객은 "맞게 대비" 유지·제외) + 금전 어색 은유("들어오는 지갑을 닫"→"새는 지갑을 닫") + [조언] ~라 명령조 제거(막아라→막아·끊어라→끊어·내려놓아라→내려놔·해라→해) + 역질문("~할 것 같아?·손에 쥐어야 할 것 같아?·건네올 것 같아?") 차단→~볼까 + 금전·직장 세계 보정(완성·마일스톤·새 국면, 관계 폐쇄성 고정 금지) + X의 속마음 이름 끝 '의' 제거("싢리아의가·싢리아의의" 교정) + 속마음 질문에 관계·성별 없으면 4장 뽑기 전 한 줄 확인(무슨 사이·남자/여자) | v65: 시그니처 톤(본문 전체 직설 팩폭·현실 장면 + 맨 마지막 딱 1줄 담백한 다정 → 부담 없는 다음 질문 1줄 → [키워드]·[조언]) + 카드 이름 0~1번만(꼭 짚을 핵심만, 나머지는 이름 없이 장면으로 — 카드명+처럼 1번까지·이름 남발/3장 이상 나열 차단, 0번 허용) + 스토리텔링·본 리딩 출력·마무리 리듬·숨 고르기 중복 블록 하나로 통합 + 고용노동부(1350)·노무사 확인 안내는 수당·주휴수당·퇴직금·체불·임금·부당해고·근로기준법·계약서·위약금 같은 법적 쟁점 직접 언급 때만(상사 스트레스·이직 일반 질문엔 금지, 동업·투자·계약은 변호사·세무사, 의료 언급 금지 유지) + 존재론적 위기(왜 사는걸까·왜 사냐고)는 차가운 뽑기 안내 루프 대신 Gemini가 따뜻하게 답하고 109 선택지, 실질 메시지는 모두 Gemini로(빈 입력·기호만 짧게 안내, 같은 캔드 문구 반복 루프 제거) | v64: 사실고수(반박 때 실제 카드·실제 앞말 확인, 없는 카드 맞장구·거짓 사과·하지 않은 말 인정 금지) + 질문 방향 고정(내가 먼저 연락하면 받아줄까 ≠ 먼저 연락 올까) + 썸 과거 표현 차단(다시 예전처럼·예전 관계·돌아갈 수) + 속마음 본문 행동 명령 제거·숙제/무거운 질문 차단 + 브리지 결론 유예([DRAW] 전 판정 선행 금지) + 모든 4장 본 리딩 마무리 리듬(담백한 현실 완충 1줄 → 부담 없는 다음 질문 1줄) + 컵 10 노트 정렬(삶에 자리 잡은 관계·소속감·생활과 미래의 완성도, 그림자 괴리·미래 아쉬움·소속감 상실, 사람 그리움≠함께 누리려던 삶 그리움·과거 행복≠재회 의사) + 재회 가능성 표현(확정 단정 금지) + 새 인연 상대 성향·특징 자리 + 신문고·투호 주체 고정·내면 태그/조언 ~라 정리 | v63: 억지 재뽑기 제지(isRedrawInsist·REDRAW_NUDGE·드로어/버튼 차단, 기존 판 핵심 카드+화선 근거 설명) + 매달림 훈계 차단(안 될 걸 알면서도·네 자리를 지켜야 해·숙제형 마지막 질문 검사, 달래기 1줄→다음 궁금증 1줄) + 첫날밤 조건부(악마 단독 또는 악마·완드에이스·세계·여황제·전차 중 둘 이상일 때만 몸의 끌림, 아니면 새로 시작·설렘·긴장) + 입력창 placeholder/입력 글씨 고대비 강화 | v62: 키워드 칩 + 조언 박스 — 4장 본 리딩(새 뽑기 포함) 맨 끝 [키워드] 태그 3~4개·[조언] 현실 행동 1~2줄 블록을 본문 말풍선에서 떼어 별도 다크 미니멀 UI로 렌더(splitReadingExtras·readingExtrasFails·buildReadingExtras·addReadingExtras, 누락 시 카드/본문 폴백, 후속·반박 턴에는 표시·출력 금지) + 법령·의료 가드(법·제도는 아는 사실만 정확히 + 실제 적용 여부는 고용노동부(1350)·전문가 확인 한 줄, 지어낸 조항·예외 단정(5인 미만 주휴수당 면제 등) 재생성 / 의료는 병명·진단·약·치료·임신 언급 자체 금지, 기존 건강·임신 차단 유지) | v61: 질문 먼저 파악(주체·대상·묻는 것 + 오타·줄임말 정리 → state.parsedQuestion → buildBundle4Message "질문 파악/정리된 질문" 주입, turnDirective 맨 앞 [1단계: 질문 먼저 파악]), 속마음(상대) 4장 한 주체 고정(웨이트 3장=그 사람 속내 흐름 + 화선 1장=그 속내의 핵심 색깔, 질문자 훈계·주어 뒤집힘 금지), 화선 hw32 아지랑이 등 otherMind 재료로 질문자 프레임(내 바람·평범한 친절·내 짐작) 차단 + hwaseonLine otherMind 필터, subjectLockFails 본문 전체 스캔(대상 뒤집힘 강제 재생성), cardSimileFails 카드명+처럼 2회 이상 차단·걸린 줄 인용, 호칭 일관성(이름 부른 경우) | v60: 항의·설명·카드 지적 턴 최우선(새 주제 전환·새 드로어 차단, 지금 스프레드로 답하고 새로 뽑자고 하지 않음·추가 차감 없음), 관계 단계 감지(썸·짝사랑·연인·재회·이별·불명 → 프롬프트 지시+검증: 썸에서 그때의 기억·예전의·다시 돌아·삶의 울타리·함께 살·다시 시작 금지, 합가를 동거·결혼으로 직역 금지), 상대 속마음 첫 문장 주어 상대 고정("네 마음속엔" 금지), 무거운 카드(소드 10·탑·죽음·소드 3·소드 9·사약·부러진 비녀) 현재·결과·화선 정면 짚기 + 웨이트 3장 중 2장 이상 본문 반영 검증, 현명 계열 금지어(cleanAIText·프롬프트), 겹말(누적이 쌓여·피곤한 누적 → 피로가 쌓여·피곤함이 쌓여), 비연애 주제(금전·직장·총운) 현실적인 숨 고르기 한 줄 허용 | v59.1: 소드 왕·펜타클 왕 과장 고정 제거 — 중립 성향만 두고 주변 카드에 따라 결이 달라지게 읽음 | v59: 스토리텔링·과거장면·감정3분리 — 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 지금 상대 성향·속마음(의식/무의식) → 앞으로의 움직임 + 화선 핵심 → 현실적인 숨 고르기 1줄 → 자연스러운 다음 질문 1줄(속마음·self는 전부 본인 패턴·마음·움직임으로, "그 사람" 금지), 키워드·표제어 직역 금지(역할 분담·중개 경로·결·층위 → 실제 행동과 장면; 펜타클 3 나쁜 예/좋은 예), 재회·연락·속마음 감정 3분리(나 그리움 / 지나간 관계·익숙함 아쉬움 / 다시 맞춰 갈 의사·행동; 컵 10·컵 6·연인·미련), 코트 카드 성향 우선, 세계·고삐 하니 실전 노트 기준 고정(v59.1: 소드 왕·펜타클 왕 고정 제외 — 주변 카드 따라 읽기)(자객 "맞게 대비"·v58 숨 고르기 톤 유지), 길이 9~12줄(속마음 7~9줄) | v58: 모순슬롯·카드별설명·강한NO수정 — 본문 "네가 먼저 손 내밀지 않으면" + 마무리 "기다려/먼저 움직이지 마" 모순 검출 확장·원인 소스 중화(카드 자료·조건 슬롯·심리 기제 기본값), 반박·모순 지적 턴 최종 행동 결론 1줄 + 카드별 설명 요청 턴 카드별 풀이 허용(거부 차단), NO 카드 기다림·신호 관찰 마무리 차단 + hw37 자객 "맞게 대비" 고정(기다림·선수치기 둘 다 금지), 연애 직역어(중개 경로·역할 분담)·other 대상 "내 조건" 1인칭 검사, 어려운 판정 뒤 현실적인 한 줄 숨 고르기 + 자연스러운 다음 질문(강제 꼬리 주입 없음), 카드 이름 자연스러운 조사·"~를 ○○하듯" 검사, 길이 8~11줄(속마음 7~9줄) | v57: 검수 버그 5건 수정 — 반박·모순 지적 턴 최우선(isPushbackText 확장·[DRAW]/새 카드 차단·질문 프레이밍 보존·모순 1~2줄 풀이), 시기(언제?) 재뽑기 프레이밍 + 판정 반전 1줄 브리지, "선을 정해 둬/선을 지켜"·"속마음은 이어서 볼 수 있어" 상투 반복 검사(강제 문장 주입 없음), 한 리딩 안 행동 모순 검사, "3장랑"→"3장이랑" 교정·절대 금지·hw41 참회 주체 명확화·입력창 placeholder 고대비(iOS -webkit-text-fill-color 포함) | v56: 구조 전면 개편 — 하드코딩 꼬리 풀 주입·치환(cleanAIText v53.28 _tailPools·v53.31 _poolA·v55 마무리 중복 필터) 전면 제거, 대상 판별(self/other/general) 1급 도입(나의 속마음·내 마음·내가 왜=self, 상대/그 사람=other) + 매 호출 시스템 지시에 대상·반박 상태 주입 + 반박·정정·항의 턴 꼬리 질문·훅 금지(프롬프트+검사), 새 카드 뽑기·다시 뽑기는 언제나 웨이트 3장+화선 1장(3+1) 통일 + 4장 합성 리딩 프롬프트(약식 extra 경로 제거), 평서문→물음표 자동 보정 제거(질문형 어미만 ?), 사용자 말풍선 #333a44 + v55 유지분: 카드 조합 합성·8~10줄(속마음 7~8줄)·~처럼 3회 차단·문중 마침표 제거·무료 체험 CTA·새 카드 뽑기 버튼·카드 이름 1~2회 앵커·결과 카드 중심 판정·내부 심리 태그 차단·앞 판정 고정·기한 지어내기 차단·금지어·흐름/느낌/에너지 허용·자해 109 하드 스톱·제외 주제(임신·건강·주식·코인)·엽전/로그인/검수 라우팅 */
 (function(){
   'use strict';
 
@@ -950,7 +945,7 @@
   })();
 
   /* ── v68: 커버(랜딩) 화면 — 채팅 앞의 다크 미니멀 첫 화면 ──
-     - 첫 진입: 커버 표시 → [무료로 시작하기/상담 시작하기] 누르면 부드럽게 채팅으로
+     - 첫 진입: 커버 표시 → [입장하기] 누르면 부드럽게 채팅으로
      - OAuth 콜백(해시·쿼리 access_token·code)으로 돌아온 경우엔 커버를 건너뛰고 바로 채팅
      - ?env=review 검수 링크는 커버를 보여주고, 시작하면 검수 배지 그대로 채팅
      - 새 상담(resetEl)은 채팅 안에서만 — 커버로 돌아가지 않는다 */
@@ -972,21 +967,17 @@
     if (!coverEl || !coverStartEl || !coverNoteTextEl) return;
     if (isReviewBypass()){
       coverNoteTextEl.textContent = '검수 모드 · 엽전 무제한';
-      coverStartEl.textContent = '상담 시작하기';
       if (coverLoginEl) coverLoginEl.hidden = isLoggedIn();
       return;
     }
     if (isLoggedIn()){
       coverNoteTextEl.textContent = (coins > 0) ? ('로그인됨 · 엽전 ' + coins + '개 보유') : '로그인됨 · 엽전 0개 · 충전하면 이어서 상담';
-      coverStartEl.textContent = '상담 시작하기';
       if (coverLoginEl) coverLoginEl.hidden = true;
     } else if (coins > 0){
-      coverNoteTextEl.textContent = '비로그인 무료 1회 · 엽전 1개 기본 제공';
-      coverStartEl.textContent = '무료로 시작하기';
+      coverNoteTextEl.textContent = '첫 질문 무료';
       if (coverLoginEl) coverLoginEl.hidden = false;
     } else {
       coverNoteTextEl.textContent = '무료 체험 사용 완료 · 로그인하면 이어서 상담';
-      coverStartEl.textContent = '상담 시작하기';
       if (coverLoginEl) coverLoginEl.hidden = false;
     }
   }
@@ -3606,7 +3597,7 @@
     try {
       if (!LOG_WEBHOOK_URL64 || !payload) return;
       var body = payload || {};
-      body.version = 'v68';
+      body.version = 'v68.1';
       body.env = (typeof AI_ENV !== 'undefined' && AI_ENV === 'review') ? 'review' : 'prod';
       body.session_id = LOG_SESSION_ID64;
       fetch(LOG_WEBHOOK_URL64, { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).catch(function(){});
