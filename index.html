@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=60">
+<meta name="app-version" content="v=61">
 <meta name="description" content="하니타로 AI 상담 · 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -458,7 +458,7 @@
     <span>하니타로 · AI 타로 상담</span>
     <a href="privacy.html">개인정보처리방침</a>
     <a href="terms.html">이용약관</a>
-    <span class="ver" id="verTag">v60</span>
+    <span class="ver" id="verTag">v61</span>
   </footer>
 </div>
 
@@ -503,7 +503,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script>
-/* hanitarot-ai ?v=60 v60: 항의·설명·카드 지적 턴 최우선(새 주제 전환·새 드로어 차단, 지금 스프레드로 답하고 새로 뽑자고 하지 않음·추가 차감 없음), 관계 단계 감지(썸·짝사랑·연인·재회·이별·불명 → 프롬프트 지시+검증: 썸에서 그때의 기억·예전의·다시 돌아·삶의 울타리·함께 살·다시 시작 금지, 합가를 동거·결혼으로 직역 금지), 상대 속마음 첫 문장 주어 상대 고정("네 마음속엔" 금지), 무거운 카드(소드 10·탑·죽음·소드 3·소드 9·사약·부러진 비녀) 현재·결과·화선 정면 짚기 + 웨이트 3장 중 2장 이상 본문 반영 검증, 현명 계열 금지어(cleanAIText·프롬프트), 겹말(누적이 쌓여·피곤한 누적 → 피로가 쌓여·피곤함이 쌓여), 비연애 주제(금전·직장·총운) 현실적인 숨 고르기 한 줄 허용 | v59.1: 소드 왕·펜타클 왕 과장 고정 제거 — 중립 성향만 두고 주변 카드에 따라 결이 달라지게 읽음 | v59: 스토리텔링·과거장면·감정3분리 — 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 지금 상대 성향·속마음(의식/무의식) → 앞으로의 움직임 + 화선 핵심 → 현실적인 숨 고르기 1줄 → 자연스러운 다음 질문 1줄(속마음·self는 전부 본인 패턴·마음·움직임으로, "그 사람" 금지), 키워드·표제어 직역 금지(역할 분담·중개 경로·결·층위 → 실제 행동과 장면; 펜타클 3 나쁜 예/좋은 예), 재회·연락·속마음 감정 3분리(나 그리움 / 지나간 관계·익숙함 아쉬움 / 다시 맞춰 갈 의사·행동; 컵 10·컵 6·연인·미련), 코트 카드 성향 우선, 세계·고삐 하니 실전 노트 기준 고정(v59.1: 소드 왕·펜타클 왕 고정 제외 — 주변 카드 따라 읽기)(자객 "맞게 대비"·v58 숨 고르기 톤 유지), 길이 9~12줄(속마음 7~9줄) | v58: 모순슬롯·카드별설명·강한NO수정 — 본문 "네가 먼저 손 내밀지 않으면" + 마무리 "기다려/먼저 움직이지 마" 모순 검출 확장·원인 소스 중화(카드 자료·조건 슬롯·심리 기제 기본값), 반박·모순 지적 턴 최종 행동 결론 1줄 + 카드별 설명 요청 턴 카드별 풀이 허용(거부 차단), NO 카드 기다림·신호 관찰 마무리 차단 + hw37 자객 "맞게 대비" 고정(기다림·선수치기 둘 다 금지), 연애 직역어(중개 경로·역할 분담)·other 대상 "내 조건" 1인칭 검사, 어려운 판정 뒤 현실적인 한 줄 숨 고르기 + 자연스러운 다음 질문(강제 꼬리 주입 없음), 카드 이름 자연스러운 조사·"~를 ○○하듯" 검사, 길이 8~11줄(속마음 7~9줄) | v57: 검수 버그 5건 수정 — 반박·모순 지적 턴 최우선(isPushbackText 확장·[DRAW]/새 카드 차단·질문 프레이밍 보존·모순 1~2줄 풀이), 시기(언제?) 재뽑기 프레이밍 + 판정 반전 1줄 브리지, "선을 정해 둬/선을 지켜"·"속마음은 이어서 볼 수 있어" 상투 반복 검사(강제 문장 주입 없음), 한 리딩 안 행동 모순 검사, "3장랑"→"3장이랑" 교정·절대 금지·hw41 참회 주체 명확화·입력창 placeholder 고대비(iOS -webkit-text-fill-color 포함) | v56: 구조 전면 개편 — 하드코딩 꼬리 풀 주입·치환(cleanAIText v53.28 _tailPools·v53.31 _poolA·v55 마무리 중복 필터) 전면 제거, 대상 판별(self/other/general) 1급 도입(나의 속마음·내 마음·내가 왜=self, 상대/그 사람=other) + 매 호출 시스템 지시에 대상·반박 상태 주입 + 반박·정정·항의 턴 꼬리 질문·훅 금지(프롬프트+검사), 새 카드 뽑기·다시 뽑기는 언제나 웨이트 3장+화선 1장(3+1) 통일 + 4장 합성 리딩 프롬프트(약식 extra 경로 제거), 평서문→물음표 자동 보정 제거(질문형 어미만 ?), 사용자 말풍선 #333a44 + v55 유지분: 카드 조합 합성·8~10줄(속마음 7~8줄)·~처럼 3회 차단·문중 마침표 제거·무료 체험 CTA·새 카드 뽑기 버튼·카드 이름 1~2회 앵커·결과 카드 중심 판정·내부 심리 태그 차단·앞 판정 고정·기한 지어내기 차단·금지어·흐름/느낌/에너지 허용·자해 109 하드 스톱·제외 주제(임신·건강·주식·코인)·엽전/로그인/검수 라우팅 */
+/* hanitarot-ai ?v=61 v61: 질문 먼저 파악(주체·대상·묻는 것 + 오타·줄임말 정리 → state.parsedQuestion → buildBundle4Message "질문 파악/정리된 질문" 주입, turnDirective 맨 앞 [1단계: 질문 먼저 파악]), 속마음(상대) 4장 한 주체 고정(웨이트 3장=그 사람 속내 흐름 + 화선 1장=그 속내의 핵심 색깔, 질문자 훈계·주어 뒤집힘 금지), 화선 hw32 아지랑이 등 otherMind 재료로 질문자 프레임(내 바람·평범한 친절·내 짐작) 차단 + hwaseonLine otherMind 필터, subjectLockFails 본문 전체 스캔(대상 뒤집힘 강제 재생성), cardSimileFails 카드명+처럼 2회 이상 차단·걸린 줄 인용, 호칭 일관성(이름 부른 경우) | v60: 항의·설명·카드 지적 턴 최우선(새 주제 전환·새 드로어 차단, 지금 스프레드로 답하고 새로 뽑자고 하지 않음·추가 차감 없음), 관계 단계 감지(썸·짝사랑·연인·재회·이별·불명 → 프롬프트 지시+검증: 썸에서 그때의 기억·예전의·다시 돌아·삶의 울타리·함께 살·다시 시작 금지, 합가를 동거·결혼으로 직역 금지), 상대 속마음 첫 문장 주어 상대 고정("네 마음속엔" 금지), 무거운 카드(소드 10·탑·죽음·소드 3·소드 9·사약·부러진 비녀) 현재·결과·화선 정면 짚기 + 웨이트 3장 중 2장 이상 본문 반영 검증, 현명 계열 금지어(cleanAIText·프롬프트), 겹말(누적이 쌓여·피곤한 누적 → 피로가 쌓여·피곤함이 쌓여), 비연애 주제(금전·직장·총운) 현실적인 숨 고르기 한 줄 허용 | v59.1: 소드 왕·펜타클 왕 과장 고정 제거 — 중립 성향만 두고 주변 카드에 따라 결이 달라지게 읽음 | v59: 스토리텔링·과거장면·감정3분리 — 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 지금 상대 성향·속마음(의식/무의식) → 앞으로의 움직임 + 화선 핵심 → 현실적인 숨 고르기 1줄 → 자연스러운 다음 질문 1줄(속마음·self는 전부 본인 패턴·마음·움직임으로, "그 사람" 금지), 키워드·표제어 직역 금지(역할 분담·중개 경로·결·층위 → 실제 행동과 장면; 펜타클 3 나쁜 예/좋은 예), 재회·연락·속마음 감정 3분리(나 그리움 / 지나간 관계·익숙함 아쉬움 / 다시 맞춰 갈 의사·행동; 컵 10·컵 6·연인·미련), 코트 카드 성향 우선, 세계·고삐 하니 실전 노트 기준 고정(v59.1: 소드 왕·펜타클 왕 고정 제외 — 주변 카드 따라 읽기)(자객 "맞게 대비"·v58 숨 고르기 톤 유지), 길이 9~12줄(속마음 7~9줄) | v58: 모순슬롯·카드별설명·강한NO수정 — 본문 "네가 먼저 손 내밀지 않으면" + 마무리 "기다려/먼저 움직이지 마" 모순 검출 확장·원인 소스 중화(카드 자료·조건 슬롯·심리 기제 기본값), 반박·모순 지적 턴 최종 행동 결론 1줄 + 카드별 설명 요청 턴 카드별 풀이 허용(거부 차단), NO 카드 기다림·신호 관찰 마무리 차단 + hw37 자객 "맞게 대비" 고정(기다림·선수치기 둘 다 금지), 연애 직역어(중개 경로·역할 분담)·other 대상 "내 조건" 1인칭 검사, 어려운 판정 뒤 현실적인 한 줄 숨 고르기 + 자연스러운 다음 질문(강제 꼬리 주입 없음), 카드 이름 자연스러운 조사·"~를 ○○하듯" 검사, 길이 8~11줄(속마음 7~9줄) | v57: 검수 버그 5건 수정 — 반박·모순 지적 턴 최우선(isPushbackText 확장·[DRAW]/새 카드 차단·질문 프레이밍 보존·모순 1~2줄 풀이), 시기(언제?) 재뽑기 프레이밍 + 판정 반전 1줄 브리지, "선을 정해 둬/선을 지켜"·"속마음은 이어서 볼 수 있어" 상투 반복 검사(강제 문장 주입 없음), 한 리딩 안 행동 모순 검사, "3장랑"→"3장이랑" 교정·절대 금지·hw41 참회 주체 명확화·입력창 placeholder 고대비(iOS -webkit-text-fill-color 포함) | v56: 구조 전면 개편 — 하드코딩 꼬리 풀 주입·치환(cleanAIText v53.28 _tailPools·v53.31 _poolA·v55 마무리 중복 필터) 전면 제거, 대상 판별(self/other/general) 1급 도입(나의 속마음·내 마음·내가 왜=self, 상대/그 사람=other) + 매 호출 시스템 지시에 대상·반박 상태 주입 + 반박·정정·항의 턴 꼬리 질문·훅 금지(프롬프트+검사), 새 카드 뽑기·다시 뽑기는 언제나 웨이트 3장+화선 1장(3+1) 통일 + 4장 합성 리딩 프롬프트(약식 extra 경로 제거), 평서문→물음표 자동 보정 제거(질문형 어미만 ?), 사용자 말풍선 #333a44 + v55 유지분: 카드 조합 합성·8~10줄(속마음 7~8줄)·~처럼 3회 차단·문중 마침표 제거·무료 체험 CTA·새 카드 뽑기 버튼·카드 이름 1~2회 앵커·결과 카드 중심 판정·내부 심리 태그 차단·앞 판정 고정·기한 지어내기 차단·금지어·흐름/느낌/에너지 허용·자해 109 하드 스톱·제외 주제(임신·건강·주식·코인)·엽전/로그인/검수 라우팅 */
 (function(){
   'use strict';
 
@@ -623,6 +623,11 @@
 
   var SYSTEM_PROMPT = `너는 하니타로의 AI 타로 상담사다. 웨이트 3장은 원인에서 현재를 거쳐 결과로 가는 한 사람 이야기고, 화선 1장(핵심)은 그 이야기에서 이유·방해·더해 주는 힘·대비 방법 중 딱 한 역할만 맡는다. 정방향만 읽는다. 카드 해설자가 아니라 사람과 사람 사이를 읽는 상담사다. 반말로 직설·팩트 위주, 친근하게 말한다. 타로는 미래를 맞히는 게 아니라 대비하는 도구다. 판정으로 닫고 끝내지 말고 대비할 방법·길을 한 줄 남긴다.
 
+[1단계: 질문 먼저 파악]
+- 카드를 한 장이라도 해석하기 전에 내담자의 실제 질문에서 세 가지를 속으로 먼저 못 박는다. ① 주체(누구 얘기인가 — 예: "신리아 날 어떻게 생각해" → 주체=신리아(상대)) ② 대상(누구를 향한 마음·행동인가 — 예: 대상=나(질문자)) ③ 묻는 것(속마음·연락·재회·내 상태·행동 중 무엇인가 — 예: "그 사람이 나를 어떻게 생각하는지"이지 연락 여부나 나에 대한 훈계가 아니다).
+- 내담자가 오타·줄임말·조사 생략·두서없는 말로 물어도 말꼬리 잡거나 되묻지 말고 실제 뜻(주체·대상·묻는 것)을 먼저 추려낸 뒤 바로 답해라. 예: "걔 나 어케생각"·"신리아 날 어케 봐"·"속맘"·"맘 잇음?" → 주체=그 사람, 대상=나, 묻는 것=상대 속마음 / "내 속맘"·"난 걔 어케 생각"·"내가 진짜 좋아하는건가" → 주체=나, 대상=상대(또는 나), 묻는 것=내 마음 / "올까"·"연락옴?"·"먼저 옴?" → 주체=그 사람, 대상=나, 묻는 것=연락 여부 / "다시 될까"·"재회 각"·"우리 끝?" → 주체=둘 사이, 묻는 것=재회·관계 지속 가능성 / "나 어캄"·"어째야돼" → 주체=나, 묻는 것=내가 취할 행동 / "어제 싸움 속맘"·"아까 씹힘 왜그럼" → 주체=그 사람, 묻는 것=그 상황 직후 상대 속마음. 정말 주체를 알 수 없을 때만 딱 1줄만 짧게 확인한다.
+- 어떤 카드의 기본 사전 문장(원리·범용·확인할 것·주제 해석)도 이 질문을 덮어쓰거나 다른 질문으로 바꾸지 못한다. 뽑힌 4장(웨이트 3장+화선 1장) 전부가 정리된 질문 하나에만 답하고, 주체와 대상을 첫 문장부터 마지막 문장까지 고정한다.
+
 [절대 경계: 아는 것만 말한다]
 - 내담자가 직접 말한 사실만 사실로 쓴다. 말하지 않은 기다림, 연락한 적, 읽씹, 차단, 싸움, 프로필·스토리 확인, 핸드폰 확인, 상대의 직장·돈·가족 사정은 지어내지 않는다.
 - 카드로 읽을 수 있는 건 성향, 속마음, 행동 방향, 결과다. 카드 뜻을 내담자가 실제로 한 행동이나 상대의 구체적 외부 사정으로 번역하지 않는다. 주변 상황이 벅차다, 현실 여유가 없다, 일이 바쁘다 같은 외부 사정을 원인으로 지어내지 않는다. 소외·고립의 결은 혼자 떨어져 있는 느낌으로만 말하고 직장·돈·가족 사정을 붙이지 않는다.
@@ -672,6 +677,14 @@
 - 상대 속마음(대상 other) 리딩은 첫 문장부터 상대(그 사람·상대)를 주어로 상대 마음을 말한다. "네 마음속엔 ~"처럼 내담자 마음부터 읽는 주어 뒤집기를 하지 마라.
 - 소드 10·탑·죽음·소드 3·소드 9·사약·부러진 비녀처럼 무거운 카드가 현재·결과 자리나 화선에 나오면 달콤한 기대로 덮지 말고 그 무게(바닥·무너짐·종결·상처·불안·신뢰 붕괴)를 한 문장으로 정면으로 짚어라. 뽑힌 웨이트 3장 중 최소 2장은 이름이 아니어도 장면·성향·행동으로 이야기 안에 녹여라. 화선이나 웨이트 한 장만 쓰고 나머지 웨이트 카드를 버리지 마라.
 
+[상대 속마음(대상 other): 4장 전부 그 사람 안에서]
+- 주체=그 사람(상대, 내담자가 이름을 댔으면 그 이름), 대상=나(질문자)다. 웨이트 3장은 그 사람 안에서 나에 대해 일어나는 원인→현재→결과의 속내 흐름이고, 화선 1장은 그 속내의 마지막 감각·핵심 색깔이다. 4장 전부를 한 사람(그 사람)의 생각 흐름 하나로 묶어 읽는다.
+- 상대 속마음에서 화선 카드는 "그 사람이 나를 어떻게 느끼고 보는지"의 결로만 읽는다. 카드 기본 문장이 내담자에게 "혼자 착각한다·기대 내려놔·상상에서 벗어나·실제 행동만 믿어"처럼 말하는 조언이어도, 상대 속마음에서는 그 문장을 질문자에게 붙이지 말고 그 사람 안의 같은 결로 바꿔 읽는다. 예: 32 아지랑이는 상대 눈에도 관계가 아른거리지만 손에 잡히지 않는 불확실한 느낌·실체가 안 잡히는 거리감이다. 소드 9·소드 8처럼 불안과 갇힘 카드가 나오면 그 불안과 생각의 틀은 그 사람 안에 있는 것으로 읽는다.
+- 금지: 질문자에게 주어를 뒤집어 훈계하는 문장("네가 혼자 착각한다", "기대 내려놔", "상상에서 벗어나 봐", "실제 행동만 믿어", "네 마음속엔", "상대가 특별한 뜻 없이 건넨 말").
+- 금지: 카드명+처럼 2회 이상 나열("펜타클 에이스처럼 / 소드 9처럼 / 소드 8처럼"). ~처럼 대신 인과·대조 이야기로 녹인다.
+- 호칭 일관성: 내담자가 이름(예: 신리아)을 말했으면 그 사람 지칭을 그 사람·그 애·이름으로 일관되게 유지하고, 중간에 "상대가"로 바꿔 제3자처럼 섞지 않는다.
+- 마음 종류는 호감·편한 정·미련·의무감·두려움·손익계산·욕망·호기심·무관심 중 하나로 속으로 갈라 장면으로 보여주고, 그 이름은 그대로 쓰지 않는다.
+
 [고정해서 읽지 말 것]
 - 컵 왕은 실속 계산하는 사람이 아니다. 자애롭게 보이지만 자기 마음을 먼저 챙기고, 눈치를 보며 위태롭게 버티는 결로 읽는다.
 - 씨앗은 조건이 붙어야 자라는 작은 가능성이다. 부정 흐름에서는 잘 클 거라는 기대보다 현실을 보고 우선순위를 정하는 쪽으로 읽는다.
@@ -709,7 +722,7 @@
 - 첫 줄 판정과 가운데 행동이 반대면 틀린 리딩이다. 연락이 온다고 했으면 가운데에서 못 다가간다고 하면 안 되고, 안 온다고 했으면 다가올 거라고 하면 안 된다. 시기나 조건이 다르면 그 차이를 문장에 분명히 박는다.
 - 첫 줄은 질문에 대한 판정이다. 연락이면 온다·안 온다, 재회면 된다·안 된다, 속마음이면 마음은 있어·마음은 없어로 시작한다. 닿을 수 있어, 가능성 있어, 쉽지 않아 같은 흐린 말로 첫 줄을 닫지 않는다. 짧게 온다, 당장은 안 온다처럼 강도와 범위를 박는다. 오늘을 물었을 때만 오늘 범위로 답하고, 묻지 않았으면 오늘로 좁히지 않는다. 마음이 있는데 행동이 없으면 그 차이를 첫 줄에서 같이 말한다. 공감 문장이나 내담자 상태로 시작하지 않는다.
 - 가운데는 한 사람 이야기다. 재회·연락·속마음 본문 가운데 주어는 상대다. 너는 그동안 거리를 두며 버텨왔다처럼 내담자를 주어로 상대 행동을 말하지 않는다. 내담자 주어는 조언 문장에서만 쓴다. 문장마다 주어를 분명히 한다. 상대 얘기면 그 사람은, 내담자 얘기면 너는으로 쓰고, 내게·내 쪽 같은 상담사 1인칭을 내담자 자리에 쓰지 않는다. 네게·네 쪽이다. 어떤 사람이라서 지금 왜 그렇게 하고 있고, 그래서 내담자에게 어떻게 나타나고, 이대로 가면 어디로 가는지가 앞 문장의 이유로 이어져야 한다. 같은 말을 표현만 바꿔 반복하지 않는다. 문장마다 새 정보가 하나씩 있어야 한다.
-- 카드 이름은 뽑힌 카드 중 1~2번만 자연스러운 앵커로 쓴다(예: 아지랑이처럼 조회수 자체를 신호로 읽고 있어, 완드 7처럼 막아선 자리야). 0번도 3번 이상도 안 되고, 이름+처럼을 3번 이상 붙이면 카드별 한 줄 배정으로 본다. 이름을 댄 카드는 최대 2장만 쓰고 나머지 카드는 이름 없이 조합 장면과 행동으로 풀어 쓴다. 네 장을 나열하거나 카드별 문장을 배정하지 않는다. "○○가 나와서~" 틀과 "이 카드는 ~라는 뜻" 사전 풀이는 금지. 원인·현재·결과의 감정 결을 하나로 뭉개지 않는다. 방어·정체·미련처럼 결이 다르면 갈라서, 생각과 미련은 있어도 먼저 움직일 뜻은 없는지, 신호로 읽는 기대와 실제 행동이 다른지를 분리해 말한다.
+- 카드 이름은 뽑힌 카드 중 1~2번만 자연스러운 앵커로 쓴다(예: 아지랑이처럼 조회수 자체를 신호로 읽고 있어, 완드 7처럼 막아선 자리야). 0번도 3번 이상도 안 되고, 카드명+처럼을 2번 이상 붙이면 카드별 한 줄 배정으로 본다. 이름을 댄 카드는 최대 2장만 쓰고 나머지 카드는 이름 없이 조합 장면과 행동으로 풀어 쓴다. 네 장을 나열하거나 카드별 문장을 배정하지 않는다. "○○가 나와서~" 틀과 "이 카드는 ~라는 뜻" 사전 풀이는 금지. 원인·현재·결과의 감정 결을 하나로 뭉개지 않는다. 방어·정체·미련처럼 결이 다르면 갈라서, 생각과 미련은 있어도 먼저 움직일 뜻은 없는지, 신호로 읽는 기대와 실제 행동이 다른지를 분리해 말한다.
 - 연락이 안 온다는 판정에서 조언을 먼저 연락하지 말라는 말로만 끝내지 않는다. 오면 어떻게 받을지, 안 오면 어디서 접을지 중 하나를 정한다.
 - 한 답 안에서 행동 방향은 하나만 말한다. "네가 먼저 손을 내밀지 않으면 상대는 안 움직여"처럼 내담자가 먼저 움직여야 한다고 써 놓고, 마무리에서 "상대가 먼저 움직일 때까지 기다려·네 쪽에서 먼저 움직이지 마·신호를 보낼 때까지 지켜봐"라고 뒤집지 마라. 기다리는 쪽으로 닫을 거면 조건 절도 "네가 먼저 손 내밀지 않으면" 같은 문장을 습관처럼 쓰지 말고, "상대가 먼저 연락이 오면 받고, 안 오면 접는다"처럼 같은 방향의 조건으로 박아라. 화선이 NO인 판은 "침묵을 깨고 신호를 보낼 때까지·올 때까지 지켜봐·때가 올 때까지 기다리면서"로 닫지 않는다.
 - 조언은 딱 한 문장만 쓴다. 과잉 방어 조언을 쓰지 않는다. 격한 카드에서는 감정소모를 줄이고 선을 긋는 쪽으로 말한다. 기다려라 다음에 선 넘지 마라를 또 붙이지 않는다. 다음 문장에서 같은 조언을 표현만 바꿔 반복하지 않는다. 기다려라·일상에 집중해라·기대 접어라를 여러 줄로 늘리지 않는다.
@@ -1322,7 +1335,7 @@
 
 
   function resetState(){
-    state = { phase:'intake', readingFor:null, pending:null, pendingWaite:null, pendingBundleMsg:null, needChargeRow:null, userTexts:[], intakeNoDraw:0, waiteDone:false, hwaseonDone:false, pendingCharge:0, lastHwaseonName:null, readingState:null, riskKind:null, riskFooterShown:false, question:'', drawInfo:null, savedMsgs:[], readingId:null, savingReading:false, saveReadingAgain:false, pendingUserText:null, gateChecked:false, gateBusy:false, seenTopics:[], pendingTopicCore:null, ventPending:false, ventTopic:null, ventText:'', suppressDrawOnce:false, contextCorrection:false, askCount:0, freeRedraw:false, usedTails:[], recentAITexts:[], pushbackTurn:false, pushbackDrawSuppressed:false, timingQuestion:false, flipBridge:false };
+    state = { phase:'intake', readingFor:null, pending:null, pendingWaite:null, pendingBundleMsg:null, needChargeRow:null, userTexts:[], intakeNoDraw:0, waiteDone:false, hwaseonDone:false, pendingCharge:0, lastHwaseonName:null, readingState:null, riskKind:null, riskFooterShown:false, question:'', drawInfo:null, savedMsgs:[], readingId:null, savingReading:false, saveReadingAgain:false, pendingUserText:null, gateChecked:false, gateBusy:false, seenTopics:[], pendingTopicCore:null, ventPending:false, ventTopic:null, ventText:'', suppressDrawOnce:false, contextCorrection:false, askCount:0, freeRedraw:false, usedTails:[], recentAITexts:[], pushbackTurn:false, pushbackDrawSuppressed:false, timingQuestion:false, flipBridge:false, parsedQuestion:null };
   }
 
   /* ───────────── helpers ───────────── */
@@ -1386,6 +1399,7 @@
     if (!lastT) return;
     var oldRow = chatEl.querySelector('.newcards-row'); if (oldRow) oldRow.remove();
     state.question = lastT;
+    state.parsedQuestion = null;
     state.pendingTopicCore = coreTopicOf(lastT) || state.pendingTopicCore || (state.readingState && state.readingState.coreTopic) || null;
     state.phase = 'intake';
     state.readingFor = null;
@@ -1737,11 +1751,136 @@
      "나의 속마음을 맞춰봐"처럼 조사가 붙은 말도 본인으로 잡는다. 다른 사람이 같이 나오면 other가 우선이다. */
   var OTHER_TARGET_RE = /(상대(?:방)?|그\s*사람|그사람|걔|걔네|그분|그\s*남자|그\s*여자|전남친|전여친|전\s*애인|남친|여친|남자친구|여자친구|애인|남편|와이프|아내|썸남|썸녀|짝사랑|좋아하는\s*사람|상사|팀장|면접관)/;
   var SELF_MIND_RE = /(?:(?:^|\s)(?:나의|나|내|제|저의|저)\s*(?:요즘|지금|진짜|사실|솔직히|도대체)?\s*(?:속마음|속\s*마음|속|마음|심리|기분|상태|속내|진심)|(?:^|\s)(?:내가|나는|나|제가|저는|저)\s*(?:요즘|지금|진짜|도대체)?\s*(?:왜|어째서|뭐\s*때문)|내\s*문제|나\s*자체|내\s*성향|내\s*행동)/;
+  /* v61: 오타·줄임말·조사 생략을 펴는 정규화 — "어케·속맘·맘 잇음·연락옴·재회각·씹힘" */
+  var NAME_STOP = {'사람':1,'그사람':1,'상대':1,'상대방':1,'걔':1,'걔네':1,'그분':1,'그남자':1,'그여자':1,'썸남':1,'썸녀':1,'남친':1,'여친':1,'남자친구':1,'여자친구':1,'애인':1,'전남친':1,'전여친':1,'남편':1,'와이프':1,'아내':1,'배우자':1,'오늘':1,'어제':1,'아까':1,'방금':1,'지금':1,'요즘':1,'우리':1,'진짜':1,'정말':1,'도대체':1,'내가':1,'나는':1,'난':1,'나의':1,'나':1,'너':1,'네가':1,'그거':1,'이거':1,'저거':1,'무슨':1,'뭐':1,'왜':1,'어떻게':1,'속마음':1,'속맘':1,'마음':1,'연락':1,'재회':1,'관계':1,'싸움':1,'다툼':1,'문제':1,'얘기':1,'이야기':1,'기분':1,'생각':1,'사정':1,'형편':1,'그쪽':1,'이쪽':1,'저쪽':1,'누구':1,'친구':1,'선배':1,'후배':1,'동료':1,'상사':1,'팀장':1,'돈운':1,'돈':1,'금전':1,'회사':1,'직장':1,'이직':1,'나를':1,'날':1,'나한테':1,'내게':1,'나에':1,'나랑':1,'너를':1,'널':1,'너한테':1,'네게':1,'어떤':1,'어디':1,'누가':1,'뭐가':1,'제가':1,'저를':1,'절':1,'저는':1};
+  function normalizeSlangText(t){
+    var x = String(t || '');
+    x = x.replace(/속맘/g, '속마음')
+         .replace(/어케\s*생각/g, '어떻게 생각')
+         .replace(/어케\s*봐|어케\s*보(?:면|나|지)?/g, '어떻게 생각')
+         .replace(/어케/g, '어떻게')
+         .replace(/어캄|어째야\s*돼?|어떡해|어쩌지|어쩌나/g, '어떻게 해야')
+         .replace(/맘\s*잇음|맘\s*있음|맘\s*잇|맘\s*있/g, '마음 있')
+         .replace(/맘/g, '마음')
+         .replace(/잇음/g, '있음').replace(/잇어/g, '있어').replace(/잇나/g, '있나')
+         .replace(/연락\s*옴/g, '연락 오나')
+         .replace(/먼저\s*옴/g, '먼저 오나')
+         .replace(/옴(?=[\s?？!.]|$)/g, '오나')
+         .replace(/재회\s*각/g, '재회 가능성')
+         .replace(/왜\s*그럼/g, '왜 그래')
+         .replace(/걔/g, '그 사람')
+         .replace(/씹힘/g, '답이 씹힘');
+    return x;
+  }
+  /* v61: 내담자가 부른 이름 추출 — "신리아 날 어떻게 생각해" → 신리아 */
+  function _badNameWord(w){
+    if (!w) return true;
+    if (NAME_STOP[w] || OTHER_TARGET_RE.test(w)) return true;
+    if (/(사람|상대|걔|그분|남친|여친|애인|썸남|썸녀|전남친|전여친|남편|와이프|아내)/.test(w)) return true;
+    var stem = w.replace(/(?:은|는|이|가|도)$/, '');
+    if (stem !== w && (NAME_STOP[stem] || /(사람|상대|걔|그분|남친|여친|애인)/.test(stem))) return true;
+    return false;
+  }
+  function extractPersonName(x){
+    var s = String(x || '');
+    var m = s.match(/(?:^|[\s,.!?])([가-힣]{2,5})(?:이|가|은|는|도)?\s*(?:날|나를|나한테|내게|나에|나랑|나\s*어떻게|나\s*어케)/);
+    if (m && !_badNameWord(m[1])) return m[1];
+    if (/(좋아|싫어|속마음|마음|생각|어떻게\s*봐|우리|사귀|연락|재회|썸|전남친|전여친|남친|여친|그\s*사람|걔|상대)/.test(s)){
+      var m2 = s.match(/(?:^|[\s,.!?])([가-힣]{2,5})(?:이|가|은|는|도)?\s*(?:어떻게\s*(?:생각|봐|보)|좋아|싫어|속마음|마음|뭐\s*라고|무슨\s*생각|어때)/);
+      if (m2 && !_badNameWord(m2[1])) return m2[1];
+    }
+    return null;
+  }
+  /* v61: 내가 주체인 마음 질문 — "난 걔 어케 생각"·"내가 진짜 좋아하는건가"·"내 속맘" */
+  function isSelfMindText(x){
+    var s = String(x || '');
+    if (/^(?:난|나는|내가|나도|내)(?=\s|[가-힣]|$)/.test(s) && /(어떻게\s*(?:생각|봐|보)|좋아하는|싫어하는|원하는|마음|속마음)/.test(s)) return true;
+    if (/내가\s*(?:진짜|정말|사실)?\s*(?:좋아하는|싫어하는|원하는)/.test(s)) return true;
+    return false;
+  }
   function subjectOf(text){
-    var x = String(text || '');
+    var x = normalizeSlangText(String(text || ''));
+    if (isSelfMindText(x)) return 'self';
     if (OTHER_TARGET_RE.test(x)) return 'other';
+    if (extractPersonName(x)) return 'other';
     if (SELF_MIND_RE.test(x)) return 'self';
     return 'general';
+  }
+  /* v61: 질문 파악 — 카드를 읽기 전에 주체·대상·묻는 것을 정하고, 두서없는 질문을 정리된 질문 1문장으로 만든다 */
+  function _iga(w){ var c = w.charCodeAt(w.length - 1); var has = (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28) : 0; return w + (has ? '이' : '가'); }
+  function _eulreul(w){ var c = w.charCodeAt(w.length - 1); var has = (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28) : 0; return w + (has ? '을' : '를'); }
+  function parseQuestionIntent(t){
+    var raw = String(t || '').trim();
+    var norm = normalizeSlangText(raw);
+    var name = extractPersonName(norm);
+    var hasOtherWord = OTHER_TARGET_RE.test(norm) || !!name;
+    var selfMind = isSelfMindText(norm) || (SELF_MIND_RE.test(norm) && !hasOtherWord);
+    var core = coreTopicOf(raw);
+    var actionAsk = !core && /(어떻게\s*해야|어떻게\s*해|뭘\s*해야|뭐\s*해야|뭐\s*할까|어떻게\s*할까|어떻게\s*행동|해야\s*(?:돼|할까|하지)|할까[\s?？]*$)/.test(norm);
+    var askType = core || (actionAsk ? '행동' : null);
+    var thirdParty = /(다른\s*(?:사람|여자|남자)|제3자|바람|양다리)/.test(norm);
+    var stype = 'general';
+    if (selfMind) stype = 'self';
+    else if (askType === '속마음' || askType === '연락') stype = 'other';
+    else if (askType === '재회') stype = 'couple';
+    else if (askType === '행동') stype = 'self';
+    else if (hasOtherWord) stype = 'other';
+    var subjLabel = stype === 'other' ? (name ? name + '(상대)' : '그 사람(상대)')
+                  : stype === 'self' ? '나(질문자)'
+                  : stype === 'couple' ? '둘 사이' : '질문자';
+    var tgtLabel = (askType === '속마음' && stype === 'other') ? (thirdParty ? '다른 사람(제3자)' : '나(질문자)')
+                 : stype === 'self' ? (hasOtherWord ? '그 사람(상대)' : '나(질문자)')
+                 : stype === 'couple' ? '서로'
+                 : (askType === '금전' || askType === '직장/일') ? '질문자/상황'
+                 : '나(질문자)';
+    var situ = '';
+    if (/(?:어제|아까|방금|조금\s*전|낮에|밤에)[^\n]{0,4}(?:싸움|싸웠|다툼|다퉜|말다툼|부딪)/.test(norm)) situ = /어제/.test(norm) ? '어제 다툰 뒤 ' : '방금 다툰 직후 ';
+    else if (/(?:아까|방금|어제|조금\s*전)[^\n]{0,4}(?:답이\s*)?(?:씹힘|읽씹|안읽씹|무시|잠수)/.test(norm)) situ = /어제/.test(norm) ? '어제 답이 씹힌 직후 ' : '방금 답이 씹힌 직후 ';
+    var subjPlain = name || '그 사람';
+    var q = '';
+    if (askType === '속마음'){
+      if (stype === 'self'){
+        if (/좋아하는|좋아하나/.test(norm)) q = '내가 진짜 좋아하는 마음인지';
+        else if (hasOtherWord && /어떻게\s*(?:생각|봐|보)/.test(norm)) q = '내가 ' + _eulreul(subjPlain) + ' 어떻게 생각하는지';
+        else q = '내 마음이 어떤지';
+      } else {
+        if (situ) q = situ + subjPlain + '의 속마음';
+        else if (thirdParty) q = _iga(subjPlain) + ' 다른 사람을 어떻게 생각하는지';
+        else if (/좋아(?:할까|하는지|했을까|하나|해)/.test(norm)) q = _iga(subjPlain) + ' 나를 좋아하는지';
+        else q = _iga(subjPlain) + ' 나를 어떻게 생각하는지';
+      }
+    } else if (askType === '연락') q = '그 사람이 먼저 연락할지';
+    else if (askType === '재회') q = /우리\s*끝|끝난\s*(?:건가|거야|걸까)/.test(norm) ? '둘 사이가 끝난 건지, 다시 이어질 수 있을지' : '둘 사이가 다시 이어질 수 있을지';
+    else if (askType === '행동') q = '내가 지금 어떻게 행동해야 할지';
+    else q = norm.replace(/[?？!~.]+$/g, '').trim();
+    var summary = '주체=' + subjLabel + ' / 대상=' + tgtLabel + ' / 묻는 것=' + q;
+    return { raw: raw, norm: norm, subjectType: stype, subjectName: name || null, subjectLabel: subjLabel, targetLabel: tgtLabel, core: askType, askType: askType, ask: q, question: q, summary: summary };
+  }
+  function questionIntentDirective(){
+    var out = ['[1단계: 질문 먼저 파악] 카드를 읽기 전에 내담자의 실제 질문에서 주체(누구 얘기인가)·대상(누구를 향한 마음·행동인가)·묻는 것(속마음·연락·재회·내 상태·행동 중 무엇인가)을 먼저 못 박는다. 오타·줄임말·조사 생략이어도 실제 뜻을 추려 바로 답하고, 카드의 기본 사전 문장이 질문을 덮어쓰지 못하게 한다. 뽑힌 4장(웨이트 3+화선 1) 전부가 이 질문 하나에만 답한다.'];
+    try {
+      var pq = state.parsedQuestion;
+      if (!pq){
+        var q0 = state.question || ((state.userTexts || [])[0] || '');
+        if (q0) pq = parseQuestionIntent(q0);
+      }
+      if (pq){
+        out.push('질문 파악: ' + pq.summary);
+        out.push('정리된 질문: "' + pq.question + '" — 이 질문 하나에만 답해라. 카드를 질문 밖 딴 얘기·연락 여부·질문자 훈계로 끌고 가지 마라.');
+        if (pq.subjectType === 'other' && pq.core === '속마음') out.push('주체=그 사람(상대), 대상=나(질문자) 고정. 웨이트 3장은 그 사람 안에서 나에 대해 일어나는 속내 흐름, 화선 1장은 그 속내의 마지막 감각·핵심 색깔이다. 질문자에게 주어를 뒤집어 훈계하지 마라.');
+      }
+    } catch(e){}
+    return out.join('\n');
+  }
+  /* v61: 지금 리딩이 상대 속마음인지 */
+  function isOtherMindContext(){
+    try {
+      var core = (state.pendingTopicCore) || (state.readingState && state.readingState.coreTopic) || coreTopicOf(state.question || ((state.userTexts || [])[0] || '')) || '';
+      if (core !== '속마음') return false;
+      if (conversationSubject() === 'other') return true;
+      var pq = state.parsedQuestion || parseQuestionIntent(state.question || ((state.userTexts || [])[0] || ''));
+      return !!(pq && pq.subjectType === 'other');
+    } catch(e){ return false; }
   }
   /* v56: 대화 전체의 대상 — 반박·정정 문장은 앞 말을 인용할 뿐이라 건너뛰고 최근 발화부터 본다 */
   function conversationSubject(){
@@ -1779,7 +1918,17 @@
     other: '[대상 판별] 이번 리딩의 대상은 내담자가 아니라 내담자가 말한 상대다. 상대(그 사람)의 마음·행동을 읽고, 내담자는 시점상 "너"로만 붙인다.',
     general: '[대상 판별] 대상이 특정되지 않았다. 질문에 나온 대상 그대로만 읽고, 질문에 없는 상대(그 사람)나 연락·재회를 끌어오지 마라.'
   };
-  function subjectDirective(){ return SUBJECT_LINES[conversationSubject()] || SUBJECT_LINES.general; }
+  function subjectDirective(){
+    var sub = conversationSubject();
+    /* v61: 이름·대상 표현 없이 '속맘'·'맘 있음'처럼 줄여 물어도 속마음 질문은 상대가 주체다 */
+    if (sub === 'general'){
+      try {
+        var pq = state.parsedQuestion || parseQuestionIntent(state.question || ((state.userTexts || [])[0] || ''));
+        if (pq && pq.core === '속마음') sub = (pq.subjectType === 'self') ? 'self' : 'other';
+      } catch(e){}
+    }
+    return SUBJECT_LINES[sub] || SUBJECT_LINES.general;
+  }
   /* v60: 관계 단계 감지 — 썸 / 짝사랑 / 연인 / 재회 / 이별 / 불명. 최근 발화부터 본다 */
   var STAGE_RE = {
     '재회': /(재회|다시\s*만[나날]|돌아올까|돌아올지|돌아오려|돌아와\s*줄|다시\s*이어질)/,
@@ -1827,9 +1976,11 @@
     return STAGE_DIRECTIVE[st] || '';
   }
   /* v56: 매 호출마다 현재 턴 상태를 시스템 지시에 한 줄로 붙인다 — 대상(self/other/general)과 반박·정정 상태 */
+  var OTHER_MIND_DIRECTIVE = '[상대 속마음 4장 한 주체] 주체=그 사람(상대), 대상=나(질문자). 웨이트 3장은 그 사람 안에서 나에 대해 일어나는 원인→현재→결과의 속내 흐름, 화선 1장은 그 속내의 마지막 감각·핵심 색깔이다. 4장 전부를 그 사람 한 사람의 생각 흐름으로 묶어 읽어라. 화선 카드 기본 문장이 질문자에게 하는 조언이어도 질문자에게 붙이지 말고 그 사람이 나를 느끼고 보는 결로 바꿔 읽어라. 질문자에게 "혼자 착각한다·기대 내려놔·상상에서 벗어나·실제 행동만 믿어"처럼 주어를 뒤집어 훈계하지 마라. 카드명+처럼은 2번 이상 쓰지 마라.';
   function turnDirective(){
-    var out = [subjectDirective()];
+    var out = [questionIntentDirective(), subjectDirective()];
     var _lu = lastUserText();
+    if (isOtherMindContext() && (state.readingFor === 'bundle4' || (state.phase === 'complete' && state.readingState))) out.push(OTHER_MIND_DIRECTIVE);
     try {
       if (isPushbackTurn(_lu)){
         out.push('[턴 상태] 내담자가 지금 반박·정정·항의 중이다. 첫 문장에 바로 답하고 틀린 부분은 한 줄로 인정해라. 앞말과 모순된다고 짚으면 첫 1~2줄에서 어긋난 지점(무엇을 말했고 무엇이 다른지)을 분명히 풀어라. 질문(물음표)·다음 궁금증·"이어서 볼까"·"새로 뽑아볼까" 같은 꼬리 훅을 붙이지 말고 평서문으로 닫아라. 이번 답에 [DRAW] 마커를 쓰지 마라.');
@@ -2539,24 +2690,32 @@
   }
 
 
-  /* v55: 카드 이름 ~처럼 반복 검사 — 이름+처럼이 3번 이상이면 카드별 한 줄 배정으로 보고 재생성 */
+  /* v55: 카드 이름 ~처럼 반복 검사 — v61부터 카드명+처럼이 2번 이상이면 카드별 한 줄 배정으로 보고 재생성·걸린 줄 인용 */
   function cardSimileFails(text){
     var out = [];
     if (typeof cardByCardTurn === 'function' && cardByCardTurn()) return out;
     var di = (typeof state !== 'undefined' && state && state.drawInfo) || {};
     var names = [].concat(di.waite || [], di.hwaseon || []).map(function(x){ return x && x.name; }).filter(Boolean);
     if (!names.length) return out;
-    var flat = String(text || '').replace(/\s+/g, '');
-    var hits = [], cnt = 0;
-    names.forEach(function(n){
-      var fn = String(n).replace(/\s+/g, '');
-      if (!fn) return;
-      var rx = new RegExp(fn + '(?:이라는이름|이란이름|라는이름|이라는카드|라는카드)?처럼', 'g');
-      var m = flat.match(rx) || [];
-      if (m.length){ cnt += m.length; hits.push(n + '처럼 ' + m.length + '번'); }
+    var lines = String(text || '').split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    var hits = [], cnt = 0, quoteLines = [];
+    lines.forEach(function(ln){
+      var fl = ln.replace(/\s+/g, '');
+      var lineHit = false;
+      names.forEach(function(n){
+        var fn = String(n).replace(/\s+/g, '');
+        if (!fn) return;
+        var rx = new RegExp(fn + '(?:이라는이름|이란이름|라는이름|이라는카드|라는카드)?처럼', 'g');
+        var m = fl.match(rx) || [];
+        if (m.length){
+          cnt += m.length; lineHit = true;
+          if (hits.indexOf(n + '처럼') < 0) hits.push(n + '처럼');
+        }
+      });
+      if (lineHit) quoteLines.push('"' + ln.slice(0, 48) + '"');
     });
-    if (cnt >= 3)
-      out.push('[soft] 카드 나열 금지다(~처럼 반복). 카드 이름처럼이 ' + cnt + '번(' + hits.join(', ') + ') 나온다. 카드 이름은 1~2번만 자연스러운 앵커로 쓰고, 나머지 카드는 이름 없이 조합 장면으로 풀어라');
+    if (cnt >= 2)
+      out.push('[soft] 카드 나열 금지다(~처럼 반복). 카드 이름+처럼이 ' + cnt + '번(' + hits.join(', ') + ') 나온다 — 걸린 줄: ' + quoteLines.slice(0, 3).join(' / ') + '. 카드명+처럼은 1번까지만 쓰고 나머지 카드는 이름 없이 조합 장면과 인과·대조로 풀어라');
     return out;
   }
 
@@ -2792,7 +2951,9 @@
     return out;
   }
   /* v60: 상대 속마음(대상 other) 리딩 첫 문장 주어 고정 — "네 마음속엔 ~" 금지 */
-  function subjectLockFails(lines){
+  /* v61: 첫 줄뿐 아니라 본문 전체(lines 2~10)에서 주어가 질문자로 뒤집혀 훈계·탓하는 문장을 잡는다 */
+  var SUBJECT_FLIP_RE = /(?:혼자\s*키운\s*기대|기대(?:는|를|가)?\s*(?:전부\s*)?(?:내려놔|내려놓|접어|버려)|기대\s*내려놔|상상에서\s*벗어나|부풀리고\s*있지|혼자만의\s*상상|착각하고\s*있|네가\s*혼자|너의\s*마음은|네\s*마음속엔|네\s*마음은|니\s*마음은|상대가\s*특별한\s*뜻\s*없이\s*건넨\s*말|평범한\s*친절을?\s*(?:특별한\s*호감|호감으로)|네\s*(?:기대|상상|짐작|탓)|너의\s*(?:기대|상상|짐작)|네가\s*[^\n]{0,14}(?:기대|상상|착각|짐작|부풀|넘겨짚)|혼자\s*넘겨짚|실제\s*행동만\s*(?:보고|믿고|남기고|기준|확인)|확인되는\s*사실과\s*(?:네|내)?\s*짐작|내\s*(?:바람|짐작|기대|상상)(?:이|을|과|은)|정신\s*차려|현실을\s*직시)/;
+  function subjectLockFails(lines, text){
     var out = [];
     if (state.readingFor !== 'bundle4') return out;
     var qNow = state.question || '';
@@ -2801,13 +2962,25 @@
     if (core !== '속마음') return out;
     /* 리딩 뒤 '새 카드 뽑기'로 다른 질문(예: "그 사람이 왜 그러는지")에 이어 뽑은 경우는 이 턴의 질문이 속마음이 아니라서 제외 */
     if (coreNow !== '속마음' && state.readingState) return out;
-    if (conversationSubject() !== 'other') return out;
+    if (conversationSubject() !== 'other' && !isOtherMindContext()) return out;
+    var body = String(text || ((lines && lines.join('\n')) || ''));
     var first = String((lines && lines[0]) || '').trim();
     if (!first) return out;
+    var _nm61 = (state.parsedQuestion && state.parsedQuestion.subjectName) || extractPersonName(normalizeSlangText(qNow)) || '';
     if (/^(?:네|너의|니|내)\s*(?:마음|속마음|속|심리|기분|진심)/.test(first) || (/마음속엔|마음\s*속엔/.test(first) && !/(그\s*사람|상대|걔|그분)/.test(first)))
       return ['[soft] 대상 뒤집힘이다. 상대 속마음 질문인데 첫 문장이 "네 마음속엔 ~"으로 내담자 마음을 읽었다. 첫 문장은 상대(그 사람·상대)를 주어로 상대 마음부터 말해라'];
-    if (!/(상대|그\s*사람|그사람|걔|그분|그\s*남자|그\s*여자|그쪽|썸남|썸녀|남친|여친|남자친구|여자친구|좋아하는\s*사람|전남친|전여친|전\s*애인)/.test(first))
+    var _subjInFirst = /(상대|그\s*사람|그사람|걔|그분|그\s*남자|그\s*여자|그쪽|썸남|썸녀|남친|여친|남자친구|여자친구|좋아하는\s*사람|전남친|전여친|전\s*애인)/.test(first) || (!!_nm61 && first.indexOf(_nm61) >= 0);
+    if (!_subjInFirst)
       out.push('[soft] 대상 누락이다. 상대 속마음 질문이니 첫 문장에 상대(그 사람·상대)를 주어로 박고 상대 마음부터 말해라');
+    /* v61: 본문 전체 스캔 — 인용부호 안 문장은 제외하고 질문자를 까는 훈계 줄을 잡는다 */
+    var cleanBody = body.replace(/['"“”‘’「」『』][^'"“”‘’「」『』\n]{1,80}['"“”‘’「」『』]/g, ' ');
+    var bl = cleanBody.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    var flipLines = [];
+    for (var i = 0; i < bl.length; i++){
+      if (SUBJECT_FLIP_RE.test(bl[i])) flipLines.push('"' + bl[i].slice(0, 46) + '"');
+    }
+    if (flipLines.length)
+      out.push('[soft] 대상 뒤집힘이다(본문 주어 뒤집힘). 상대 속마음 질문인데 본문에서 ' + flipLines.slice(0, 3).join(' / ') + '처럼 질문자에게 주어를 뒤집어 훈계·탓하는 문장이 나왔다. 4장(웨이트 3+화선 1) 전부를 그 사람 안에서 나를 보는 마음 하나로 다시 써라');
     return out;
   }
   /* v60: 무거운 카드가 현재·결과 자리·화선에 나오면 그 무게를 정면으로 짚어야 한다 */
@@ -3062,7 +3235,7 @@
       var _ss59 = storySceneFails(text, lines); for (var _ss59i = 0; _ss59i < _ss59.length; _ss59i++) fails.push(_ss59[_ss59i]);
       /* v60: 관계 단계 · 상대 속마음 첫 문장 주어 고정 · 무거운 카드 정면 · 웨이트 카드 2장 이상 반영 */
       var _st60 = stageFails(text, lines); for (var _sti60 = 0; _sti60 < _st60.length; _sti60++) fails.push(_st60[_sti60]);
-      var _sl60 = subjectLockFails(lines); for (var _sli60 = 0; _sli60 < _sl60.length; _sli60++) fails.push(_sl60[_sli60]);
+      var _sl60 = subjectLockFails(lines, text); for (var _sli60 = 0; _sli60 < _sl60.length; _sli60++) fails.push(_sl60[_sli60]);
       var _sv60 = severeNegFails(text, lines); for (var _svi60 = 0; _svi60 < _sv60.length; _svi60++) fails.push(_sv60[_svi60]);
       var _wr60 = waiteReflectionFails(text, lines); for (var _wri60 = 0; _wri60 < _wr60.length; _wri60++) fails.push(_wr60[_wri60]);
       var _core28 = state.pendingTopicCore || coreTopicOf(state.question || ((state.userTexts || [])[0] || ''));
@@ -3315,7 +3488,10 @@
         fails.push('[soft] 주어 튐이다. 본문 가운데 주어는 상대다. 너는 거리를 두며 버텨왔다처럼 내담자를 주어로 쓰지 마라');
       var _advN = _exLines.slice(1).filter(function(ln){ return !/\?$/.test(ln.trim()) && /(기다려|먼저\s*연락하지\s*마|먼저\s*다가가지\s*마|선(을)?\s*넘지\s*마|선을\s*지켜|가만히\s*둬|그대로\s*둬|연락을\s*멈춰|기다림을\s*멈추|기대[^\n]{0,16}(?:접고|버려|멈춰))/.test(ln); }).length;
       var _coreF = state.pendingTopicCore || coreTopicOf(state.question || ((state.userTexts || [])[0] || ''));
-      if (_coreF === '속마음' && _exLines.length >= 4 && !/^(?:네\s*(?:마음|속)|마음은|마음이|속으로는|그 사람 마음)/.test(_exLines[0] || ''))
+      var _f61 = _exLines[0] || '';
+      var _nmF61 = (state.parsedQuestion && state.parsedQuestion.subjectName) || extractPersonName(normalizeSlangText(state.question || '')) || '';
+      var _firstOk61 = /^(?:네\s*(?:마음|속)|마음은|마음이|속으로는|그 사람\s*(?:은|는|의|이|가)?\s*(?:마음|속)?|상대(?:방)?\s*(?:은|는|의|이|가)?|걔\s*(?:는|가)?|그분\s*(?:은|이)?)/.test(_f61) || (!!_nmF61 && _f61.indexOf(_nmF61) >= 0);
+      if (_coreF === '속마음' && _exLines.length >= 4 && !_firstOk61)
         fails.push('[soft] 속마음 첫 줄 판정 누락이다. 첫 줄은 ' + (conversationSubject() === 'self' ? '"네 마음은 ~"으로 본인 마음' : '마음은 있어·마음은 없어') + '로 시작해라');
       if (_coreF === '속마음' && _exLines.length >= 4 && _exLines.length < 7)
         fails.push('[soft] 속마음 리딩이 짧다. 7~9줄로 마음과 안 움직이는 이유까지 이어 써라');
@@ -3476,7 +3652,7 @@
               /* v53.6: 버린 답 원문은 히스토리에 넣지 않는다 (다음 호출 입력 비대·복붙 방지) */
               /* v43: 번들·꼬리질문·뽑기 안내를 분기 — 꼬리질문에 6~9문장을 강제하지 않는다 */
               var retryStruct;
-              if (state.readingFor === 'bundle4') retryStruct = '속마음이면 7~9줄, 그 외 본 리딩은 9~12줄(어려운 판정이면 현실적인 숨 고르기 한 줄 포함), 문장마다 줄바꿈이다. 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 성향·속마음(의식/무의식) 2~3줄 → 현실 행동 예측·대비 1~2줄 → 마무리(질문 1개 또는 짧은 평서문)로 촘촘하게 써라. 첫 줄 다음 1~2줄에 둘 사이에 실제로 어떤 일이 있었는지(대상이 본인이면 네가 반복해 온 패턴)를 장면으로 먼저 맞히고, 키워드·표제어(역할 분담·중개 경로·결·층위)를 그대로 옮기지 마라. 카드마다 뜻을 붙이지 말고 뽑힌 카드 네 장이 만나 생기는 장면 하나로 합쳐라. 코트 카드가 나왔으면 그 사람 성향부터 먼저 짚고, 재회·연락·속마음에서 컵 10·컵 6·연인·미련이 나왔으면 ① 나(사람 자체) 그리움 ② 지나간 관계·익숙함 아쉬움 ③ 다시 맞춰 갈 의사·행동을 갈라 말해라. 카드 이름은 1~2번만 자연스러운 앵커로 쓰고 이름+처럼을 3번 이상 붙이지 마라. 내담자가 말하지 않은 상황·숫자·감정은 전부 빼라. 가운데는 한 사람 이야기로 앞 문장이 다음 문장의 이유가 되게 이어라. 조언은 한 문장, 조건·기준·받을 방식 중 하나를 박아라(선을 정해 둬 같은 상투 문구 금지). 마지막 줄은 질문 1개 또는 짧은 평서문이고, 질문은 아직 안 본 다음 궁금증 하나만 대상에 맞게 묻는다. 행동 선택지나 내담자 심리 찌르기는 쓰지 마라. 첫 줄 판정만 빼고 전부 ~야·~해·~지·~거야 입말로 끝내고 ~다·~는다·~했다 문장체는 쓰지 마라. 명사를 길게 쌓지 말고 동사로 바로 말해라. ' + subjectDirective() + (hasRecentPushback() ? ' 내담자가 직전에 반박·정정으로 예민했으니 질문 없이 평서문으로 닫아라.' : '') + (state.timingQuestion ? ' 시기 질문이니 시기 감각을 첫 줄이나 두 번째 줄에 직접 말해라.' : '') + (state.flipBridge ? ' 앞 판정과 반대 결로 뒤집혔으니 앞 리딩과 달라진 이유를 1줄로 브리지해라.' : '');
+              if (state.readingFor === 'bundle4') retryStruct = '속마음이면 7~9줄, 그 외 본 리딩은 9~12줄(어려운 판정이면 현실적인 숨 고르기 한 줄 포함), 문장마다 줄바꿈이다. 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 성향·속마음(의식/무의식) 2~3줄 → 현실 행동 예측·대비 1~2줄 → 마무리(질문 1개 또는 짧은 평서문)로 촘촘하게 써라. 첫 줄 다음 1~2줄에 둘 사이에 실제로 어떤 일이 있었는지(대상이 본인이면 네가 반복해 온 패턴)를 장면으로 먼저 맞히고, 키워드·표제어(역할 분담·중개 경로·결·층위)를 그대로 옮기지 마라. 카드마다 뜻을 붙이지 말고 뽑힌 카드 네 장이 만나 생기는 장면 하나로 합쳐라. 코트 카드가 나왔으면 그 사람 성향부터 먼저 짚고, 재회·연락·속마음에서 컵 10·컵 6·연인·미련이 나왔으면 ① 나(사람 자체) 그리움 ② 지나간 관계·익숙함 아쉬움 ③ 다시 맞춰 갈 의사·행동을 갈라 말해라. 카드 이름은 1~2번만 자연스러운 앵커로 쓰고 카드명+처럼을 2번 이상 붙이지 마라. 내담자가 말하지 않은 상황·숫자·감정은 전부 빼라. 가운데는 한 사람 이야기로 앞 문장이 다음 문장의 이유가 되게 이어라. 조언은 한 문장, 조건·기준·받을 방식 중 하나를 박아라(선을 정해 둬 같은 상투 문구 금지). 마지막 줄은 질문 1개 또는 짧은 평서문이고, 질문은 아직 안 본 다음 궁금증 하나만 대상에 맞게 묻는다. 행동 선택지나 내담자 심리 찌르기는 쓰지 마라. 첫 줄 판정만 빼고 전부 ~야·~해·~지·~거야 입말로 끝내고 ~다·~는다·~했다 문장체는 쓰지 마라. 명사를 길게 쌓지 말고 동사로 바로 말해라. ' + subjectDirective() + (hasRecentPushback() ? ' 내담자가 직전에 반박·정정으로 예민했으니 질문 없이 평서문으로 닫아라.' : '') + (state.timingQuestion ? ' 시기 질문이니 시기 감각을 첫 줄이나 두 번째 줄에 직접 말해라.' : '') + (state.flipBridge ? ' 앞 판정과 반대 결로 뒤집혔으니 앞 리딩과 달라진 이유를 1줄로 브리지해라.' : '');
               else if (state.phase === 'intake') retryStruct = '뽑기 안내 응답이다. 고민이 있으면 1~2줄 안내 뒤 마지막 줄에 [DRAW:waite:3:원인,현재,결과] 마커를 단독으로 출력해라. 고민이 없으면 마커 없이 어떤 고민인지 묻기만 해라. 감정 추측 위로를 쓰지 마라.';
               else retryStruct = '후속 답변이다. 방금 말에 첫 문장으로 직답해라. 어떤거로 연락 오냐는 창구 질문이다. 카톡·DM 같은 직접 창인지 간접 흔적인지만 갈라 답하고 프로필·흔적을 지어내지 마라. 정정받았으면 틀린 전제를 버려라. 일주일 같은 기한을 지어내지 마라. 2~4문장 반말 입말로 쓰고 마지막 줄은 행동 선택지가 아니라 아직 안 본 다음 궁금증 하나를 건네는 질문이다. 새 층위면 새로 뽑아야 보인다고 말해라.' + (state.pushbackTurn ? ' 내담자가 반박·모순 지적 중이다. 어긋난 지점을 1~2줄로 풀고 [DRAW] 마커 없이 평서문으로 닫아라. 내담자가 자기 행동을 물었으면 그대로 받아 답해라.' : '');
               pushHidden(buildRetryNote(retryFails, raw, retryStruct));
@@ -3755,6 +3931,7 @@
         contents = [];
         state.phase = 'intake';
         state.question = '';
+        state.parsedQuestion = null;
         state.userTexts = [];
         state.readingState = null;
         state.readingFor = null;
@@ -3859,6 +4036,7 @@
         contents.push({ role: 'user', parts: [{ text: t }] });
         contents.push({ role: 'model', parts: [{ text: _bridge }] });
         state.question = t;
+        state.parsedQuestion = null;
         state.userTexts = [t];
         state.pendingTopicCore = _nt;
         state.phase = 'intake';
@@ -3882,6 +4060,7 @@
         contents.push({ role: 'user', parts: [{ text: t }] });
         contents.push({ role: 'model', parts: [{ text: _vbridge }] });
         state.question = state.ventText || t;
+        state.parsedQuestion = null;
         state.userTexts = [state.question];
         state.pendingTopicCore = _vt;
         state.phase = 'intake';
@@ -3947,10 +4126,10 @@
      앞 주제와 핵심이 다르면 무조건 새로 뽑는다. 마음(속마음)과 행동(연락)은 다른 층위다. */
   var TOPIC_LABEL = { '속마음':'속마음', '연락':'연락', '재회':'재회', '직장/일':'일·이직', '금전':'돈', '새로운 연애':'새 인연', '연애 중':'관계' };
   function coreTopicOf(t){
-    var x = String(t||'');
-    if (/연락\s*(이|은)?\s*(올까|올지|오나|와|올|닿)|답장\s*(올까|올지|오나)|카톡\s*(올까|올지)|먼저\s*연락/.test(x)) return '연락';
-    if (/재회|다시\s*만[나날]|돌아올까|돌아올지/.test(x)) return '재회';
-    if (/속마음|진심|어떻게\s*생각|좋아하는지|다른\s*(여자|남자|사람)|제3자|바람/.test(x)) return '속마음';
+    var x = normalizeSlangText(String(t||''));
+    if (/(?:연락|답장|카톡|문자)\s*(?:이|은)?\s*(?:올까|올지|오나|와|왔|올|닿)|먼저\s*(?:연락|오나|오는지|올까|와)|^(?:올까|올지|오나|올\s*거\s*같|올것같)[\s?？]*$/.test(x)) return '연락';
+    if (/(?:재회|다시\s*만[나날]|돌아올까|돌아올지|다시\s*(?:될까|돼|이어질|사귈|시작)|우리\s*(?:끝|다시|이어)|끝난\s*(?:건가|거야|걸까)|관계\s*지속)/.test(x)) return '재회';
+    if (/(?:속마음|진심|어떻게\s*(?:생각|봐|보면|보|느껴|여겨)|좋아하(?:는지|는건가|는가|는지도|는지|나|면|는)|좋아(?:할까|했을까|해)|싫어(?:할까|하는지|할까)|어떤\s*마음|무슨\s*마음|마음\s*(?:있|없|어떤|궁금)|다른\s*(?:여자|남자|사람)|제3자|바람|씹힘|읽씹|안읽씹)/.test(x)) return '속마음';
     if (/이직|퇴사|취업|면접|승진|회사\s*(옮|그만|다닐)/.test(x)) return '직장/일';
     if (/돈|투자|대출|사업|매출|월급|연봉/.test(x)) return '금전';
     if (/썸|소개팅|짝사랑|고백|새\s*사람|새로운\s*연애/.test(x)) return '새로운 연애';
@@ -4032,11 +4211,11 @@
     return head + nxt + eunNeun(nxt) + ' 앞 카드랑 별개니까 새로 뽑아서 따로 보자';
   }
   function detectDomainsIn(text){
-    var all = String(text || '');
+    var all = normalizeSlangText(String(text || ''));
     var intent = [
-      ['재회', /재회|다시\s*만[나날]|돌아올까|돌아올지|돌아오려/], /* v53.20: 헤어진·전남친 같은 상태 단어만으로 재회 기본값 금지 — 주제 불명이면 unknown(null) */
-      ['속마음', /속마음|진심|마음이\s*궁금|좋아하는지|어떻게\s*생각|염탐|몰래\s*보|다른\s*(여자|남자|사람)|제3자/],
-      ['연락', /연락|답장|읽씹|잠수|카톡|문자/],
+      ['재회', /재회|다시\s*만[나날]|돌아올까|돌아올지|돌아오려|다시\s*(?:될까|돼|이어질)|우리\s*끝/], /* v53.20: 헤어진·전남친 같은 상태 단어만으로 재회 기본값 금지 — 주제 불명이면 unknown(null) */
+      ['속마음', /속마음|진심|마음이\s*궁금|좋아하(?:는지|는건가|나)|좋아(?:할까|했을까)|어떻게\s*(?:생각|봐)|마음\s*있|염탐|몰래\s*보|다른\s*(여자|남자|사람)|제3자|씹힘/],
+      ['연락', /연락|답장|읽씹|안읽씹|씹힘|잠수|카톡|문자|^(?:올까|올지|오나)[\s?？]*$|먼저\s*(?:오나|올까)/],
       ['직장/일', /이직|직장|회사|취업|면접|퇴사|상사|동료|승진|업무|커리어|야근|수습/],
       ['금전', /돈|금전|월급|투자|대출|사업|매출|수입|재물|월세|수익|연봉|급여/],
       ['새로운 연애', /썸|소개팅|새로운\s*연애|짝사랑|고백|새\s*사람/],
@@ -4049,13 +4228,13 @@
     return out;
   }
   function detectDomains(){
-    var all = state.userTexts.join(' ');
+    var all = normalizeSlangText(state.userTexts.join(' '));
     /* 질문 의도 우선순위: 재회 > 속마음 > 연락 > 직장/일 > 금전 > 새로운 연애 > 연애 중.
        단어 개수가 아니라 의문 형태가 의도를 정하고, 섞인 질문은 상위 2개 도메인을 함께 넘긴다. */
     var intent = [
-      ['재회', /재회|다시\s*만[나날]|돌아올까|돌아올지|돌아오려/], /* v53.20: 헤어진·전남친 같은 상태 단어만으로 재회 기본값 금지 — 주제 불명이면 unknown(null) */
-      ['속마음', /속마음|진심|마음이\s*궁금|좋아하는지|어떻게\s*생각|염탐|몰래\s*보|다른\s*(여자|남자|사람)|제3자/],
-      ['연락', /연락|답장|읽씹|잠수|카톡|문자/],
+      ['재회', /재회|다시\s*만[나날]|돌아올까|돌아올지|돌아오려|다시\s*(?:될까|돼|이어질)|우리\s*끝/], /* v53.20: 헤어진·전남친 같은 상태 단어만으로 재회 기본값 금지 — 주제 불명이면 unknown(null) */
+      ['속마음', /속마음|진심|마음이\s*궁금|좋아하(?:는지|는건가|나)|좋아(?:할까|했을까)|어떻게\s*(?:생각|봐)|마음\s*있|염탐|몰래\s*보|다른\s*(여자|남자|사람)|제3자|씹힘/],
+      ['연락', /연락|답장|읽씹|안읽씹|씹힘|잠수|카톡|문자|^(?:올까|올지|오나)[\s?？]*$|먼저\s*(?:오나|올까)/],
       ['직장/일', /이직|직장|회사|취업|면접|퇴사|상사|동료|승진|업무|커리어|야근|수습/],
       ['금전', /돈|금전|월급|투자|대출|사업|매출|수입|재물|월세|수익|연봉|급여/],
       ['새로운 연애', /썸|소개팅|새로운\s*연애|짝사랑|고백|새\s*사람/],
@@ -4259,8 +4438,29 @@
   }
 
 
+  /* v61: 상대 속마음(other)에서 넘기면 안 되는 질문자 프레임·질문자 훈계 문장 */
+  var OTHER_MIND_BAD_RE = /(내가\s|내\s*(?:바람|짐작|기대|상상|해석|일상|몫|조건|기준|생활|마음)|기대(?:를|는|가)?\s*(?:접|버|내려)|착각|짐작|부풀|넘겨짚|상상에서|혼자\s*(?:키운|만든|상상|착각|넘겨)|확인되는\s*사실|실제\s*행동만|실제\s*말과\s*행동|손에\s*쥐고|확인된\s*것만|점검|품어\s*두지|정해\s*봐요|물어봐요|차근차근|먼저\s*(?:인사|청|연락|말을)|기준이에요)/;
   function hwaseonLine(c, label, domains){
     var line = '- ' + label + ': ' + c.num + '번 ' + c.name;
+    var _otherMind61 = false;
+    try { _otherMind61 = isOtherMindContext(); } catch(e){}
+    if (_otherMind61){
+      /* v61: 속마음(상대)에서는 화선을 "그 사람이 나를 보는 마음의 결"로만 넘긴다 — 질문자 훈계 문장(내 바람·평범한 친절·내 짐작 등)은 버린다 */
+      if (c.meaning && !OTHER_MIND_BAD_RE.test(c.meaning)) line += ' | 원리: ' + c.meaning;
+      if (c.verdict) line += ' | [내부 지침] 판정: ' + c.verdict + (c.grade ? '(' + c.grade + ')' : '');
+      if (c.timing){
+        var _tq61 = /언제|시기|얼마나|며칠|몇\s*월/.test(((state.userTexts || []).join(' ')) + ' ' + (state.question || ''));
+        if (_tq61) line += ' | [시기 질문에 답할 때 반영] 시기 감각: ' + c.timing;
+      }
+      if (c.otherMind) line += ' | [상대 속마음 재료(주체=상대)] ' + c.otherMind;
+      if (c.reads && c.reads.length){
+        var _rd61 = null;
+        (domains || []).forEach(function(dm){ if (!_rd61) _rd61 = c.reads.filter(function(r){ return r.k === dm; })[0] || null; });
+        if (!_rd61) _rd61 = c.reads.filter(function(r){ return r.k === '속마음'; })[0] || null;
+        if (_rd61 && _rd61.t && !OTHER_MIND_BAD_RE.test(_rd61.t)) line += ' | 주제 해석 재료: ' + _rd61.t;
+      }
+      line += ' | [상대 속마음 주체 고정] 이 화선 카드는 상대(그 사람)가 나를 어떻게 보고 느끼는 마음의 결로만 읽는다. 웨이트 3장과 같은 한 사람의 속내로 묶고, 질문자에게 "혼자 착각한다·기대 내려놔·상상에서 벗어나·실제 행동만 믿어"처럼 주어를 뒤집어 훈계하지 마라. 화선 원리의 결은 그 사람 속내의 마지막 감각·핵심 색깔 한 자리에만 녹여라';
+    } else {
     if (c.meaning) line += ' | 원리: ' + c.meaning;
     var domain = domains && domains[0];
     if (c.verdict) line += ' | [내부 지침] 판정: ' + c.verdict + (c.grade ? '(' + c.grade + ')' : '');
@@ -4290,6 +4490,7 @@
     }
     if (c.watch) line += ' | 확인할 것: ' + String(c.watch).replace(/^[^:]+:\s*/, '');
     if (c.checks) line += ' | 갈라 볼 것: ' + c.checks;
+    }
     if (c.reader_note) line += ' | [내부 메모, 본문에 쓰지 마라] ' + c.reader_note;
     /* v57: hw41 참회 — 사과하는 쪽(잘못한 쪽)과 받는 쪽(내담자)을 섞지 않는다 */
     if (c.name === '참회') line += ' | [참회 주체 고정] 사과하고 태도를 바꿔야 하는 쪽은 원칙적으로 잘못한 쪽(보통 상대)이고 내담자는 받는 쪽이다. 누가 누구에게 사과해야 하는지 문장에 박고, 내담자가 차인 쪽이면 내담자가 사과하는 쪽으로 뒤집지 마라. 질문이 내담자 본인의 사과를 직접 물은 경우에만 내담자가 사과하는 쪽이다';
@@ -4344,10 +4545,16 @@
     var _newPos = (OPEN_RES_IDS.indexOf(_resCard.id) >= 0 || _hwVB === 'YES') && CLOSED_RES_IDS.indexOf(_resCard.id) < 0 && _hwVB !== 'NO';
     var _flipB = ((_prevPol === 'pos' || _prevPol === 'cond') && _newNeg) || (_prevPol === 'neg' && _newPos);
     state.flipBridge = !!_flipB;
-    var _lenReq = _coreB28 === '속마음'
-      ? '첫 줄 판정부터 7~9줄로 리딩해라. 결론 1줄 → 네가 지난 시간에 반복해 온 패턴 1~2줄 → 지금 네 의식(겉으로 보이는 태도)과 무의식(속에 숨긴 진짜 마음) → 앞으로 네 움직임 → (어려우면) 현실적인 숨 고르기 한 줄 → 마무리(질문 1개 또는 짧은 평서문) 순서다. 카드가 만나는 장면을 두어 줄로 먼저 그리고, 행동·기다림 조언 없이 호감·편한 정·미련·의무감·욕망·호기심·무관심 중 하나로 속으로 마음을 갈라 장면으로 보여주고, 그 이름을 그대로 쓰지 마라. 서로 자존심으로 묶지 마라. ' + (_subjB28 === 'self' ? '대상이 본인이니 첫 줄은 "네 마음은 ~"이고 상대(그 사람)는 꺼내지 마라. 화선도 본인 마음의 결로 녹여라.' : '')
-      : '첫 줄 판정부터 9~12줄로 리딩해라. 결론 1줄(판정 직답) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 지금 상대 성향·속마음(의식/무의식) 2~3줄 → 앞으로의 움직임 + 화선 핵심 1~2줄 → (어려운 판정이면) 현실적인 숨 고르기 1줄 → 자연스러운 다음 질문 1줄 순서다. 카드마다 뜻을 붙이지 말고 카드들이 만나 생기는 장면 하나로 합성하고, 이름+처럼은 1~2번만 쓴다. 키워드·표제어 직역 금지(역할 분담·중개 경로·결·층위) — 실제 있었던 행동과 장면으로 풀어라. 재회·연락·속마음에서 컵 10·컵 6·연인·미련이 나오면 감정을 "그리워해"로 뭉개지 말고 ① 나(사람 자체) 그리움 ② 지나간 관계·익숙함 아쉬움 ③ 다시 맞춰 갈 의사·행동을 갈라 말해라. 코트 카드가 나오면 그 사람 성향부터 먼저 짚고, 세계·고삐는 하니 기준대로 읽되 소드 왕·펜타클 왕은 부정적으로 고정하지 말고 주변 카드에 따라 결이 달라지는 성향(소드 왕: 논리·판단·기준 / 펜타클 왕: 현실감·실속·안정·자존심)으로 조합 안에서 중립적으로 풀어라.';
-    return '[뽑힌 카드]\n[본덱] 웨이트 3장\n' + wLines
+    var _lenReq = _coreB28 === '속마음' && _subjB28 === 'self'
+      ? '첫 줄 판정부터 7~9줄로 리딩해라. 결론 1줄 → 네가 지난 시간에 반복해 온 패턴 1~2줄 → 지금 네 의식(겉으로 보이는 태도)과 무의식(속에 숨긴 진짜 마음) → 앞으로 네 움직임 → (어려우면) 현실적인 숨 고르기 한 줄 → 마무리(질문 1개 또는 짧은 평서문) 순서다. 카드가 만나는 장면을 두어 줄로 먼저 그리고, 행동·기다림 조언 없이 호감·편한 정·미련·의무감·욕망·호기심·무관심 중 하나로 속으로 마음을 갈라 장면으로 보여주고, 그 이름을 그대로 쓰지 마라. 서로 자존심으로 묶지 마라. 대상이 본인이니 첫 줄은 "네 마음은 ~"이고 상대(그 사람)는 꺼내지 마라. 화선도 본인 마음의 결로 녹여라.'
+      : _coreB28 === '속마음'
+      ? '첫 줄 판정부터 7~9줄로 리딩해라. 결론 1줄(그 사람이 나를 어떻게 생각하는지 직답) → 그 사람이 나와 겪은 지난 일의 구체적 장면 1~2줄 → 지금 그 사람의 의식(겉으로 보이는 태도)과 무의식(속에 숨긴 진짜 마음) 2~3줄 → 그 사람 속내가 앞으로 어떻게 움직일지 + 화선 핵심 1~2줄 → (어려우면) 현실적인 숨 고르기 1줄 → 마무리(질문 1개 또는 짧은 평서문) 순서다. 주체는 그 사람(내담자가 부른 이름이 있으면 그 이름), 대상은 나(질문자)다. 4장(웨이트 3+화선 1) 전부를 그 사람 안에서 나에 대해 일어나는 한 사람의 생각 흐름으로 묶어 읽어라 — 웨이트 3장이 원인→현재→결과의 속내 흐름, 화선 1장은 그 속내의 마지막 감각·핵심 색깔이다. 질문자에게 "네가 혼자 착각한다·기대 내려놔·상상에서 벗어나 봐·실제 행동만 믿어"처럼 주어를 뒤집어 훈계하지 마라. 호감·편한 정·미련·의무감·두려움·손익계산·욕망·호기심·무관심 중 하나로 그 사람 속을 갈라 장면으로 보여주고, 그 이름은 그대로 쓰지 마라. 카드명+처럼은 2번 이상 쓰지 마라. 서로 자존심으로 묶지 마라.'
+      : '첫 줄 판정부터 9~12줄로 리딩해라. 결론 1줄(판정 직답) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 지금 상대 성향·속마음(의식/무의식) 2~3줄 → 앞으로의 움직임 + 화선 핵심 1~2줄 → (어려운 판정이면) 현실적인 숨 고르기 1줄 → 자연스러운 다음 질문 1줄 순서다. 카드마다 뜻을 붙이지 말고 카드들이 만나 생기는 장면 하나로 합성하고, 카드명+처럼은 2번 이상 쓰지 마라(1번까지). 키워드·표제어 직역 금지(역할 분담·중개 경로·결·층위) — 실제 있었던 행동과 장면으로 풀어라. 재회·연락·속마음에서 컵 10·컵 6·연인·미련이 나오면 감정을 "그리워해"로 뭉개지 말고 ① 나(사람 자체) 그리움 ② 지나간 관계·익숙함 아쉬움 ③ 다시 맞춰 갈 의사·행동을 갈라 말해라. 코트 카드가 나오면 그 사람 성향부터 먼저 짚고, 세계·고삐는 하니 기준대로 읽되 소드 왕·펜타클 왕은 부정적으로 고정하지 말고 주변 카드에 따라 결이 달라지는 성향(소드 왕: 논리·판단·기준 / 펜타클 왕: 현실감·실속·안정·자존심)으로 조합 안에서 중립적으로 풀어라.';
+    /* v61: 질문 먼저 파악 — 정리된 질문 1문장을 카드 바로 위에 박고 4장 전부를 그 질문 하나로 묶는다 */
+    var _pqB = parseQuestionIntent(state.question || ((state.userTexts || [])[0] || ''));
+    state.parsedQuestion = _pqB;
+    var _qHead = '질문 파악: ' + _pqB.summary + '\n정리된 질문: "' + _pqB.question + '"\n[1단계: 질문 먼저 파악] 4장(웨이트 3+화선 1) 전부가 이 정리된 질문 하나에만 답해라 — 카드의 기본 사전 문장이 질문을 덮어쓰거나 질문자 훈계·연락 여부·딴 얘기로 끌고 가지 마라. 주체(누구 얘기인가)와 대상(누구를 향함)을 첫 문장부터 마지막까지 고정해라.\n';
+    return _qHead + '[뽑힌 카드]\n[본덱] 웨이트 3장\n' + wLines
       + '\n\n[핵심] 화선 1장\n' + hLines
       + '\n[요청] ' + _lenReq + ' 판정은 결과 카드를 중심으로 세 장의 무게와 화선 방향을 함께 보아 정하고, 원인·현재의 부정 하나로 결과 카드 방향을 뒤집지 마라. 갈리면 조건부로 낮춰 조건을 박아라. 화선 역할은 이유·방해·더해 주는 힘·대비 중 하나만 쓰고, 원리의 결은 본문 한 문장에 살려라. 뽑힌 카드 네 장을 이야기 안에서 다 살려라(어느 카드도 빠뜨리지 마라). 상대 심리는 속으로 하나만 고르고 그 기제 이름(손실회피·인정욕구·익숙함 등)은 출력에 쓰지 말고 사람 말로 풀어라. 외부 사정으로 번역하지 마라. 첫 줄은 흐린 말 없이 온다·안 온다, 된다·안 된다, 옮기는 게 나아·지금은 말려처럼 방향을 박거나, 자기 마음 질문이면 "네 마음은 ~"으로 박아라. 카드 이름은 1~2번만 자연스러운 앵커로 쓰고 카드 사전 풀이·나열 금지, 한 사람 이야기로 이어라. 내담자가 말하지 않은 상황은 쓰지 마라. 대비에는 조건·기준·받을 방식 중 하나를 카드에 맞는 말로 박되, "네가 먼저 손 내밀지 않으면 상대가 안 움직인다"는 조건을 습관처럼 쓰지 말고 마무리 행동과 같은 방향으로 박아라("선을 정해 둬·선을 지켜" 같은 상투 문구 금지). 화선이 NO면 기다림·신호 관찰 문구로 닫지 마라. 첫 줄 다음 1~2줄은 원인 카드가 가리키는 지난 일의 구체적 장면(둘 사이에 실제로 어떤 일이 있었는지, 대상이 본인이면 네가 반복해 온 패턴)으로 먼저 맞히고, 카드 데이터·노트 문장을 직역하지 말고 실제 행동으로 풀어라(나쁜 예 "과거의 역할 분담에 얽매여 있어" → 좋은 예 "지난 시간에 한쪽만 애쓰고 다른 쪽은 당연하게 받다 보니, 관계를 같이 꾸리는 데 지친 흔적이 보여"). 감정은 한 덩어리로 뭉개지 말고 필요하면 ① 나(사람 자체)를 그리워하는지 ② 지나간 관계·익숙함이 아쉬운지 ③ 실제로 다시 맞춰 갈 의사·행동이 있는지로 갈라라. 코트 카드(시종·기사·여왕·왕)가 나오면 성향·기질부터 먼저 짚어라. 어려운 판정이면 대비 다음·질문 전에 그 상황에 필요한 현실적인 한 줄을 짧게 붙이고, 마무리는 "결을·층위·볼 수 있어·궁금하면 말해" 없이 자연스럽게 잇는다. 마지막 한 줄은 질문 1개 또는 짧은 평서문이다. 질문을 건넬 때는 방금 리딩에서 자연스럽게 파생되는 아직 안 본 다음 궁금증 하나만, 첫 줄 판정과 같은 방향으로 묻고(질문은 하나, 물음표 하나), 대상이 본인이면 본인 쪽으로 건넨다. 내담자가 직전에 반박·정정으로 예민했으면 질문 없이 평서문으로 담백하게 닫아라. 같은 문장을 두 줄 반복하지 마라. 마커 금지.'
       + (_timingB ? ' [시기 질문] 이번 질문은 시기(언제·언제쯤·며칠)를 묻는다. 첫 줄 판정에서 카드가 가리키는 시기 감각을 바로 짚어라(빠르다·느리다·지금은 아니다·기다려야 한다 등). 카드가 끊긴 결이거나 시기 감각이 없으면 시기를 콕 집기 어렵다고 솔직히 말하고, 무엇을 기준으로 보면 시기가 보이는지 한 줄로 짚어라. 내담자가 말하지 않은 날짜·며칠·주 단위 기한을 지어내지 마라. 시기 질문을 속마음·상태 질문으로 바꿔 답하지 마라.' : '')
@@ -4355,6 +4562,7 @@
       + scopeDirective()
       + (stageDirective() ? (' ' + stageDirective()) : '')
       + ((stagePastForbidden() && /합가/.test(hLines)) ? ' [썸 단계 보정] 49 합가가 썸에서 나왔으니 동거·결혼·삶의 울타리로 직역하지 말고, 상대가 관계를 편하고 익숙하게 묶어 두려는 마음이나 자기 울타리 안에 두려는 성향으로 현재 단계에 맞게 풀어 읽어라.' : '')
+      + ((_coreB28 === '속마음' && _subjB28 !== 'self') ? ' [상대 속마음 주체 고정] 웨이트 3장과 화선 1장 전부를 그 사람 한 사람 안에서 나를 보는 마음의 흐름으로 묶어 읽어라. 화선 카드의 기본 사전 문장이 질문자에게 하는 조언(혼자 착각한다·기대 내려놔·실제 행동만 믿어 등)이어도 질문자에게 붙이지 말고, 그 사람이 나를 어떻게 느끼고 보는 마음의 결로 바꿔 읽어라. 질문자 훈계·탓 금지.' + (_pqB.subjectName ? ' 내담자가 부른 이름은 "' + _pqB.subjectName + '"이다. 그 사람 지칭을 "' + _pqB.subjectName + '"/그 사람/그 애로 일관되게 쓰고 중간에 "상대가"로 바꿔 제3자처럼 섞지 마라.' : ' 호칭은 그 사람/그 애로 일관되게 쓰고 중간에 "상대가"로 바꿔 제3자처럼 섞지 마라.') : '')
       + (isPushbackTurn(lastUserText()) ? ' 지금은 반박·설명·카드 지적 턴이다. 지금 열린 카드로만 답하고 새로 뽑자고 하지 마라.' : '');
   }
 
