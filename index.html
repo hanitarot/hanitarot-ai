@@ -523,7 +523,7 @@
       <p class="cover-sub">AI 타로 상담</p>
       <span class="cover-beta">시범 버전</span>
       <div class="cover-note" id="coverNote"><span class="coin-dot" aria-hidden="true"></span><span id="coverNoteText">무료 1회 · 엽전 1개</span></div>
-      <p class="cover-disclaimer" id="coverDisclaimer">AI 상담은 실제 1:1 상담이랑 차이가 커</p>
+      <p class="cover-disclaimer" id="coverDisclaimer">실제 1:1 상담과는 해석 깊이와 디테일이 다릅니다</p>
       <div class="cover-cta">
         <button class="cover-start" id="coverStart" type="button">입장하기</button>
         <div class="cover-deck" id="coverDeck">타로 3장 · 화선 1장</div>
@@ -4089,6 +4089,22 @@
       body.env = (typeof AI_ENV !== 'undefined' && AI_ENV === 'review') ? 'review' : 'prod';
       body.session_id = LOG_SESSION_ID64;
       fetch(LOG_WEBHOOK_URL64, { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).catch(function(){});
+      /* 상담사 콘솔·방문 로그 연결 — T1 4장 리딩이 완료된 턴만 조용히 보낸다(실패해도 리딩·UI 무영향) */
+      if (body.flags && body.flags.kind === 'bundle4' && window.HAILOG && HAILOG.t1){
+        var _diA = state.drawInfo || {};
+        var _cardsA = [];
+        (_diA.waite || []).forEach(function(c, i){
+          if (c) _cardsA.push({ id: c.id || '', name: c.name || '', pos: i + 1, label: c.label || '', extra: false });
+        });
+        (_diA.hwaseon || []).forEach(function(c, i){
+          if (!c) return;
+          var _hid = '';
+          try { for (var _k = 0; _k < hwaseonCards.length; _k++){ if (hwaseonCards[_k].name === c.name){ _hid = hwaseonCards[_k].id || ''; break; } } } catch(e){}
+          _cardsA.push({ id: _hid, name: c.name || '', pos: ((_diA.waite || []).length) + i + 1, label: c.label || '보조', verdict: c.verdict || '', extra: false });
+        });
+        var _qA = state.question || lastUserText() || '';
+        HAILOG.t1({ env: body.env, question: _qA, subject: coreTopicOf(_qA) || '', cards: _cardsA, cardsText: logCards64() });
+      }
     } catch(e){}
   }
   function logCards64(){
@@ -9586,5 +9602,7 @@
   });
 })();
 </script>
+<!-- 방문 카운트·T1 완료 기록을 상담사 콘솔/구글 시트로 조용히 보낸다(fire-and-forget, 리딩·UI 무영향) -->
+<script src="ailog.js?v=20261230a"></script>
 </body>
 </html>
