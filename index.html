@@ -4734,7 +4734,7 @@
       if (_chLines.length && !_chLines.some(function(ln){ return /(상대|그 사람|걔|그쪽|네가|내가|질문자|서로|그가)/.test(ln); }))
         out.push('[soft] 참회 주체가 없다. 누가 사과하고 태도를 바꿔야 하는지(상대인지 내담자인지) 문장에 분명히 박아라');
     }
-    if (hw.name === '온돌' && (/(흥|분위기|잔치|들뜨|치유)/.test(text) || !/(편안|따뜻|배려|녹아|온기|포근)/.test(text)))
+    if (hw.name === '온돌' && (/(흥(?!미)|분위기|잔치|들뜨|치유)/.test(text) || !/(편안|따뜻|배려|녹아|온기|포근)/.test(text)))
       out.push('[soft] 화선 역할 오류다. 온돌은 편안함·따뜻함·배려이고 풍악의 흥·분위기와 전혀 다르다. 섞지 마라');
     if (hw.name === '풍악' && /(편안하게\s*쉬|배려)/.test(text) && !/(흥|분위기|전환)/.test(text))
       out.push('[soft] 화선 역할 오류다. 풍악은 흥·분위기 전환이고 온돌의 편안함·따뜻함·배려와 전혀 다르다. 섞지 마라');
@@ -8572,7 +8572,7 @@
       var strong = { emperor:1, wands_06:1, wands_07:1, wands_queen:1, wands_king:1, chariot:1, swords_king:1, pentacles_king:1, sun:1 };
       if (!w.some(function(c){ return c && strong[c.id]; })) return out;
       var all = String(text || '') + '\n' + ((adviceLines || []).join('\n'));
-      var hits = all.match(/체력(?:과|이|은|도)?\s*마음의?\s*여유|여유가?\s*바닥|지친\s*마음|휴식|쉬어|쉬는\s*게|(?:네\s*)?자신에게\s*집중|혼자만의\s*(?:휴식|시간)|번아웃|힐링|치유|에너지/g) || [];
+      var hits = all.match(/체력(?:과|이|은|도)?\s*마음의?\s*여유|마음의?\s*체력|체력(?:이|은|도)?\s*바닥|여유가?\s*바닥|여력(?:과|이)?\s*마음의?\s*체력|지친\s*마음|휴식|쉬어|쉬는\s*게|(?:네\s*)?자신에게\s*집중|혼자만의\s*(?:휴식|시간)|번아웃|힐링|치유|에너지/g) || [];
       if (hits.length >= 3) out.push('[soft] 번아웃 위로 뭉개기다. 강한 카드(황제·완드 6·완드 7 등)를 "체력·여유 바닥·지친 마음·휴식·자신에게 집중" 같은 힐링 위로로 도배했다 — 기준·주도권, 인정·성과, 견제·자리 방어처럼 카드의 강도와 현실 원인을 살리고 보조 카드는 갈증으로 보태 다시 써라');
     } catch(e){}
     return out;
@@ -8710,6 +8710,7 @@
     if (wids.indexOf('wands_queen') >= 0) extra.push('완드 여왕 = 주도권·자존심·추진력으로 앞장서는 쪽 — 득실·계산·책임 회피로 비틀지 마라');
     if (wids.indexOf('pentacles_queen') >= 0) extra.push('펜타클 여왕 = 풍족·좋은 결실·안정을 중요시하고 걱정이 많아 선뜻 못 움직임 — 실속·이기적으로 비틀지 마라');
     if (wids.indexOf('cups_03') >= 0 && (wids.indexOf('moon') >= 0 || (hw[0] && /시치미/.test(String(hw[0].name || ''))))) extra.push('컵 3+시치미·달 = 모임·제3자 여지를 "아니야"로 무조건 덮지 마라');
+    if (hw[0] && /가뭄/.test(String(hw[0].name || '')) && wids.indexOf('emperor') >= 0 && (wids.indexOf('wands_06') >= 0 || wids.indexOf('wands_07') >= 0)) extra.push('가뭄 = 겉의 인정·성과와 달리 정신적으로 채워 주는 내 편·만족감의 갈증(메마름)으로 보태라 — 체력·휴식·번아웃 위로로 뭉개지 마라');
     if (extra.length) out.push('[카드 해석 고정] ' + extra.join(' / ') + '.');
     if (state.pendingTopicCore === '금전' || coreIsMoney693()) out.push('[금전] 직장 템플릿(승진·동료·성과)을 끌고 오지 말고, 카드에 없는 과거("밀린 돈" 등)를 지어내지 마라.');
     return out.join('\n');
