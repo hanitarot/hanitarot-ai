@@ -4497,6 +4497,11 @@
           state.clarifyKind67 = 'detail68';
           state.clarifyAsked67 = true;
           state.detailAsked688 = true;
+        } else if (eitherOrPair698(_qNow67)){
+          /* v69.3.8: 양자택일 질문(뉴페인지 구페인지)에 AI가 확인 질문을 던지면 다음 답을 원 질문에 합칠 수 있게 기억 — 확인 답이 원 질문을 덮지 않게 */
+          state.clarify66 = _qNow67;
+          state.clarifyKind67 = 'mind';
+          state.clarifyAsked67 = true;
         }
         showAIModel(parsed.text, '무슨 일로 답답한지 편하게 말해줘');
         return 'done';
