@@ -1089,9 +1089,9 @@
   .free-tray{display:flex;gap:8px;overflow-x:auto;padding:12px 20px 16px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
   .free-tray::-webkit-scrollbar{display:none}
   .free-back{flex:0 0 auto;width:62px;height:97px;padding:0;border:0;background:none;cursor:pointer;scroll-snap-align:center;transition:transform .12s ease}
-  /* v70: 착한 2027 운세 — 50장 전체 겹침 스프레드 */
-  .free-tray.overlap{gap:0;padding:18px 20px 20px;scroll-snap-type:x proximity;align-items:flex-end}
-  .free-tray.overlap .free-back{width:96px;height:148px;margin-left:-62px;scroll-snap-align:center;position:relative}
+  /* v70: 무료 3종(오늘의 운세·착한 2027 운세·타로 3+1장) — 100×150 전체 겹침 드르륵 스프레드 통일 */
+  .free-tray.overlap{gap:0;padding:18px calc(50% - 50px) 20px;scroll-snap-type:x proximity;align-items:flex-end}
+  .free-tray.overlap .free-back{width:100px;height:150px;margin-left:-52px;scroll-snap-align:center;position:relative}
   .free-tray.overlap .free-back:first-child{margin-left:0}
   .free-tray.overlap .free-back img{border-radius:10px;box-shadow:0 10px 22px -10px rgba(0,0,0,.9),0 0 0 1px rgba(236,234,228,.18)}
   .free-tray.overlap .free-back:active{transform:translateY(-10px) scale(1.05);z-index:5}
@@ -14386,7 +14386,7 @@
     var tray = freeEl70('freeTray'); if (!tray) return;
     var st = FREE.steps[FREE.stepIdx]; if (!st) return;
     var back = (st.deck === 'waite') ? waiteBack : hwaseonBack;
-    tray.className = 'free-tray' + ((FREE.mode === 'hw1' || FREE.mode === 'today') ? ' overlap' : '');
+    tray.className = 'free-tray overlap';
     tray.innerHTML = '';
     for (var i = 0; i < FREE.pool.length; i++){
       (function(idx){
