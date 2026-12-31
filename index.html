@@ -9002,8 +9002,6 @@
     var _tt70 = tautologyFails70(text + '\n' + ((_ex62.advice || []).join('\n'))); for (var _tti70 = 0; _tti70 < _tt70.length; _tti70++) fails.push(_tt70[_tti70]);
     var _fa70 = formalAdviceFails70(_ex62.advice || []); for (var _fai70 = 0; _fai70 < _fa70.length; _fai70++) fails.push(_fa70[_fai70]);
     if (/템플릿/.test(String(raw || ''))) fails.push('[soft] 금지어다("템플릿"). 템플릿 같은 메타 말을 쓰지 마라 — 틀·양식으로 바꿔 써라');
-    if (/흐름/.test(String(raw || ''))) fails.push('[soft] 금지어다("흐름"). 흐름이라는 말을 쓰지 말고 상황·움직임·자리 같은 일상어로 바꿔 써라');
-    if (/기운/.test(String(raw || ''))) fails.push('[soft] 금지어다("기운"). 기운이라는 말을 쓰지 말고 느낌·태도 같은 일상어로 바꿔 써라');
     var _sl70 = strayLeadFails70(_ex62.prose ? text.split(/\n+/) : []); for (var _sli70 = 0; _sli70 < _sl70.length; _sli70++) fails.push(_sl70[_sli70]);
     /* v66: 금전 어색 은유는 본문·조언 원문 기준으로 검사(사전 교정과 별개로 재생성 지시) */
     var _mp66 = moneyProseFails(String(raw || '')); for (var _mpi66 = 0; _mpi66 < _mp66.length; _mpi66++) fails.push(_mp66[_mpi66]);
