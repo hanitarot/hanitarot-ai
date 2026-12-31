@@ -1128,6 +1128,13 @@
   .free-bridge.soft .y27-btn.accent:active{background:rgba(236,234,228,.05)}
   .free-bridge.soft .y27-btn.ghost{background:transparent;border:0;color:#8f8b83;font-weight:500;font-size:12px;min-height:30px;padding:4px 8px}
   .free-again{margin-top:10px}
+
+  .free-slot:only-child{width:124px}
+  .free-slot:only-child img{width:120px;height:188px;border-radius:12px}
+  .free-slot.empty:only-child{width:120px;height:188px;border-radius:12px}
+  .free-card:only-child{width:144px}
+  .free-card:only-child img{width:140px;height:220px;border-radius:14px}
+  .free-card:only-child b{font-size:13px}
   .free-err{margin:14px 0 0;text-align:center;font-size:12.5px;color:#d9a3a3;line-height:1.6}
 
 </style>
@@ -14378,7 +14385,7 @@
     var tray = freeEl70('freeTray'); if (!tray) return;
     var st = FREE.steps[FREE.stepIdx]; if (!st) return;
     var back = (st.deck === 'waite') ? waiteBack : hwaseonBack;
-    tray.className = 'free-tray' + ((FREE.mode === 'hw1') ? ' overlap' : '');
+    tray.className = 'free-tray' + ((FREE.mode === 'hw1' || FREE.mode === 'today') ? ' overlap' : '');
     tray.innerHTML = '';
     for (var i = 0; i < FREE.pool.length; i++){
       (function(idx){
@@ -14392,7 +14399,7 @@
       })(i);
     }
     /* 중앙 부근으로 살짝 스크롤해 카드 더미가 한눈에 보이게 */
-    try { tray.scrollLeft = (FREE.mode === 'hw1') ? Math.max(0, Math.floor(FREE.pool.length / 2) * 34 - 120) : Math.max(0, Math.floor(FREE.pool.length / 2) * 70 - 120); } catch(e){}
+    try { tray.scrollLeft = (FREE.mode === 'hw1' || FREE.mode === 'today') ? Math.max(0, Math.floor(FREE.pool.length / 2) * 34 - 120) : Math.max(0, Math.floor(FREE.pool.length / 2) * 70 - 120); } catch(e){}
   }
   function freePickAt70(idx){
     if (FREE.busy) return;
