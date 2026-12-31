@@ -733,7 +733,7 @@
       <p class="cover-sub">AI 타로 상담</p>
       <span class="cover-beta">시범 버전</span>
       <div class="cover-note" id="coverNote"><span class="coin-dot" aria-hidden="true"></span><span id="coverNoteText">무료 1회 · 엽전 1개</span></div>
-      <p class="cover-disclaimer" id="coverDisclaimer">실제 1:1 상담과는 해석 깊이와 디테일이 다릅니다</p>
+      <p class="cover-disclaimer" id="coverDisclaimer">실제 1:1 상담이 아니야 — 하니타로가 직접 보는 리딩과는 달라</p>
       <div class="cover-cta">
         <button class="cover-start" id="coverStart" type="button">입장하기</button>
         <div class="cover-deck" id="coverDeck">타로 3장 · 화선 1장</div>
@@ -779,7 +779,7 @@
 
   <div class="composer-wrap" id="composerWrap">
     <div class="free-lock-banner" id="freeLockBanner" hidden role="status">
-      <span id="freeLockText">무료 체험 1회는 여기까지야 · 로그인하면 이어서 상담할 수 있어</span>
+      <span id="freeLockText">무료 체험 1회는 여기까지야 · 로그인하고 엽전 충전하면 이어서 상담할 수 있어</span>
       <button type="button" id="freeLockLogin">로그인</button>
     </div>
   <form class="composer" id="composer" autocomplete="off">
@@ -896,7 +896,7 @@
       <span>카카오로 계속하기</span>
     </button>
     <p class="login-error" id="loginError" hidden></p>
-    <p class="login-terms">계속하면 <a href="terms.html" target="_blank" rel="noopener">이용약관</a>·<a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의하는 <span style="white-space:nowrap">것으로 봐</span></p>
+    <p class="login-terms">계속하면 <a href="terms.html" target="_blank" rel="noopener">이용약관</a>·<a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의하는 것으로 봐</p>
     <button class="m-close" type="button" id="closeLogin">닫기</button>
   </div>
 </div>
@@ -1281,6 +1281,7 @@
 
   function renderCover(){
     if (!coverEl || !coverStartEl || !coverNoteTextEl) return;
+    coverStartEl.textContent = '입장하기'; /* v69.5.0: 기본은 입장하기, 무료 소진(비로그인·엽전 0)이면 아래에서 '로그인하고 이어하기'로 바꾼다 */
     if (isReviewBypass()){
       coverNoteTextEl.textContent = '검수 모드 · 엽전 무제한';
       if (coverLoginEl) coverLoginEl.hidden = isLoggedIn();
@@ -1293,7 +1294,8 @@
       coverNoteTextEl.textContent = (coins >= GUEST_COINS_INIT) ? '무료 1회 · 엽전 1개' : ('무료 ' + coins + '회 · 엽전 ' + coins + '개');
       if (coverLoginEl) coverLoginEl.hidden = false;
     } else {
-      coverNoteTextEl.textContent = '무료 체험 사용 완료 · 로그인하면 이어서 상담';
+      coverNoteTextEl.textContent = '무료 체험 사용 완료 · 로그인하고 엽전 충전하면 이어서 상담';
+      coverStartEl.textContent = '로그인하고 이어하기';
       if (coverLoginEl) coverLoginEl.hidden = false;
     }
   }
@@ -1309,7 +1311,7 @@
       coverEl.classList.remove('leaving');
     }, 300);
   }
-  if (coverStartEl) coverStartEl.addEventListener('click', function(){ enterChat(); });
+  if (coverStartEl) coverStartEl.addEventListener('click', function(){ if (isGuestFreeLocked()){ showLoginModal('free'); return; } enterChat(); });
   if (coverLoginEl) coverLoginEl.addEventListener('click', function(){ showLoginModal('login'); });
   if (coverAutoBypass && coverEl){
     coverOpen = false;
@@ -1493,8 +1495,8 @@
       if (composerWrapEl && composerWrapEl.classList) composerWrapEl.classList[lk ? 'add' : 'remove']('locked');
       if (freeLockTextEl){
         freeLockTextEl.textContent = hasSessionReading692()
-          ? '무료 체험 1회는 여기까지야 · 로그인하면 지금 본 리딩을 이어서 볼 수 있어'
-          : '무료 체험 1회는 여기까지야 · 로그인하면 이어서 상담할 수 있어';
+          ? '무료 체험 1회는 여기까지야 · 로그인하고 엽전 충전하면 지금 본 리딩을 이어서 볼 수 있어'
+          : '무료 체험 1회는 여기까지야 · 로그인하고 엽전 충전하면 이어서 상담할 수 있어';
       }
     } catch(e){}
     try { updateComposer(); } catch(e){}
@@ -2303,7 +2305,7 @@
     resetEl.disabled = busy;
     if (pendingDraw) inputEl.placeholder = '카드 뽑아줘';
     else if (busy) inputEl.placeholder = '답변을 기다리는 중…';
-    else if (freeLock) inputEl.placeholder = '로그인하면 이어서 상담할 수 있어';
+    else if (freeLock) inputEl.placeholder = '로그인하고 엽전 충전하면 이어서 상담할 수 있어';
     else inputEl.placeholder = '고민 적어줘';
     updateSpreadToggleUI();
   }
@@ -8547,7 +8549,7 @@
     if (k === 'gate_down' || /GATE_UNAVAILABLE/.test(m)) return '로그인·무료 체험 확인 기능을 불러오지 못했어<br>새로고침해도 같으면 서버 쪽 문제니 잠시 뒤 다시 시도해 줘';
     if (k === 'gate_timeout' || /RPC_TIMEOUT/.test(m)) return '무료 체험 확인 서버 응답이 늦어지고 있어<br>연결은 됐으니 잠시 뒤 다시 시도해 줘';
     if (k === 'gate_server' || k === 'gate_busy' || /GATE_ERROR/.test(m)) return '무료 체험 확인 서버에서 오류가 났어<br>내 연결 문제가 아니니 잠시 뒤 다시 시도해 줘';
-    if (/FREE_TRIAL_USED|FREE_TRIAL/.test(m)) return '이 기기의 무료 체험은 이미 썼어<br>로그인하면 이어서 볼 수 있어';
+    if (/FREE_TRIAL_USED|FREE_TRIAL/.test(m)) return '이 기기의 무료 체험은 이미 썼어<br>로그인하고 엽전 충전하면 이어서 볼 수 있어';
     if (k === 'quota_day' || /per\s*day|requests\s*per\s*day|daily/i.test(m)) return '오늘 AI 사용 한도가 다 차서 지금은 답을 줄 수 없어<br>' + (err.retryAfterMin ? '약 ' + err.retryAfterMin + '분 뒤에 다시 시도해 주거나 ' : '한참 뒤에 다시 시도해 주거나 ') + '급하면 하니한테 직접 연락해 줘';
     if (k === 'busy' || st === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(m)) return '지금 요청이 몰려서 잠깐 막혔어 한도가 다 찬 건 아니야<br>30초쯤 뒤에 다시 시도해 줘';
     if (k === 'auth' || st === 401 || st === 403 || /NOT_AUTHENTICATED|UNAUTHENTICATED|PERMISSION_DENIED/i.test(m)) return '로그인이 풀렸거나 권한이 막혔어<br>다시 로그인하고 시도해 줘';
