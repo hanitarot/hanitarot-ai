@@ -299,13 +299,24 @@
   .app.cover-open .free-lock-banner{visibility:hidden}
 
   .foot{
-    flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;
-    padding:4px 16px calc(8px + env(safe-area-inset-bottom));
+    flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    padding:6px 16px calc(8px + env(safe-area-inset-bottom));
     font-size:12px;font-weight:500;color:var(--text-mute);letter-spacing:-.01em;
     background:rgba(20,20,22,.94);
   }
+  .foot-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px}
   .foot a{color:var(--text-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
   .foot .ver{font-size:10px;font-weight:500;color:var(--text-faint);letter-spacing:.02em;opacity:.8;white-space:nowrap}
+  /* ── 사업자 정보 (PG·간편결제 심사 요건) — 첫 화면·대화방 하단·충전 모달 공통 ── */
+  .biz-info{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;
+    font-size:10.5px;font-weight:500;line-height:1.55;letter-spacing:-.01em;color:var(--text-mute);
+    text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  .biz-info .biz-row{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px;max-width:100%}
+  .biz-info .biz-row > span{white-space:nowrap}
+  .biz-info a{color:var(--text-mute);text-decoration:none}
+  .cover-biz{margin-top:10px;padding-top:9px;border-top:1px solid rgba(236,230,216,.07)}
+  .foot-biz{margin-top:2px;padding-top:4px;border-top:1px solid var(--line)}
+  .modal .biz-info{margin:0 0 10px;padding-top:10px;border-top:1px solid var(--line)}
 
   /* ── coin pill & charge modal ── */
   .mode-pill{cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
@@ -546,6 +557,10 @@
       <a href="terms.html">이용약관</a>
       <span class="ver" id="coverVer">v69.3.8</span>
     </footer>
+    <div class="biz-info cover-biz" aria-label="사업자 정보">
+      <div class="biz-row"><span>상호 하니타로</span><span>대표자명 이진우</span><span>사업자등록번호 457-99-02149</span></div>
+      <div class="biz-row"><span>연락처 010-5710-4665</span><span>이메일 l.han4644@gmail.com</span></div>
+    </div>
   </section>
 
   <header class="topbar">
@@ -588,10 +603,16 @@
   </div>
 
   <footer class="foot">
-    <span>하니타로 · AI 타로 상담</span>
-    <a href="privacy.html">개인정보처리방침</a>
-    <a href="terms.html">이용약관</a>
-    <span class="ver" id="verTag">v69.3.8</span>
+    <div class="foot-row">
+      <span>하니타로 · AI 타로 상담</span>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <span class="ver" id="verTag">v69.3.8</span>
+    </div>
+    <div class="biz-info foot-biz" aria-label="사업자 정보">
+      <div class="biz-row"><span>상호 하니타로</span><span>대표자명 이진우</span><span>사업자등록번호 457-99-02149</span></div>
+      <div class="biz-row"><span>연락처 010-5710-4665</span><span>이메일 l.han4644@gmail.com</span></div>
+    </div>
   </footer>
 </div>
 
@@ -601,6 +622,10 @@
     <p id="chargeDesc">카드 리딩이나 꼬리질문 1회당<br>엽전 1개가 차감돼<br>현재 잔액: <strong id="modalCoins">0개</strong></p>
     <p class="charge-soon">충전 결제는 아직 준비 중이야<br>곧 카드·카카오페이로<br>엽전을 충전할 수 있어</p>
     <p class="charge-note">엽전은 서버에 저장돼<br>로그인한 어느 기기에서나<br>같은 잔액으로 상담할 수 있어</p>
+    <div class="biz-info" aria-label="사업자 정보">
+      <div class="biz-row"><span>상호 하니타로</span><span>대표자명 이진우</span><span>사업자등록번호 457-99-02149</span></div>
+      <div class="biz-row"><span>연락처 010-5710-4665</span><span>이메일 l.han4644@gmail.com</span></div>
+    </div>
     <button class="m-close" type="button" id="closeCharge">닫기</button>
   </div>
 </div>
