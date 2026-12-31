@@ -286,8 +286,10 @@
       var env = (o.env === 'review' || o.env === 'prod') ? o.env : envOf();
       var q = clip(o.question, 200);
       var subj = clip(o.subject, 40);
+      /* v69.6.0: 2027 첫 3개월 진단서(7장)까지 적재되게 7장 허용 · mode로 모드 구분(basic·mini·choice·y2027) */
+      var mode = clip(o.mode || 'basic', 12).toLowerCase() || 'basic';
       var cards = [];
-      (o.cards || []).slice(0, 6).forEach(function(c){
+      (o.cards || []).slice(0, 7).forEach(function(c){
         if (!c) return;
         cards.push({
           id: clip(c.id, 24), name: clip(c.name, 40), pos: parseInt(c.pos, 10) || 0,
@@ -301,11 +303,13 @@
         type: '뽑기', link: env === 'review' ? 'AI검수' : 'AI타로',
         ref: refOf(), referrer: clip(document.referrer || '', 300), device: deviceOf(),
         deck: '타로', subject: subj, question: q, cards: cardsText,
+        mode: mode,
         uid: uidOf(), sid: sidOf()
       });
       var out = {
         app: 'hanitarot-ai', v: 1, kind: 'ai-reading', ai: true, env: env,
         sid: sidOf(), name: '', question: q, subject: subj,
+        mode: mode,
         count: cards.length, cards: cards,
         ts: new Date().toISOString(),
         tz: (function(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })()

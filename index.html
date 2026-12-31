@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="v=69.5.6">
+<meta name="app-version" content="v=69.6.0">
 <meta name="description" content="하니타로 AI 상담 · 시그니처 웨이트 3장과 화선 오라클로 보는 대화형 타로 상담">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot-ai/">
@@ -149,6 +149,8 @@
   .welcome-guide-box p:last-child{margin-bottom:0}
   .welcome-guide-box .wg-strong{font-weight:700;color:#FFFFFF}
   .welcome-guide-box .wg-gold{font-weight:700;color:#E0B25A}
+  /* v69.6.0: 이용 안내 박스 브랜드 한 줄 */
+  .welcome-guide-box .wg-ai{margin-top:7px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.5;color:#D6B77A;word-break:keep-all}
   .welcome-guide-box .wg-note{font-size:13.5px;color:var(--text-mute)}
 
   /* typing */
@@ -316,6 +318,10 @@
   /* v69.3.8: 비로그인 무료 체험 소진 — 입력창 위 선제 안내 배너·입력 잠금 */
   .composer-wrap{flex:0 0 auto;display:flex;flex-direction:column;width:100%;position:relative;z-index:1;border-top:1px solid var(--line)}
   .free-lock-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;padding:10px 16px 4px;background:rgba(20,20,22,.94);font-family:var(--sans);font-size:12.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;color:#F3A8A8;word-break:keep-all}
+  /* v69.6.0: 입력창 위 1줄 안내 — 같은 판 꼬리질문은 무료(남은 N/3회) · 새 상담은 모드별 엽전 1/2/4개 */
+  .tail-hint{width:100%;box-sizing:border-box;padding:8px 16px 2px;background:rgba(20,20,22,.94);font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:#D6B77A;text-align:center;word-break:keep-all}
+  .tail-hint.cap{color:#F3A8A8}
+  .app.cover-open .tail-hint{visibility:hidden}
   .free-lock-banner[hidden]{display:none}
   .free-lock-banner #freeLockText{flex:1 1 auto;min-width:0;text-wrap:balance}
   .free-lock-banner button{flex:0 0 auto;appearance:none;border:1px solid rgba(212,91,91,.55);background:rgba(212,91,91,.16);color:#FFD9D9;border-radius:999px;padding:7px 13px;font-family:var(--sans);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -338,6 +344,13 @@
   .welcome-modes button.selected span{color:#D9C292}
   .welcome-modes button:active{transform:scale(.97)}
   .welcome-modes button:disabled{opacity:.5;cursor:default}
+  /* v69.6.0: 4번째 모드 2027 진단서 — 한 줄 전체, 담백한 붉은 잉크 포인트 */
+  .welcome-modes button[data-wm="y2027"]{grid-column:1 / -1;flex-direction:row;gap:8px;min-height:46px;padding:10px 12px;border-color:rgba(194,75,67,.55);background:rgba(194,75,67,.10)}
+  .welcome-modes button[data-wm="y2027"] b{font-size:13px;color:#F1DAD4}
+  .welcome-modes button[data-wm="y2027"] span{font-size:11px;color:#D8B7AE}
+  .welcome-modes button[data-wm="y2027"].selected{border-color:rgba(214,183,122,.85);background:rgba(214,183,122,.16);box-shadow:inset 0 0 0 1px rgba(214,183,122,.35)}
+  .welcome-modes button[data-wm="y2027"].selected b{color:#F6E6BF}
+  .welcome-modes button[data-wm="y2027"].selected span{color:#D9C292}
   .sheet-back{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
   .sheet-back[hidden]{display:none}
   .sheet-panel{width:100%;max-width:420px;box-sizing:border-box;background:#1B1C20;border:1px solid var(--line-strong);border-bottom:none;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -14px 40px rgba(0,0,0,.55);animation:sheetUp .2s ease both}
@@ -749,6 +762,8 @@
   .cover-note .coin-dot{width:6px;height:6px;background:#D9B46A}
   /* v69.3.5: 커버 안내 1줄 — AI 상담과 실제 1:1 상담의 차이 */
   .cover-disclaimer{margin:12px 0 0;max-width:286px;padding:0 6px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.55;color:#9FA3AD;word-break:keep-all}
+  /* v69.6.0: 브랜드 한 줄 — 하니타로 실제 해석 기준·노트를 학습시킨 전용 AI */
+  .cover-learnt{margin:6px 0 0;max-width:300px;padding:0 6px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.5;color:#D6B77A;word-break:keep-all}
   .cover-cta{margin-top:30px;width:100%;max-width:296px;display:flex;flex-direction:column;align-items:center;gap:2px}
   .cover-start{
     width:100%;height:52px;appearance:none;border:1px solid rgba(255,255,255,.35);border-radius:15px;cursor:pointer;
@@ -777,6 +792,158 @@
   }
   .cover-foot a{color:#9A9EA8;text-decoration:none}
   .cover-foot .ver{font-size:10px;letter-spacing:.04em;opacity:.75}
+  /* v69.6.0: 뽑기 전 최종 선택 시트 — 같은 판 카드가 있으면 '원래 카드로 설명 · 무료'가 맨 위, 없으면 4모드(2027 진단서 포함) */
+  .dc-sub{margin:5px 2px 12px;font-size:12.5px;line-height:1.5;color:var(--text-mute);word-break:keep-all}
+  .dc-opts{display:flex;flex-direction:column;gap:8px;width:100%}
+  .dc-opt{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--text-2);border-radius:14px;padding:12px 14px;font-family:var(--sans);cursor:pointer;transition:.15s}
+  .dc-opt b{font-size:14px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+  .dc-opt span{font-size:11.5px;font-weight:500;color:var(--text-mute)}
+  .dc-opt.dc-free{border-color:rgba(214,183,122,.78);background:rgba(214,183,122,.14)}
+  .dc-opt.dc-free b{color:#F6E6BF}
+  .dc-opt.dc-cur{box-shadow:inset 0 0 0 1px rgba(214,183,122,.45)}
+  .dc-opt:active{transform:scale(.985)}
+  .dc-opt:disabled{opacity:.4;cursor:default;pointer-events:none}
+
+  /* ═══ v69.6.0: 2027 첫 3개월 진단서 오버레이 (y27-) — 다크 수묵 · 78/50장 겹침 스프레드 · 3축 먹선 · 1~3월 흐름 · PNG ═══ */
+  .y27-flow{position:fixed;inset:0;z-index:90;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#eceae4;font-family:var(--sans);
+    background:radial-gradient(120% 74% at 50% -8%, #1c1f29 0%, #12141a 40%, #0b0c10 100%)}
+  .y27-flow[hidden]{display:none !important}
+  .y27-wrap{position:relative;max-width:430px;margin:0 auto;padding:20px 20px calc(30px + env(safe-area-inset-bottom));min-height:100%;box-sizing:border-box}
+  .y27-wrap *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  .y27-screen{display:none}
+  .y27-screen.active{display:block;animation:y27fade .35s ease both}
+  @keyframes y27fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .y27-dhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .y27-back{appearance:none;background:transparent;border:1px solid rgba(236,234,228,.18);border-radius:999px;color:#c5c8ce;font-family:var(--sans);font-size:12px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+  .y27-brand{font-size:11px;letter-spacing:.14em;color:#9d9991;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .y27-hero{padding:22px 0 18px;text-align:center}
+  .y27-hero h2{margin:0;font-size:clamp(26px,8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#eceae4}
+  .y27-sub{margin:12px 0 0;font-size:13px;font-weight:500;color:#9d9991;letter-spacing:.22em}
+  .y27-tone{margin:16px auto 0;font-size:13.5px;line-height:1.6;color:#9d9991}
+  .y27-field{margin-bottom:14px}
+  .y27-field > label{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.09em;color:#9d9991;margin-bottom:7px}
+  .y27-field > label span{color:#6f6c66;font-size:11px}
+  .y27-topics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .y27-topic{appearance:none;font-family:var(--sans);background:rgba(236,234,228,.025);border:1px solid rgba(236,234,228,.16);border-radius:12px;color:rgba(236,234,228,.72);padding:13px 8px;font-size:14.5px;cursor:pointer;transition:.18s}
+  .y27-topic.on{border-color:rgba(194,75,67,.85);background:rgba(194,75,67,.15);color:#eceae4}
+  .y27-field input[type=text]{width:100%;background:rgba(236,234,228,.035);border:1px solid rgba(236,234,228,.16);border-radius:12px;color:#eceae4;font-family:var(--sans);font-size:16px;padding:13px 14px;outline:none}
+  .y27-field input[type=text]::placeholder{color:rgba(236,234,228,.26)}
+  .y27-note{margin:0 0 12px;font-size:11.5px;color:#9d9991;text-align:center}
+  .y27-btn{appearance:none;font-family:var(--sans);width:100%;border-radius:14px;padding:16px;font-size:15.5px;font-weight:600;letter-spacing:.02em;cursor:pointer;border:1px solid transparent;transition:.18s;text-align:center;display:block}
+  .y27-btn.primary{background:#eceae4;color:#14151a;border-color:#eceae4}
+  .y27-btn.accent{background:rgba(194,75,67,.2);border-color:rgba(194,75,67,.72);color:#eceae4;margin-top:10px}
+  .y27-btn.ghost{background:transparent;border-color:rgba(236,234,228,.16);color:rgba(236,234,228,.82);font-weight:500}
+  .y27-btn.sm{padding:11px 10px;font-size:13.5px;border-radius:12px}
+  .y27-btn[disabled]{opacity:.3;cursor:default;pointer-events:none}
+  .y27-tiny{margin:12px 0 0;text-align:center;font-size:11px;color:#6f6c66}
+  .y27-step-count{font-size:11px;letter-spacing:.16em;color:#9d9991;font-variant-numeric:tabular-nums}
+  .y27-title-row{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+  .y27-title-row h2{margin:0;font-size:23px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .y27-tag{flex:0 0 auto;font-size:10.5px;color:#9d9991;border:1px solid rgba(236,234,228,.16);border-radius:999px;padding:3px 9px;letter-spacing:.03em}
+  .y27-prompt{margin:9px 0 0;font-size:14px;line-height:1.5;color:rgba(236,234,228,.82)}
+  .y27-prog{margin:14px 0 0;display:grid;gap:7px}
+  .y27-prow{display:flex;align-items:center;gap:10px;font-size:11px;color:#9d9991}
+  .y27-prow span{flex:0 0 94px;font-variant-numeric:tabular-nums}
+  .y27-pbar{flex:1;height:4px;border-radius:4px;background:rgba(236,234,228,.09);overflow:hidden}
+  .y27-pbar i{display:block;height:100%;width:0;border-radius:4px;background:#eceae4;transition:width .3s ease}
+  .y27-prow.total .y27-pbar i{background:rgba(236,234,228,.45)}
+  .y27-prog.mine .y27-prow:not(.total) .y27-pbar i{background:#c24b43}
+  .y27-picks{display:flex;justify-content:center;gap:12px;margin:14px 0 2px;min-height:178px}
+  .y27-pslot{width:100px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .y27-pslot .frame{width:100px;aspect-ratio:2/3;border-radius:9px;position:relative;overflow:hidden}
+  .y27-pslot.empty .frame{border:1px dashed rgba(236,234,228,.24);display:flex;align-items:center;justify-content:center;font-size:11px;color:#6f6c66;letter-spacing:.06em;background:rgba(236,234,228,.02);text-align:center;padding:4px}
+  .y27-pslot.mine.empty .frame{border-color:rgba(194,75,67,.45);color:rgba(226,128,120,.7)}
+  .y27-pslot.filled .frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:9px}
+  .y27-pslot.filled .frame{box-shadow:0 12px 24px -12px rgba(0,0,0,.95),0 0 0 1px rgba(236,234,228,.18)}
+  .y27-pslot.mine.filled .frame{box-shadow:0 12px 24px -12px rgba(0,0,0,.95),0 0 0 1px rgba(194,75,67,.6)}
+  .y27-pslot .pname{font-size:11.5px;color:#eceae4;text-align:center;line-height:1.3}
+  .y27-pslot.empty .pname{color:#6f6c66;font-size:10.5px}
+  .y27-tray-wrap{position:relative;margin:8px -20px 0}
+  .y27-tray-count{margin:0;text-align:center;font-size:11.5px;letter-spacing:.06em;color:#9d9991;font-variant-numeric:tabular-nums}
+  .y27-tray{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px calc(50% - 50px) 14px;scrollbar-width:none;-ms-overflow-style:none;position:relative}
+  .y27-tray::-webkit-scrollbar{display:none}
+  .y27-slot{flex:0 0 100px;width:100px;aspect-ratio:2/3;padding:0;border:0;background:transparent;border-radius:9px;position:relative;scroll-snap-align:center;cursor:pointer;appearance:none;transition:transform .2s ease, filter .2s ease;overflow:visible;margin-left:-52px}
+  .y27-slot:first-child{margin-left:0}
+  .y27-slot img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block;box-shadow:0 8px 20px -10px rgba(0,0,0,.9),0 0 0 1px rgba(236,234,228,.14)}
+  .y27-slot.center{z-index:3;transform:translateY(-8px) scale(1.04)}
+  .y27-slot.center .back{box-shadow:0 16px 28px -12px rgba(0,0,0,.95),0 0 0 1px rgba(236,234,228,.5)}
+  .y27-slot .face{position:absolute;inset:0;opacity:0;transform:rotateY(82deg);transition:opacity .3s ease, transform .46s cubic-bezier(.2,.7,.2,1);backface-visibility:hidden}
+  .y27-slot.taken{z-index:2;cursor:default;transform:none}
+  .y27-slot.taken .back{opacity:0;transition:opacity .22s}
+  .y27-slot.taken .face{opacity:1;transform:none;box-shadow:0 10px 22px -10px rgba(0,0,0,.95),0 0 0 1px rgba(236,234,228,.4)}
+  .y27-slot:disabled{opacity:1}
+  .y27-edge{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:30px;height:46px;border-radius:10px;border:1px solid rgba(236,234,228,.16);background:rgba(12,13,17,.74);color:rgba(236,234,228,.82);font-size:18px;line-height:1;cursor:pointer;padding:0}
+  .y27-edge.l{left:8px}
+  .y27-edge.r{right:8px}
+  .y27-slider-row{display:flex;align-items:center;gap:8px;margin-top:2px}
+  .y27-stepbtn{flex:0 0 34px;width:34px;height:34px;border-radius:10px;border:1px solid rgba(236,234,228,.16);background:transparent;color:#9d9991;font-size:16px;cursor:pointer;appearance:none;padding:0}
+  .y27-slider-row input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:22px;background:transparent;margin:0;min-width:0}
+  .y27-slider-row input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(236,234,228,.2);border-radius:2px}
+  .y27-slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#eceae4;margin-top:-7px;border:0;box-shadow:0 0 0 4px rgba(236,234,228,.09)}
+  .y27-slider-row input[type=range]::-moz-range-track{height:2px;background:rgba(236,234,228,.2);border-radius:2px}
+  .y27-slider-row input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#eceae4}
+  .y27-tools{display:flex;gap:8px;margin-top:12px}
+  .y27-tools .y27-btn{flex:1}
+  #y27Auto{margin-top:10px}
+  /* 결과 진단서 */
+  .y27-sheet{margin-top:16px;padding:20px 18px 16px;border:1px solid rgba(236,234,228,.22);border-radius:18px;position:relative;background:linear-gradient(180deg,rgba(24,26,34,.9),rgba(12,13,17,.92));box-shadow:0 30px 60px -40px #000;overflow:hidden}
+  .y27-sheet::before{content:"";position:absolute;inset:6px;border:1px solid rgba(236,234,228,.07);border-radius:13px;pointer-events:none}
+  .y27-sheet::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side, rgba(236,234,228,.09), rgba(236,234,228,0) 70%);pointer-events:none}
+  .y27-s-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;position:relative}
+  .y27-s-kicker{font-size:10px;letter-spacing:.2em;color:#9d9991}
+  .y27-s-name{font-size:23px;font-weight:700;margin-top:7px;line-height:1.2;word-break:break-all}
+  .y27-s-period{margin-top:6px;font-size:11.5px;color:rgba(236,234,228,.78);letter-spacing:.02em}
+  .y27-s-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px;align-items:center}
+  .y27-s-topic{font-size:11.5px;border:1px solid rgba(236,234,228,.16);border-radius:999px;padding:3px 10px;color:rgba(236,234,228,.88)}
+  .y27-s-worry{font-size:11.5px;color:#9d9991;word-break:break-all}
+  .y27-seal{flex:0 0 56px;height:56px;border-radius:6px;background:#c24b43;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4efe4;transform:rotate(-2deg);box-shadow:0 8px 18px -8px rgba(194,75,67,.65)}
+  .y27-seal b{font-size:25px;line-height:1;font-weight:700}
+  .y27-seal i{font-style:normal;font-size:8px;letter-spacing:.14em;margin-top:2px;opacity:.92;font-weight:600}
+  .y27-s-rule{height:1px;background:linear-gradient(90deg,rgba(236,234,228,.26),rgba(236,234,228,.06));margin:16px 0 2px}
+  .y27-s-sec{padding:14px 0 2px}
+  .y27-s-h{margin:0 0 13px;font-size:11.5px;font-weight:500;letter-spacing:.2em;color:#9d9991}
+  .y27-brow{margin-bottom:15px}
+  .y27-bhead{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;margin-bottom:7px}
+  .y27-bhead b{font-weight:600;letter-spacing:.02em}
+  .y27-btrack{position:relative;height:11px;border-radius:6px;background:rgba(236,234,228,.065)}
+  .y27-btrack i{position:relative;display:block;height:100%;border-radius:6px;background:#eceae4}
+  .y27-btrack i::after{content:"";position:absolute;right:-5px;top:-4px;width:14px;height:19px;border-radius:50%;background:inherit;filter:blur(2.5px);opacity:.6}
+  .y27-brow.cut .y27-btrack i{background:#c24b43}
+  .y27-brow.keep .y27-btrack i{background:#eceae4}
+  .y27-brow.bet .y27-btrack i{background:#a9a59c}
+  .y27-s-cap{margin:2px 0 0;font-size:11px;color:#6f6c66;letter-spacing:.01em}
+  svg.y27-curve{width:100%;height:auto;display:block;margin:2px 0 0}
+  svg.y27-curve text{font-family:var(--sans)}
+  .y27-s-note{margin:4px 0 0;font-size:11.5px;color:#9d9991;line-height:1.5}
+  .y27-cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .y27-col{min-width:0}
+  .y27-col-h{font-size:11px;font-weight:600;letter-spacing:.14em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .y27-col-h::before{content:"";width:10px;height:2px;border-radius:2px;background:currentColor}
+  .y27-col.cut .y27-col-h{color:#e28078}
+  .y27-col.keep .y27-col-h{color:#eceae4}
+  .y27-col.bet .y27-col-h{color:#a9a59c}
+  .y27-mini{appearance:none;background:none;border:0;padding:0;display:block;width:100%;cursor:zoom-in;margin:0 0 9px;font-family:var(--sans);color:inherit;text-align:center}
+  .y27-mini img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:block;box-shadow:0 8px 18px -10px #000,0 0 0 1px rgba(236,234,228,.16)}
+  .y27-mini span{display:block;font-size:11px;line-height:1.3;margin-top:5px;color:rgba(236,234,228,.9)}
+  .y27-mine-row{display:flex;gap:14px;align-items:center;margin-top:14px;padding-top:15px;border-top:1px solid rgba(236,234,228,.08)}
+  .y27-mine-card{flex:0 0 92px}
+  .y27-mine-card .y27-mini{margin:0}
+  .y27-mine-card .y27-mini img{box-shadow:0 8px 18px -10px #000,0 0 0 1px rgba(194,75,67,.6)}
+  .y27-mine-tag{display:inline-block;font-size:10px;letter-spacing:.1em;color:#e28078;border:1px solid rgba(194,75,67,.55);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .y27-mine-name{font-size:21px;font-weight:700;line-height:1.2}
+  .y27-mine-name small{font-size:11px;font-weight:500;color:#9d9991;margin-left:6px;letter-spacing:.04em}
+  .y27-mine-key{margin-top:6px;font-size:13px;color:rgba(236,234,228,.9);line-height:1.45}
+  .y27-s-el{margin:13px 0 0;font-size:11px;color:#9d9991;letter-spacing:.02em}
+  /* AI 자동 해석 */
+  .y27-ai{margin-top:16px;padding:18px 16px 14px;border:1px solid rgba(236,234,228,.14);border-radius:16px;background:rgba(255,255,255,.03)}
+  .y27-ai-head{font-size:11px;font-weight:600;letter-spacing:.18em;color:#d6b77a;margin-bottom:10px}
+  .y27-ai-body{font-size:15.5px;line-height:1.78;white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;color:#eceae4}
+  .y27-ai-body.loading{color:#9d9991;font-size:13.5px}
+  .y27-advice{margin-top:14px;padding:13px 14px 12px;border:1px solid rgba(214,183,122,.4);border-radius:12px;background:rgba(214,183,122,.08)}
+  .y27-adv-label{font-size:11.5px;font-weight:600;letter-spacing:.06em;color:#e0b25a;margin-bottom:7px}
+  .y27-advice p{margin:0;font-size:15px;line-height:1.6;color:#f3f0e8;font-weight:600}
+  .y27-actions{margin-top:16px;display:grid;gap:9px}
+  .y27-actions .y27-btn.ghost{margin-top:0}
 </style>
 </head>
 <body>
@@ -790,6 +957,7 @@
       <span class="cover-beta">시범 버전</span>
       <div class="cover-note" id="coverNote"><span class="coin-dot" aria-hidden="true"></span><span id="coverNoteText">무료 1회 · 엽전 1개</span></div>
       <p class="cover-disclaimer" id="coverDisclaimer">실제 1:1 상담이 아니야 — 하니타로가 직접 보는 리딩과는 달라</p>
+      <p class="cover-learnt" id="coverLearnt">하니타로의 실제 해석 기준과 노트를 학습시킨 전용 AI</p>
       <div class="cover-cta">
         <button class="cover-start" id="coverStart" type="button">입장하기</button>
         <div class="cover-deck" id="coverDeck">타로 3장 · 화선 1장</div>
@@ -799,7 +967,7 @@
     <footer class="cover-foot">
       <a href="privacy.html">개인정보처리방침</a>
       <a href="terms.html">이용약관</a>
-      <span class="ver" id="coverVer">v69.5.6</span>
+      <span class="ver" id="coverVer">v69.6.0</span>
     </footer>
     <div class="biz-info cover-biz" aria-label="사업자 정보">
       <div class="biz-row"><span>상호 하니타로</span><span>대표자명 이진우</span><span>사업자등록번호 457-99-02149</span></div>
@@ -838,6 +1006,7 @@
       <span id="freeLockText">무료 체험 1회는 여기까지야 · 로그인하면 엽전 2개를 줘서 이어서 상담할 수 있어</span>
       <button type="button" id="freeLockLogin">로그인</button>
     </div>
+    <div class="tail-hint" id="tailFreeHint" hidden>이 판 꼬리질문 · 무료 (남은 3/3회)</div>
   <form class="composer" id="composer" autocomplete="off">
     <textarea id="input" rows="1" placeholder="고민 적어줘" aria-label="고민 입력"></textarea>
     <button class="send" id="sendBtn" type="submit" aria-label="보내기">
@@ -851,7 +1020,7 @@
       <span>하니타로 · AI 타로 상담</span>
       <a href="privacy.html">개인정보처리방침</a>
       <a href="terms.html">이용약관</a>
-      <span class="ver" id="verTag">v69.5.6</span>
+      <span class="ver" id="verTag">v69.6.0</span>
     </div>
     <div class="biz-info foot-biz" aria-label="사업자 정보">
       <div class="biz-row"><span>상호 하니타로</span><span>대표자명 이진우</span><span>사업자등록번호 457-99-02149</span></div>
@@ -867,7 +1036,15 @@
       <button type="button" class="st-opt selected" data-spread="basic" role="radio" aria-checked="true">기본 · 엽전 1개</button>
       <button type="button" class="st-opt" data-spread="mini" role="radio" aria-checked="false">미니 켈틱 · 엽전 2개</button>
       <button type="button" class="st-opt" data-spread="choice" role="radio" aria-checked="false">양자택일 · 엽전 2개</button>
+      <button type="button" class="st-opt" data-spread="y2027" role="radio" aria-checked="false">2027 진단서 · 엽전 4개</button>
     </div>
+  </div>
+</div>
+<div class="sheet-back" id="drawChoiceSheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="dcTitle">
+    <div class="sheet-head"><b id="dcTitle">몇 장으로 뽑을까</b><button type="button" class="sheet-close" id="dcClose" aria-label="닫기">×</button></div>
+    <p class="dc-sub" id="dcSub">새 카드를 뽑는 질문에만 엽전이 차감돼</p>
+    <div class="dc-opts" id="dcOpts" role="radiogroup" aria-label="뽑기 방식 선택"></div>
   </div>
 </div>
 <div class="card-sheet-back" id="cardSheet" hidden>
@@ -877,6 +1054,80 @@
     <div class="card-sheet-body" id="cardSheetBody"></div>
   </div>
 </div>
+
+<!-- v69.6.0: 2027 첫 3개월 진단서 모드 (엽전 4개) — 정리 2 · 유지 2 · 집중 2 · 화선 최대 지뢰 1 = 7장 -->
+<div class="y27-flow" id="y2027Flow" hidden>
+  <div class="y27-wrap">
+    <section class="y27-screen active" id="y27ScrForm">
+      <div class="y27-dhead"><span class="y27-brand">하니타로 · 2027 첫 3개월 진단서</span><button type="button" class="y27-back" id="y27Close">나가기</button></div>
+      <div class="y27-hero">
+        <h2>2027 첫 3개월 진단서</h2>
+        <p class="y27-sub">정리 · 유지 · 집중</p>
+        <p class="y27-tone">좋은 말은 안 한다</p>
+      </div>
+      <div class="y27-field">
+        <label id="y27LblTopic">제일 걸리는 주제</label>
+        <div class="y27-topics" id="y27Topics" role="radiogroup" aria-labelledby="y27LblTopic">
+          <button type="button" class="y27-topic" role="radio" aria-checked="false" data-topic="love">연애 · 재회</button>
+          <button type="button" class="y27-topic" role="radio" aria-checked="false" data-topic="work">일 · 돈</button>
+          <button type="button" class="y27-topic" role="radio" aria-checked="false" data-topic="people">인간관계</button>
+          <button type="button" class="y27-topic on" role="radio" aria-checked="true" data-topic="all">전체</button>
+        </div>
+      </div>
+      <div class="y27-field">
+        <label for="y27Worry">한 줄 고민 <span>선택</span></label>
+        <input id="y27Worry" type="text" maxlength="40" placeholder="연락이 안 오는 사람 / 이직 고민" enterkeyhint="done" autocomplete="off">
+      </div>
+      <p class="y27-note">정리 2장 · 유지 2장 · 집중 2장 · 최대 지뢰(화선) 1장 = 7장 · 엽전 4개</p>
+      <button type="button" class="y27-btn primary" id="y27Start">7장 뽑고 진단서 받기 →</button>
+      <p class="y27-tiny">정신건강·법률·투자·임신 제외 · 결과 보장 아님</p>
+    </section>
+
+    <section class="y27-screen" id="y27ScrDraw">
+      <div class="y27-dhead"><button type="button" class="y27-back" id="y27DrawClose">← 나가기</button><span class="y27-step-count" id="y27StepCount">STEP 1 / 4</span></div>
+      <div class="y27-title-row"><h2 id="y27StepTitle">정리</h2><span class="y27-tag" id="y27StepTag">웨이트 2장</span></div>
+      <p class="y27-prompt" id="y27StepPrompt">앞으로 3개월에 정리할 것 2장</p>
+      <div class="y27-prog">
+        <div class="y27-prow"><span id="y27PStepTxt">이 단계 0 / 2장</span><div class="y27-pbar"><i id="y27PStep"></i></div></div>
+        <div class="y27-prow total"><span id="y27PTotalTxt">전체 0 / 7</span><div class="y27-pbar"><i id="y27PTotal"></i></div></div>
+      </div>
+      <div class="y27-picks" id="y27Picks" aria-live="polite"></div>
+      <div class="y27-tray-wrap">
+        <button type="button" class="y27-edge l" id="y27EdgeL" aria-label="왼쪽 카드">‹</button>
+        <div class="y27-tray" id="y27Tray"></div>
+        <button type="button" class="y27-edge r" id="y27EdgeR" aria-label="오른쪽 카드">›</button>
+      </div>
+      <p class="y27-tray-count" id="y27TrayCount" aria-live="polite">전체 78장 중 1번째</p>
+      <div class="y27-slider-row">
+        <button type="button" class="y27-stepbtn" id="y27SlL" aria-label="이전 카드">‹</button>
+        <input type="range" id="y27Slider" min="0" max="77" step="1" value="38" aria-label="카드 위치">
+        <button type="button" class="y27-stepbtn" id="y27SlR" aria-label="다음 카드">›</button>
+      </div>
+      <div class="y27-tools">
+        <button type="button" class="y27-btn ghost sm" id="y27Undo">↩ 되돌리기</button>
+        <button type="button" class="y27-btn ghost sm" id="y27Shuffle">🔀 다시 섞기</button>
+      </div>
+      <button type="button" class="y27-btn primary" id="y27Auto">이 단계 자동 뽑기</button>
+      <button type="button" class="y27-btn accent" id="y27AutoAll">한 번에 7장 자동 뽑기</button>
+      <button type="button" class="y27-btn accent" id="y27Next" hidden>다음 단계 →</button>
+    </section>
+
+    <section class="y27-screen" id="y27ScrResult">
+      <div class="y27-dhead"><span class="y27-brand" id="y27ResultHead">2027 첫 3개월 진단서</span><button type="button" class="y27-back" id="y27ResultClose">닫기</button></div>
+      <div class="y27-sheet" id="y27Sheet"></div>
+      <div class="y27-ai" id="y27AiBox">
+        <div class="y27-ai-head">AI 해석</div>
+        <div class="y27-ai-body" id="y27AiBody"></div>
+        <div class="y27-advice" id="y27Advice" hidden><div class="y27-adv-label">다음 3개월 · 먼저 해볼 한 줄</div><p id="y27AdviceText"></p></div>
+      </div>
+      <div class="y27-actions">
+        <button type="button" class="y27-btn primary" id="y27PngBtn">진단서 이미지 저장 (PNG)</button>
+        <button type="button" class="y27-btn ghost" id="y27Again">처음부터 다시</button>
+      </div>
+    </section>
+  </div>
+</div>
+
 <div class="modal-back" id="chargeModal" role="dialog" aria-modal="true" aria-labelledby="chargeTitle">
   <div class="charge-modal">
     <button class="charge-x" type="button" id="closeCharge" aria-label="닫기">
@@ -893,7 +1144,7 @@
       <h3 id="chargeTitle">엽전 충전</h3>
       <div class="charge-event">오픈 기념 이벤트</div>
       <div class="charge-balance">현재 잔액 <strong id="modalCoins">0개</strong></div>
-      <p class="charge-caption">카드를 새로 뽑는 질문은 기본 1개 · 미니 켈틱 2개 · 양자택일 2개가 차감돼 (꼬리질문은 1회당 엽전 1개)</p>
+      <p class="charge-caption">새 카드를 뽑는 질문에만 엽전이 차감돼 · 기본 1개 · 미니 켈틱 2개 · 양자택일 2개 · 2027 진단서 4개 (같은 판 꼬리질문은 3회까지 무료)</p>
     </div>
     <div class="charge-plans" role="radiogroup" aria-label="충전 상품">
       <button class="plan" type="button" role="radio" aria-checked="false" data-plan="p1">
@@ -974,7 +1225,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script>
-/* hanitarot-ai ?v=69.5.6 v69.5.6: v69.5.6 신규 가입 엽전 2개 무료 지급 안내 — 서버(Supabase profiles.coin_balance default 2 · handle_new_user coin_balance 2) 확인 후 변경 없음 · 손님 화면 문구만 2개 기준으로 통일: 로그인 모달(login·charge·free·freeNoReading·tail) '처음 로그인하면 엽전 2개를 무료로 줘 · 미니 켈틱·양자택일 1회 체험' · 무료 소진 잠금 배너·커버·입력창 placeholder·에러 문구 '로그인하면 엽전 2개로 이어서 상담' · 로그인 후 미니 켈틱/양자택일 1회 체험 가능 반영 · 비로그인 무료 1회(기본 3+1·GUEST_COINS_INIT=1) 유지 · 리딩 프롬프트·ailog 카운터 가드·주소 0건·terms 조항 무변경 | 이전: v69.5.5 v69.5.5 화면 마감 4종 — ① 배경 수묵 초승달·달무리 워터마크 복원(커버: 중앙 초승달 심볼·왼쪽 아래 초승달+달무리 링·로고 뒤 후광 / 대화방: 우상단·좌하단 초승달) — 저불투명 opacity 0.08~0.12 · pointer-events none · z-index 0(텍스트 z-index 1+)로 글자 가독성 보호 ② 첫 화면 인사말은 박스 밖 일반 텍스트 + '이용 안내' 골드 강조 박스(.welcome-guide-box: rgba(255,255,255,0.035) 다크 배경 + 골드 왼쪽 라인 3px + '이용 안내' 골드 배지) — 선택 모드에 따라 장수·배열 문구 동적 갱신(기본 3+1 / 미니 켈틱 6+2 · 십자 배열 / 양자택일 5+2 · A vs B 비교) · '질문은 정확히 해줘' 굵은 강조 · 차감 문구 골드 강조 · 제외 주제 1줄 ③ .welcome-modes 3버튼 한 줄 가치 설명(기본 3+1 · 핵심 직답 · 1개 / 미니 켈틱 6+2 · 18줄 심화 · 2개 / 양자택일 5+2 · A vs B 비교 · 2개) ④ 카드 뽑기 창 '한 번에 자동 뽑기' 버튼(.d-auto) — 남은 필수 장수만큼 아직 안 뽑힌 카드 랜덤 선택 후 기존 '카드 펼치기'·차감·완료 흐름 그대로 재사용 ⑤ 화선 1 라벨 중복 정리('내면 두려움 · 불안 · 내면·방해 변수' → '내면 두려움 · 불안 · 방해 변수') | 이전: v69.5.4 v69.5.4 비로그인 무료 1회 리딩 자동 저장 + 검수 잔존 3건 — ① 비로그인 리딩 완료 시 localStorage(hani_pending_guest_reading_v1)에 질문·카드·대화 임시 저장 → OAuth 로그인 후 applySession에서 readings.insert 1회·키 즉시 삭제(실패 시 재시도, 4xx/빈 데이터는 삭제, 24시간 지난 건 폐기) · 저장 토스트 1줄 ② 로그인 창 free 문구 3줄 교체("방금 본 리딩은 로그인하면 내 상담 기록에 자동 저장돼") ③ 미니 켈틱 화선 1 라벨 '방해 조언'→'내면·방해 변수' + 긍정·회복 화선(온돌 등) 억지 부정화 금지 ④ [조언] 빈 일반론("일상적인 루틴과 약속을 먼저 지켜")·"서로 지쳐서 바닥" 양비론 검출 ⑤ 양자택일 '유지' 자리에 컵 8·전차·소드 6 같은 이동 카드가 나와도 퇴사·이별 서사 금지("남아 있지만 마음이 떠나거나 지친 상태/이탈 욕구") | 이전: v69.5.3 긴급패치 — ① 카드명 남발 후처리(cardNameOveruseFix697)가 구설·탈 같은 일반 명사까지 "이 카드"로 바꿔 문장을 깨던 것 수정(카드 문맥 표지가 있을 때만 카드명으로 세고, 바꿀 때 뒤 조사도 받침에 맞게 보정) · fixJosaAfterReplace694 받침별 조사 보정 확장(힘겨루기과→힘겨루기와·시기으로→시기로·시기을→시기를·이유을→이유를) · "5장이이랑"→"5장이랑" 오타 교정 ② 과금 문구 3곳(첫 인사말·#chargeModal·terms 제6조) 모드별 차감으로 통일 ③ [조언] 본문 복붙(폴백이 본문 줄을 그대로 옮기던 것)·0줄 누락 차단 · 미니 켈틱·양자택일 "OO 카드가 말하듯"·"OO처럼" 카드명 노출 차단 · 양자택일 16줄 하한(mergeDanglingLines·betterRawPick) ④ choice/index.html 리다이렉트 · #chargeModal 계좌이체 안내문 정리 · #chargeSubmit 중복 클릭 방지 ⑤ 부정형("내가 먼저 연락할 생각은 없어"·"먼저 연락 안 할"·"연락할 마음 없어") 라우팅 오분류 수정 ⑥ 양자택일 A/B 선택지 서사 잠금·"이 카드의" 메타·극단 과장 금지 ⑦ "방어/벽/자존심" 반복 한도·"결과를 만드는 편은" 비문·"두 편 모두" 양비론·"네 일상의 속도" 빈 조언 가드 ⑧ 비연애 주제(금전·직장·사업) 연애 템플릿 유출 차단(core별 안내문·검사) ⑨ 속마음 미니 켈틱 첫 줄 상대 주어 고정 ⑩ 모드 전환 뒤 "더 깊게 봐줘" 새 뽑기 발동 · 같은 주제 꼬리("일부라도 들어올까") 새 뽑기 강제 차단 | 이전: v69.5.2 화선 5번 구설 전 주제 해석 교정 — 구설을 남들 사이 소문·뒷말로만 한정하지 않고 선입견·편견·지레짐작·오해·말이 엇갈리거나 부풀려진 해석·겉모습이나 한 장면만 보고 넘겨짚는 시선·평판/시선 의식 후보로 열어 둠(기본·미니 켈틱·양자택일 전 모드·전 주제) · HWASEON_CUE68['구설'] 확장(오해|선입견|편견|지레짐작|넘겨짚|부풀려|엇갈린 말|시선 의식|잘못된 해석|단정) · 구설 외부 소문 단정 검증기 전 주제 확장 | v69.5.1: 모드 선택 UI 가시성 — 상단 헤더 칩 [기본 · 1개 ▾] 골드 강조·확대(min-height 31px·12.5px·padding 0 11px) + 첫 환영 안내 아래 3모드 선택 버튼(.welcome-modes: 기본 3+1·엽전 1개 / 미니 켈틱 6+2·엽전 2개 / 양자택일 5+2·엽전 2개 · 선택 모드 골드 하이라이트 · selectSpreadMode 공통 로직) + 390px 헤더 간격 조정 | v69.5.0: 양자택일(웨이트 5장+화선 2장·엽전 2개) 모드 추가 — 현재 1장 + A안(A과정·A결과) + B안(B과정·B결과) + 화선 A·B · 2열 비교 UI · 16~20줄 + [조언] 1줄 · 3모드 완성 | 미니 켈틱 본문 18~22줄(18줄 이상) 상향 — ① 5~6줄 ② 5~6줄 ③ 6~7줄 ④ 1줄 + [조언] 1줄 · 검증기·재생성·단위 테스트 18줄 기준 갱신 | v69.4.0: 미니 켈틱(웨이트 6장+화선 2장·엽전 2개) 모드 추가 — 기본(3+1·엽전 1개) 유지 · 모드 토글 · 6+2 드로어 · 교차 연결 리딩 프롬프트(가로 4→1→6 · 세로 3↔5 · 2+1 장애 · 화선1 두려움·불안·방해 조언 / 화선2 결과 밑받침·YES/NO 판정 미사용) · 엽전 2개 차감(spend_coin 2회) · 6+2 카드 결과 UI | v69.3.10: 엽전 충전 모달 심사 중 안내문 교체(카드·간편결제 심사 중 · 계좌이체 가능 + 카카오페이증권 계좌)·열자마자 표시 · 검수 링크(review_token 단독·review-login.html 경유) 방문자 카운터 제외 | v69.3.9: 꼬리 재탕·빈 위로 조언·소드 에이스 결·카드 도상 설명투·양자택일 판정 분리·조언 완전 복사·없는 과거 단정·복합 질문 주체·무게 실리면서 비문 패치 | v69.3.8: 메타 문구 유출 차단·양자택일 비교(새 인연/기존 인연) 라우팅·창작 연도·월/기간 차단·카드명 조사 결합형 정리 보강·긍정·중립 카드 왜곡/단답 과잉 비난 가드·무료 소진 선제 배너/입력 잠금·modePill free 모달 통일·문구 통일 | v69.3.7: 검수 반영 — 재생성 누락 6종 추가+치명 항목 안전 후처리·속마음 화선 NO 예외 기준 통일·8~9줄/[조언] 1줄/일상어 1~2회 허용 통일·모순 조언·주체 반전·조언 1인칭 확장 감지·별일 없음 과장 검사·복합 질문 2축(속마음+연락) 라우팅 | v69.3.6: 첫 화면 환영 안내문 '질문은 정확히 해줘' 한 줄 추가·대상만 있는 모호한 intake 입력(생각하는사람 있어·썸남·전남친) 1회 되묻기(연애운 뭉개짐 차단) | v69.3.5: 여사제 이중성 보정·카드명 2회+ 재생성·없는 차단 날조 차단·한글 기간어 착각 검출·조언-본문 중복 차단·마지막 질문 기다림 전제/막연한 방법 되묻기 차단·커버 AI 안내 1줄 | v69.3.4: 모순 조언 차단·완드 2 결 보정(저울질·망설임)·속마음 라우팅·숙제형 되묻기·조언 1인칭·주체 반전·긍정 카드 보호·다정 1줄 | v69.3.3: 호칭 파싱(상태어 이름 오추출)·NO 여지 희망고문·직구 마무리·8~9줄 분량·[조언] 누락 가드 핫픽스 | v69.3.2: 4장 원문 절단 해제(core·light·shadow·by_topic·override_rule·combos·caution_events 통째 주입) · 행동 주체 고정(소드 6 회피형·소드 8 합리화·현실 외면 — 질문 주체 기준) · 모바일 390px 상단 로그인 겹침 수정(검수 배지 축약·헤더 여백) | v69.3.1: 말귀·특수변수·입체해석·UI 패치 · 컵9/펜타클 여왕/완드 여왕 정리 · waite 22장·화선 11장 특수 메모 격리 · NO 희망고문·과거 기간→미래 기한·T2 가정 모순 가드 · 질문 요지 교정 · 탈=검7형 · 화선 유동 1줄 · 검수 배지·오류 문구·버전 통일 | 이전: v69.3 시스템 프롬프트 다이어트(26,588자 → 약 4천자: 최소 하드 룰·4장 원문·좋은/나쁜 예시) · 과잉 재생성 루프 축소(핵심 실패만 1회 재생성) · T1 첫 줄 판정 앵커 절 단위 판정(재회 높은 편 누락 수정)·가능성 중복 제거·조사 비문 후처리·자기 뒤집기 금지 · 완드 여왕 보호·절대 제거·씨앗 31 제한 · t2 detail 되묻기 중복 수정·사실 서술 연락 질문 오인 수정·첫날밤 가정형 강제·빈 조언 가드 · uni3 기준 동기화(완드 기사·펜타클 2·심판·소드 시종·속마음/금전 주제·노다지) | v69.2: 베이지 원형 배경 제거(커버·대화방 워터마크·후광·베이지 그라디언트 — 390px 폰 폭에서 제목·안내문 가림) + T2 이유·조건·가정 후속 질문 새 뽑기 금지(기존 4장으로 답·1턴 판정 잠금 유지) + 23번 삼거리 제3자 금지 guard + 원인 카드 핵심 반영 cue·"3개월" 기간 첫 줄 명시 cue·검증 + 첫날밤 5장 이분법 override 제거(진짜 뜻+연락 전 가정형) + 옥새 강제 YES override 제거(웨이트 3장이 항상 판정, 화선은 보조) + 보쌈 연락형태 강제 제거·절제 kw 균형 조절로 수정 + 속마음 썸남 되묻기 반복 수정·펜타클 에이스/기사 보호·참회 속마음 조건 해석 차단 + 돈 확인문 "들어가 올지"→"돈이 들어올지" 비문 수정 + 2027년 "올해" 금지·연도 표기 검증 + 검수모드 엽전 차감 문구 숨김 + 로그인 벽 "무료 체험 2회"·본 리딩 없으면 문구 분기 + 소드 에이스·죽음·심판·태양 inline 보강 | v69.1: 화선 불변성 판정 앵커([이번 판 판정 기준] — 웨이트 3장 act·tone만으로 머리말 판정 라벨 고정, 화선 YES/NO로 머리말을 바꾸지 않음) + 긍정·중립 카드 보호(펜타클 여왕·펜타클 2 실속·손해 비틀기 금지) + 보쌈/합가/부싯돌(불꽃의 시작)·소드 5 지난 다툼 날조 금지·상대 속마음 주체 고정 + 검증기 오탐 축소(심드렁 컵 4·첫 줄 먼저 연락해 올 가능성 충돌·7~8줄 길이 완화) + 재시도 폭주 차단(재생성 최대 2회·400/800ms 백오프·429/503 백오프 재시도) + 하니 #78207 금지어 해제(흐름·쪽·같아·결·에너지·자기방어·자존심·기운·내면·호흡·현명·내 살림·지켜보세요·자리라·모양새·채비·가볍게·당분간 — 재생성 금지, 하드 스톱 0 마침표·~더라·AI·기계·자동만 유지) + 연달아 반복 검사(이어지는 두 줄 같은 4음절 토큰·끝맺음) + 사람 상담 리듬 ①②③④(상황 듣고 먼저 뽑기→카드에 보이는 것만→감정 받기→이 사람은 이런 사람이니 이렇게 해 봐) + 오타 교정(상내가→상대가·대화의꼬리→대화의 매듭) + 주제 분류 수정(이직 준비 때문에 돈이 바닥→금전) + waite_rag.json 마법사·펜타클 여왕 균형 정리 | v69.0: 카드 원문 RAG 동적 주입(waite_rag.json 78장 + hwaseon.json 1장 → [이번 판 카드 원문] 매 턴 system 주입·주제별 슬라이스·우선 기준·사건 메모 분리) + 웨이트 3장 메인·화선 보조 1줄(보조덱 라벨 '핵심'→'보조') + 행동력 체크(move 0장이면 연락·재회 높음 금지) + 긍정·중립 카드 보호(결과 move 카드 악역화 금지) + 3개월 기준·영구 단정 금지 + 숫자 속도·수비학 선택 힌트·뽑힌 조합만 combos + 말로 분명히 게이트(소드 에이스 등 단호 카드만) + 지어낸 다정·빈 조언·자가모순 꼬리 차단 + 메이저 2장 이상 무게 + 금지어 개편(결·에너지·자기방어 허용·한 답 한 번, 마침표·자리라·가볍게·같아·AI·기계·자동·내 살림·내 할 일부터 움직이세요·기운·맛보기 추가) | v68.9: T2 복붙 재탕 차단(앞 답 문장 복사 검증·새 일상 장면) + "내 생각→네 생각" 교정·1인칭 오류 검증 + 속마음 판정 세션 잠금(1턴 결 뒤집힘 차단) + 금지어 "쪽" 0건(네게·네가·다른 사람한테·~편이야 정규화+검증) + 상투 비유(눈을 질끈 감다·둥글게 굴리다) 금지·앞 답 이미지 반복 차단 + 상사화=닿지 않는 그리움·못 이룬 여운(앙금 X) 고정·검증 + 컵 7=실속 없는 공상·선택지 과다 / 컵 6=옛날 기억·추억 구분 + 소드 2(회피·연락 안 함)·완드 2(다른 계획·새 방향) 구분 + 족두리+컵 3(·완드 8) 책임 충돌 인과 검증 + "지켜볼 거야?" 기다림 프레임 꼬리 차단 + 다중 질문(속마음·연락·재회) 확인문 누락 수정 + 카드별 설명 한 장당 한 줄 끊어쓰기 + 호칭 추출(진심인지의) 오류 차단 + "바울 안→울타리 안" 오타 교정 | v68.8: 사전질문 디테일 확인 + AI 보조 카드 1장([EXTRA:보조]) + 금지어 공백·조사 정규화(자기 방어·에너지·결·흐름·모양새·무게가 실린·채비·냉기가 가시고·미련둥이) + 상대 사생활·속마음 되묻는 꼬리 차단 + 2턴 반박 근거·배신 NO 공감 1줄+질문 + 다중 질문 누락 차단 + 심판=수동적 고정 + 별 reflect 오탐 수정 + 브릿지 관계 단계·남자/여자 호칭 잠금 + 첫 줄 온도 일치 + 1턴 판정(연락·재회) 세션 잠금 + 가짜 인용 방어 조건 축소(왜?엔 헛방어 금지·오해 탓 넘기기 금지) + 카드 이름 0~1 턴 전체 통일(명시 카드별 요청만 예외) + 키워드 칩 제거([조언]만) | 시범판: 비로그인 무료 엽전 2개 기본(질문 1회당 엽전 1개 차감 = 무료 2회) · 커버/상단 라벨 '무료 2회 · 엽전 2개' | v68.7: urgent 추가 — "나 갖고 노는 건지" 의존명사 이름 차단("건지는·건지가" 0) + "상남자" 호칭 깨짐 복구·검출 + 44 칼부림·49 합가 신뢰 붕괴 NO [조언] 재접촉 유도 차단 + 카드 뽑기 전 되묻기 줄표(—) 제거 + 2턴 장면 턴 카드 뜻 검증 강화 | live v68.6 QA(12-28) 반영 — "2027년 내 운"을 사람 "운"·안부로 오분류 제거(연도·운세 명사 이름 차단, 총운 코어·연도 보존·12 머슴 결 검증) + 안내문 전남친이랑/분류어 제거/잘림 가드 + 속마음 확답 요구·여지 남겨둬 행동지시 차단·재회 후속 "하루만 더 참아봐" 숙제 차단 + 자객 망설임 순화 금지·펜타클 6 나눔·균형 고정·재회 부정 본문 반반 hedge 차단 + 이미 답한 궁금증·조언 박스 이중 마무리 차단 + 입력에 없는 투자·큰 욕심 지어내기 차단 + 원인→상황→결과 인과 한 호흡 앵커 + 채팅 배경 크림 원형 가독성 보정 | uni3 12-28 동일결함 점검분 — 화선 50장 화이트리스트 가드(로드·뽑기·출력·키워드) + 키워드 내부 심리태그(인정욕구·통제구조 등) 노출 차단 + 완드 6 티내기 고정 제거(좋아도 안 좋아도 다른 사람들이 있는 자리) + 여사제 문서·계약 고정 제거 + 완드 7 자기 자리 지키며 버티는 결 + 속마음 밀정(행동 단정 금지)·구설(선입견·편견)·사주단자(조건 저울질) + 연서·씨앗 주체 고정 | v68.6: 내 속마음 주체 고정(명시적 내 속마음·좋아/외로움 질문은 상대 단어가 있어도 self, 되묻기 답이 주체 덮지 않음, self인데 새인연·관계성별 되묻기 차단, 첫 줄 네 마음 판정·상대 주어·상대 행동 조언 검사) + 같은 주제 꼬리 새 뽑기 강제 차단(연락하면 재회 가능성=재회 꼬리, 앞 주제 단어 있으면 기존 판) + 속마음 조언 행동지시 차단(몰아붙이지·가볍게 반응·지켜봐) + 마무리 순서(키워드·조언 뒤 궁금증이 마지막) + 하루종일 문장·지켜봐/가볍게 본문+조언 합산 반복 차단 + 재회 반반 근거·주체·내담자 행동 결론 전가 검사 + 전남친랑 조사 교정 + 합가 결 반영·간극 검사 + 그 애 호칭 제거 + 신문고 알리는 행동 자체 YES(주체 고정 해제) | v68.5: 3인칭(other) 안부·근황 주체 고정("신리아 잘살아?"·"OO 근황"·"OO 요즘 어때"→other, 본문·마무리·[조언]에서 네/네가/너/넌/너의/내가 주어 금지·강제 재생성) + 웨이트 3장이 줄기·화선 1장은 "조언이거나 결과카드 밑받침"(5번 구설이 리딩을 삼키는 화선 쏠림 차단) + 원소 흐름(완드=불: 막혔다 끝내도 결과에 완드면 불씨 남음) 연속 읽기·짜집기 금지 + 교과서·번역체(스스로 앞장서서·국면이 찾아왔·네 기준을 먼저 세워) 차단 + "호흡" 본문·[조언] 전면 금지 + C-1 확인형 질문("…궁금한 거지?"·"…맞아?"·"…볼까?")도 clarify66 추적(답이 원 질문 덮지 않음) + C-2 "그냥" 등 부사 이름 오추출 차단 + M-1 자객 "맞게 대비" 마무리·[조언] 강제·조언-본문 모순 재생성 강화 + M-2 확인문 "아는 사이" 라벨 날조 차단 + M-4 주휴수당 "신고하면 받을 수 있어" 무조건 단정 차단·15시간·개근 요건 안내 + "신리아 잘살아" 확인문 "신리아가 잘 사는지로" 문법 교정 | v68.4: 화선 1번 옥새 절대 YES 판정 가중·반영 검증(단절형 NO 없이 "반반·거의 없다·희박" 차단·키워드 반반 차단·옥새 뜻 반영) + 인테이크 관계 중복 질문 차단(관계 이미 나오면 성별만 묻기·전남친처럼 둘 다 나오면 바로 뽑기) + 2턴 과거 장면 재구성 1턴 표현 복붙 차단 + cleanAIText "타이거나" 오타 교정·"내가 먼저→네가 먼저" 1인칭 복사 치환 | v68.3: 로고-하니타로 간격 2→12px — 달 로고(116px) 아래 숨 쉴 여백만 조정 · 로고·타이틀·문구·CTA·로그인·footer·로직 무변경 | v68.2: 커버 브랜드 락업 비례 조정 — 달 로고 84→116px(후광 210→290px 비례·은은한 그대로) · "하니타로" 30→27px · 자간 .26em→.13em · 로고-타이틀 간격 14→2px로 붙여 한 덩어리 브랜드 마크 · 문구·CTA·로그인·footer·로직 무변경 · 왼쪽 아래 달무리 배경(.cover-bg: 대화방과 같은 수묵 초승달 자국 + 은은한 달무리 고리, pointer-events none) | v68.1: 커버 문구 정리 — CTA "무료로 시작하기"→"입장하기"(로그인·사용완료·검수 상태 모두 입장하기) · 태그라인 줄(웨이트 3장 · 화선 1장 / 돌려 말하지 않고 바로 짚어줘) 완전 제거 · CTA 아래 11px muted "타로 3장 · 화선 1장" · 비로그인 안내 pill "비로그인 무료 1회 · 엽전 1개 기본 제공"→"첫 질문 무료" · 금액 문구 0 유지 · OAuth 우회·검수 배지·로그인 모달·채팅 로직 무변경 | v68: 다크 미니멀 커버(랜딩) 화면 신설 — 채팅 앞 첫 화면(로고·하니타로·AI 타로 상담·시범 버전 배지·태그라인·비로그인 무료 1회/엽전 1개 기본 제공 안내·무료로 시작하기 CTA·로그인·footer) + OAuth 콜백(해시/쿼리 access_token·code) 자동 채팅 진입 + ?env=review 커버 유지·검수 배지 + 새 상담은 채팅 안 유지 + 상태별 커버 문구(비로그인 무료 1회·사용 완료·로그인 엽전 잔액) + 엽전 가격 금액 문구 제거(충전 모달 "엽전 1개가 차감돼", 가격 미확정으로 금액 비노출·커버에도 금액 없음) | v67: IMG_2017 근본 수정 — 되묻기 답("아무사이아닌데 잠은잤어")이 정규식 밖이면 state.question이 답으로 덮여 hasReadableWorry=false → 확인 문구만 띄우고 3+1 드로어가 안 열리던 것(되묻기 답은 관계·성별 단어가 없어도 원래 질문에 합쳐 보존·clarifyAnswered67) + 확인 문구("그럼 … 바로 뽑아 볼게")는 [DRAW] 없어도 즉시 드로어 + 되묻기 두 번 연속 금지(clarifyAsked67 하드 캡) + "뽑아·뽑아줘·응·응 뽑아" 대기 중·확인 문구 직후 즉시 뽑기(pendingDraw67·isDrawConsent67·findPendingQuestion67) + 관계·성별 정규식 보강(썸 타는·그남·그녀·남자/여자 이름 오인 제거 → "썸 타는 남자 속마음" 되묻기 루프 수정) + 주체 정정 턴("내 속마음이라고") 원래 주제 살려 주체만 교체 + 27 신문고 체면 오독 차단(일 생기면 말로 꺼내 호소·신고·요구하는 행동 카드) + "그 사람이 먼저 연락해올까" 마무리 질문 방향 뒤집힘("네가 먼저 안부 건네볼까") 차단 + 봉선화·신문고 화선 결 검사 + 마무리 3겹 반복·다정 줄 훈계("기준을 세워두면 좋겠어")·"기준부터 세워" 추상 조언·코칭 질문("~보게 될까?") 차단 + bare "연애운알려줘"·"연락운"은 상태 없으면 짧게 한 줄 되묻기(원문 따옴표 되읊기 제거) + buildBundle4Message 맨 위 4줄 체크리스트 + adviceConsistencyFails 과거 서술·비교문("거리를 두며 닫아버렸어"·"손절하기보다") _dist64 오탐 수정 | v66: 본문↔[조언] 방향 일치(열린·화해 본문 vs "선 긋고·거리를 지켜·차단" [조언] 차단, 닫힌 본문 vs "먼저 손 내밀어·연락해" [조언] 차단) + 손절 질문 첫 줄 직답(유지/거리 두기/손절) + 단절형 NO 4종(사약·칼부림·문전박대·부러진 비녀) 본문·[조언] "한 번만 지켜봐·신호를 보낼 때까지·먼저 움직일 때까지·기다려봐" 차단(37 자객은 "맞게 대비" 유지·제외) + 금전 어색 은유("들어오는 지갑을 닫"→"새는 지갑을 닫") + [조언] ~라 명령조 제거(막아라→막아·끊어라→끊어·내려놓아라→내려놔·해라→해) + 역질문("~할 것 같아?·손에 쥐어야 할 것 같아?·건네올 것 같아?") 차단→~볼까 + 금전·직장 세계 보정(완성·마일스톤·새 국면, 관계 폐쇄성 고정 금지) + X의 속마음 이름 끝 '의' 제거("싢리아의가·싢리아의의" 교정) + 속마음 질문에 관계·성별 없으면 4장 뽑기 전 한 줄 확인(무슨 사이·남자/여자) | v65: 시그니처 톤(본문 전체 직설 팩폭·현실 장면 + 맨 마지막 딱 1줄 담백한 다정 → 부담 없는 다음 질문 1줄 → [키워드]·[조언]) + 카드 이름 0~1번만(꼭 짚을 핵심만, 나머지는 이름 없이 장면으로 — 카드명+처럼 1번까지·이름 남발/3장 이상 나열 차단, 0번 허용) + 스토리텔링·본 리딩 출력·마무리 리듬·숨 고르기 중복 블록 하나로 통합 + 고용노동부(1350)·노무사 확인 안내는 수당·주휴수당·퇴직금·체불·임금·부당해고·근로기준법·계약서·위약금 같은 법적 쟁점 직접 언급 때만(상사 스트레스·이직 일반 질문엔 금지, 동업·투자·계약은 변호사·세무사, 의료 언급 금지 유지) + 존재론적 위기(왜 사는걸까·왜 사냐고)는 차가운 뽑기 안내 루프 대신 Gemini가 따뜻하게 답하고 109 선택지, 실질 메시지는 모두 Gemini로(빈 입력·기호만 짧게 안내, 같은 캔드 문구 반복 루프 제거) | v64: 사실고수(반박 때 실제 카드·실제 앞말 확인, 없는 카드 맞장구·거짓 사과·하지 않은 말 인정 금지) + 질문 방향 고정(내가 먼저 연락하면 받아줄까 ≠ 먼저 연락 올까) + 썸 과거 표현 차단(다시 예전처럼·예전 관계·돌아갈 수) + 속마음 본문 행동 명령 제거·숙제/무거운 질문 차단 + 브리지 결론 유예([DRAW] 전 판정 선행 금지) + 모든 4장 본 리딩 마무리 리듬(담백한 현실 완충 1줄 → 부담 없는 다음 질문 1줄) + 컵 10 노트 정렬(삶에 자리 잡은 관계·소속감·생활과 미래의 완성도, 그림자 괴리·미래 아쉬움·소속감 상실, 사람 그리움≠함께 누리려던 삶 그리움·과거 행복≠재회 의사) + 재회 가능성 표현(확정 단정 금지) + 새 인연 상대 성향·특징 자리 + 신문고·투호 주체 고정·내면 태그/조언 ~라 정리 | v63: 억지 재뽑기 제지(isRedrawInsist·REDRAW_NUDGE·드로어/버튼 차단, 기존 판 핵심 카드+화선 근거 설명) + 매달림 훈계 차단(안 될 걸 알면서도·네 자리를 지켜야 해·숙제형 마지막 질문 검사, 달래기 1줄→다음 궁금증 1줄) + 첫날밤 조건부(악마 단독 또는 악마·완드에이스·세계·여황제·전차 중 둘 이상일 때만 몸의 끌림, 아니면 새로 시작·설렘·긴장) + 입력창 placeholder/입력 글씨 고대비 강화 | v62: 키워드 칩 + 조언 박스 — 4장 본 리딩(새 뽑기 포함) 맨 끝 [키워드] 태그 3~4개·[조언] 현실 행동 1~2줄 블록을 본문 말풍선에서 떼어 별도 다크 미니멀 UI로 렌더(splitReadingExtras·readingExtrasFails·buildReadingExtras·addReadingExtras, 누락 시 카드/본문 폴백, 후속·반박 턴에는 표시·출력 금지) + 법령·의료 가드(법·제도는 아는 사실만 정확히 + 실제 적용 여부는 고용노동부(1350)·전문가 확인 한 줄, 지어낸 조항·예외 단정(5인 미만 주휴수당 면제 등) 재생성 / 의료는 병명·진단·약·치료·임신 언급 자체 금지, 기존 건강·임신 차단 유지) | v61: 질문 먼저 파악(주체·대상·묻는 것 + 오타·줄임말 정리 → state.parsedQuestion → buildBundle4Message "질문 파악/정리된 질문" 주입, turnDirective 맨 앞 [1단계: 질문 먼저 파악]), 속마음(상대) 4장 한 주체 고정(웨이트 3장=그 사람 속내 흐름 + 화선 1장=그 속내의 핵심 색깔, 질문자 훈계·주어 뒤집힘 금지), 화선 hw32 아지랑이 등 otherMind 재료로 질문자 프레임(내 바람·평범한 친절·내 짐작) 차단 + hwaseonLine otherMind 필터, subjectLockFails 본문 전체 스캔(대상 뒤집힘 강제 재생성), cardSimileFails 카드명+처럼 2회 이상 차단·걸린 줄 인용, 호칭 일관성(이름 부른 경우) | v60: 항의·설명·카드 지적 턴 최우선(새 주제 전환·새 드로어 차단, 지금 스프레드로 답하고 새로 뽑자고 하지 않음·추가 차감 없음), 관계 단계 감지(썸·짝사랑·연인·재회·이별·불명 → 프롬프트 지시+검증: 썸에서 그때의 기억·예전의·다시 돌아·삶의 울타리·함께 살·다시 시작 금지, 합가를 동거·결혼으로 직역 금지), 상대 속마음 첫 문장 주어 상대 고정("네 마음속엔" 금지), 무거운 카드(소드 10·탑·죽음·소드 3·소드 9·사약·부러진 비녀) 현재·결과·화선 정면 짚기 + 웨이트 3장 중 2장 이상 본문 반영 검증, 현명 계열 금지어(cleanAIText·프롬프트), 겹말(누적이 쌓여·피곤한 누적 → 피로가 쌓여·피곤함이 쌓여), 비연애 주제(금전·직장·총운) 현실적인 숨 고르기 한 줄 허용 | v59.1: 소드 왕·펜타클 왕 과장 고정 제거 — 중립 성향만 두고 주변 카드에 따라 결이 달라지게 읽음 | v59: 스토리텔링·과거장면·감정3분리 — 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 지금 상대 성향·속마음(의식/무의식) → 앞으로의 움직임 + 화선 핵심 → 현실적인 숨 고르기 1줄 → 자연스러운 다음 질문 1줄(속마음·self는 전부 본인 패턴·마음·움직임으로, "그 사람" 금지), 키워드·표제어 직역 금지(역할 분담·중개 경로·결·층위 → 실제 행동과 장면; 펜타클 3 나쁜 예/좋은 예), 재회·연락·속마음 감정 3분리(나 그리움 / 지나간 관계·익숙함 아쉬움 / 다시 맞춰 갈 의사·행동; 컵 10·컵 6·연인·미련), 코트 카드 성향 우선, 세계·고삐 하니 실전 노트 기준 고정(v59.1: 소드 왕·펜타클 왕 고정 제외 — 주변 카드 따라 읽기)(자객 "맞게 대비"·v58 숨 고르기 톤 유지), 길이 9~12줄(속마음 7~9줄) | v58: 모순슬롯·카드별설명·강한NO수정 — 본문 "네가 먼저 손 내밀지 않으면" + 마무리 "기다려/먼저 움직이지 마" 모순 검출 확장·원인 소스 중화(카드 자료·조건 슬롯·심리 기제 기본값), 반박·모순 지적 턴 최종 행동 결론 1줄 + 카드별 설명 요청 턴 카드별 풀이 허용(거부 차단), NO 카드 기다림·신호 관찰 마무리 차단 + hw37 자객 "맞게 대비" 고정(기다림·선수치기 둘 다 금지), 연애 직역어(중개 경로·역할 분담)·other 대상 "내 조건" 1인칭 검사, 어려운 판정 뒤 현실적인 한 줄 숨 고르기 + 자연스러운 다음 질문(강제 꼬리 주입 없음), 카드 이름 자연스러운 조사·"~를 ○○하듯" 검사, 길이 8~11줄(속마음 7~9줄) | v57: 검수 버그 5건 수정 — 반박·모순 지적 턴 최우선(isPushbackText 확장·[DRAW]/새 카드 차단·질문 프레이밍 보존·모순 1~2줄 풀이), 시기(언제?) 재뽑기 프레이밍 + 판정 반전 1줄 브리지, "선을 정해 둬/선을 지켜"·"속마음은 이어서 볼 수 있어" 상투 반복 검사(강제 문장 주입 없음), 한 리딩 안 행동 모순 검사, "3장랑"→"3장이랑" 교정·절대 금지·hw41 참회 주체 명확화·입력창 placeholder 고대비(iOS -webkit-text-fill-color 포함) | v56: 구조 전면 개편 — 하드코딩 꼬리 풀 주입·치환(cleanAIText v53.28 _tailPools·v53.31 _poolA·v55 마무리 중복 필터) 전면 제거, 대상 판별(self/other/general) 1급 도입(나의 속마음·내 마음·내가 왜=self, 상대/그 사람=other) + 매 호출 시스템 지시에 대상·반박 상태 주입 + 반박·정정·항의 턴 꼬리 질문·훅 금지(프롬프트+검사), 새 카드 뽑기·다시 뽑기는 언제나 웨이트 3장+화선 1장(3+1) 통일 + 4장 합성 리딩 프롬프트(약식 extra 경로 제거), 평서문→물음표 자동 보정 제거(질문형 어미만 ?), 사용자 말풍선 #333a44 + v55 유지분: 카드 조합 합성·8~10줄(속마음 7~8줄)·~처럼 3회 차단·문중 마침표 제거·무료 체험 CTA·새 카드 뽑기 버튼·카드 이름 1~2회 앵커·결과 카드 중심 판정·내부 심리 태그 차단·앞 판정 고정·기한 지어내기 차단·금지어·흐름/느낌/에너지 허용·자해 109 하드 스톱·제외 주제(임신·건강·주식·코인)·엽전/로그인/검수 라우팅 */
+/* hanitarot-ai ?v=69.6.0 v69.6.0: v69.6.0 2027 첫 3개월 진단서 모드(엽전 4개·정리2·유지2·집중2·화선 지뢰1 = 7장) 통합 + AI 자동 해석(18~24줄·[조언] 1줄·% 0·금지어 0) + 수묵 3축·1~3월 선·PNG 1080×1920(고민 텍스트 제외) · 같은 판 꼬리질문 무료(판당 최대 3회) + 뽑기 전 최종 선택 시트(원래 카드로 설명 무료 / 기본 1 · 미니 켈틱 2 · 양자택일 2 · 2027 진단서 4) + 입력창 위 안내(꼬리질문 · 무료 N/3회) · 브랜드 문구(커버·첫 대화방) '하니타로의 실제 해석 기준과 노트를 학습시킨 전용 AI' · 문구 통일(새 카드를 뽑는 질문에만 엽전 차감 · 같은 판 꼬리질문 3회까지 무료) · ailog 모드 y2027 구분 | 이전: v69.5.6: v69.5.6 신규 가입 엽전 2개 무료 지급 안내 — 서버(Supabase profiles.coin_balance default 2 · handle_new_user coin_balance 2) 확인 후 변경 없음 · 손님 화면 문구만 2개 기준으로 통일: 로그인 모달(login·charge·free·freeNoReading·tail) '처음 로그인하면 엽전 2개를 무료로 줘 · 미니 켈틱·양자택일 1회 체험' · 무료 소진 잠금 배너·커버·입력창 placeholder·에러 문구 '로그인하면 엽전 2개로 이어서 상담' · 로그인 후 미니 켈틱/양자택일 1회 체험 가능 반영 · 비로그인 무료 1회(기본 3+1·GUEST_COINS_INIT=1) 유지 · 리딩 프롬프트·ailog 카운터 가드·주소 0건·terms 조항 무변경 | 이전: v69.5.5 v69.5.5 화면 마감 4종 — ① 배경 수묵 초승달·달무리 워터마크 복원(커버: 중앙 초승달 심볼·왼쪽 아래 초승달+달무리 링·로고 뒤 후광 / 대화방: 우상단·좌하단 초승달) — 저불투명 opacity 0.08~0.12 · pointer-events none · z-index 0(텍스트 z-index 1+)로 글자 가독성 보호 ② 첫 화면 인사말은 박스 밖 일반 텍스트 + '이용 안내' 골드 강조 박스(.welcome-guide-box: rgba(255,255,255,0.035) 다크 배경 + 골드 왼쪽 라인 3px + '이용 안내' 골드 배지) — 선택 모드에 따라 장수·배열 문구 동적 갱신(기본 3+1 / 미니 켈틱 6+2 · 십자 배열 / 양자택일 5+2 · A vs B 비교) · '질문은 정확히 해줘' 굵은 강조 · 차감 문구 골드 강조 · 제외 주제 1줄 ③ .welcome-modes 3버튼 한 줄 가치 설명(기본 3+1 · 핵심 직답 · 1개 / 미니 켈틱 6+2 · 18줄 심화 · 2개 / 양자택일 5+2 · A vs B 비교 · 2개) ④ 카드 뽑기 창 '한 번에 자동 뽑기' 버튼(.d-auto) — 남은 필수 장수만큼 아직 안 뽑힌 카드 랜덤 선택 후 기존 '카드 펼치기'·차감·완료 흐름 그대로 재사용 ⑤ 화선 1 라벨 중복 정리('내면 두려움 · 불안 · 내면·방해 변수' → '내면 두려움 · 불안 · 방해 변수') | 이전: v69.5.4 v69.5.4 비로그인 무료 1회 리딩 자동 저장 + 검수 잔존 3건 — ① 비로그인 리딩 완료 시 localStorage(hani_pending_guest_reading_v1)에 질문·카드·대화 임시 저장 → OAuth 로그인 후 applySession에서 readings.insert 1회·키 즉시 삭제(실패 시 재시도, 4xx/빈 데이터는 삭제, 24시간 지난 건 폐기) · 저장 토스트 1줄 ② 로그인 창 free 문구 3줄 교체("방금 본 리딩은 로그인하면 내 상담 기록에 자동 저장돼") ③ 미니 켈틱 화선 1 라벨 '방해 조언'→'내면·방해 변수' + 긍정·회복 화선(온돌 등) 억지 부정화 금지 ④ [조언] 빈 일반론("일상적인 루틴과 약속을 먼저 지켜")·"서로 지쳐서 바닥" 양비론 검출 ⑤ 양자택일 '유지' 자리에 컵 8·전차·소드 6 같은 이동 카드가 나와도 퇴사·이별 서사 금지("남아 있지만 마음이 떠나거나 지친 상태/이탈 욕구") | 이전: v69.5.3 긴급패치 — ① 카드명 남발 후처리(cardNameOveruseFix697)가 구설·탈 같은 일반 명사까지 "이 카드"로 바꿔 문장을 깨던 것 수정(카드 문맥 표지가 있을 때만 카드명으로 세고, 바꿀 때 뒤 조사도 받침에 맞게 보정) · fixJosaAfterReplace694 받침별 조사 보정 확장(힘겨루기과→힘겨루기와·시기으로→시기로·시기을→시기를·이유을→이유를) · "5장이이랑"→"5장이랑" 오타 교정 ② 과금 문구 3곳(첫 인사말·#chargeModal·terms 제6조) 모드별 차감으로 통일 ③ [조언] 본문 복붙(폴백이 본문 줄을 그대로 옮기던 것)·0줄 누락 차단 · 미니 켈틱·양자택일 "OO 카드가 말하듯"·"OO처럼" 카드명 노출 차단 · 양자택일 16줄 하한(mergeDanglingLines·betterRawPick) ④ choice/index.html 리다이렉트 · #chargeModal 계좌이체 안내문 정리 · #chargeSubmit 중복 클릭 방지 ⑤ 부정형("내가 먼저 연락할 생각은 없어"·"먼저 연락 안 할"·"연락할 마음 없어") 라우팅 오분류 수정 ⑥ 양자택일 A/B 선택지 서사 잠금·"이 카드의" 메타·극단 과장 금지 ⑦ "방어/벽/자존심" 반복 한도·"결과를 만드는 편은" 비문·"두 편 모두" 양비론·"네 일상의 속도" 빈 조언 가드 ⑧ 비연애 주제(금전·직장·사업) 연애 템플릿 유출 차단(core별 안내문·검사) ⑨ 속마음 미니 켈틱 첫 줄 상대 주어 고정 ⑩ 모드 전환 뒤 "더 깊게 봐줘" 새 뽑기 발동 · 같은 주제 꼬리("일부라도 들어올까") 새 뽑기 강제 차단 | 이전: v69.5.2 화선 5번 구설 전 주제 해석 교정 — 구설을 남들 사이 소문·뒷말로만 한정하지 않고 선입견·편견·지레짐작·오해·말이 엇갈리거나 부풀려진 해석·겉모습이나 한 장면만 보고 넘겨짚는 시선·평판/시선 의식 후보로 열어 둠(기본·미니 켈틱·양자택일 전 모드·전 주제) · HWASEON_CUE68['구설'] 확장(오해|선입견|편견|지레짐작|넘겨짚|부풀려|엇갈린 말|시선 의식|잘못된 해석|단정) · 구설 외부 소문 단정 검증기 전 주제 확장 | v69.5.1: 모드 선택 UI 가시성 — 상단 헤더 칩 [기본 · 1개 ▾] 골드 강조·확대(min-height 31px·12.5px·padding 0 11px) + 첫 환영 안내 아래 3모드 선택 버튼(.welcome-modes: 기본 3+1·엽전 1개 / 미니 켈틱 6+2·엽전 2개 / 양자택일 5+2·엽전 2개 · 선택 모드 골드 하이라이트 · selectSpreadMode 공통 로직) + 390px 헤더 간격 조정 | v69.5.0: 양자택일(웨이트 5장+화선 2장·엽전 2개) 모드 추가 — 현재 1장 + A안(A과정·A결과) + B안(B과정·B결과) + 화선 A·B · 2열 비교 UI · 16~20줄 + [조언] 1줄 · 3모드 완성 | 미니 켈틱 본문 18~22줄(18줄 이상) 상향 — ① 5~6줄 ② 5~6줄 ③ 6~7줄 ④ 1줄 + [조언] 1줄 · 검증기·재생성·단위 테스트 18줄 기준 갱신 | v69.4.0: 미니 켈틱(웨이트 6장+화선 2장·엽전 2개) 모드 추가 — 기본(3+1·엽전 1개) 유지 · 모드 토글 · 6+2 드로어 · 교차 연결 리딩 프롬프트(가로 4→1→6 · 세로 3↔5 · 2+1 장애 · 화선1 두려움·불안·방해 조언 / 화선2 결과 밑받침·YES/NO 판정 미사용) · 엽전 2개 차감(spend_coin 2회) · 6+2 카드 결과 UI | v69.3.10: 엽전 충전 모달 심사 중 안내문 교체(카드·간편결제 심사 중 · 계좌이체 가능 + 카카오페이증권 계좌)·열자마자 표시 · 검수 링크(review_token 단독·review-login.html 경유) 방문자 카운터 제외 | v69.3.9: 꼬리 재탕·빈 위로 조언·소드 에이스 결·카드 도상 설명투·양자택일 판정 분리·조언 완전 복사·없는 과거 단정·복합 질문 주체·무게 실리면서 비문 패치 | v69.3.8: 메타 문구 유출 차단·양자택일 비교(새 인연/기존 인연) 라우팅·창작 연도·월/기간 차단·카드명 조사 결합형 정리 보강·긍정·중립 카드 왜곡/단답 과잉 비난 가드·무료 소진 선제 배너/입력 잠금·modePill free 모달 통일·문구 통일 | v69.3.7: 검수 반영 — 재생성 누락 6종 추가+치명 항목 안전 후처리·속마음 화선 NO 예외 기준 통일·8~9줄/[조언] 1줄/일상어 1~2회 허용 통일·모순 조언·주체 반전·조언 1인칭 확장 감지·별일 없음 과장 검사·복합 질문 2축(속마음+연락) 라우팅 | v69.3.6: 첫 화면 환영 안내문 '질문은 정확히 해줘' 한 줄 추가·대상만 있는 모호한 intake 입력(생각하는사람 있어·썸남·전남친) 1회 되묻기(연애운 뭉개짐 차단) | v69.3.5: 여사제 이중성 보정·카드명 2회+ 재생성·없는 차단 날조 차단·한글 기간어 착각 검출·조언-본문 중복 차단·마지막 질문 기다림 전제/막연한 방법 되묻기 차단·커버 AI 안내 1줄 | v69.3.4: 모순 조언 차단·완드 2 결 보정(저울질·망설임)·속마음 라우팅·숙제형 되묻기·조언 1인칭·주체 반전·긍정 카드 보호·다정 1줄 | v69.3.3: 호칭 파싱(상태어 이름 오추출)·NO 여지 희망고문·직구 마무리·8~9줄 분량·[조언] 누락 가드 핫픽스 | v69.3.2: 4장 원문 절단 해제(core·light·shadow·by_topic·override_rule·combos·caution_events 통째 주입) · 행동 주체 고정(소드 6 회피형·소드 8 합리화·현실 외면 — 질문 주체 기준) · 모바일 390px 상단 로그인 겹침 수정(검수 배지 축약·헤더 여백) | v69.3.1: 말귀·특수변수·입체해석·UI 패치 · 컵9/펜타클 여왕/완드 여왕 정리 · waite 22장·화선 11장 특수 메모 격리 · NO 희망고문·과거 기간→미래 기한·T2 가정 모순 가드 · 질문 요지 교정 · 탈=검7형 · 화선 유동 1줄 · 검수 배지·오류 문구·버전 통일 | 이전: v69.3 시스템 프롬프트 다이어트(26,588자 → 약 4천자: 최소 하드 룰·4장 원문·좋은/나쁜 예시) · 과잉 재생성 루프 축소(핵심 실패만 1회 재생성) · T1 첫 줄 판정 앵커 절 단위 판정(재회 높은 편 누락 수정)·가능성 중복 제거·조사 비문 후처리·자기 뒤집기 금지 · 완드 여왕 보호·절대 제거·씨앗 31 제한 · t2 detail 되묻기 중복 수정·사실 서술 연락 질문 오인 수정·첫날밤 가정형 강제·빈 조언 가드 · uni3 기준 동기화(완드 기사·펜타클 2·심판·소드 시종·속마음/금전 주제·노다지) | v69.2: 베이지 원형 배경 제거(커버·대화방 워터마크·후광·베이지 그라디언트 — 390px 폰 폭에서 제목·안내문 가림) + T2 이유·조건·가정 후속 질문 새 뽑기 금지(기존 4장으로 답·1턴 판정 잠금 유지) + 23번 삼거리 제3자 금지 guard + 원인 카드 핵심 반영 cue·"3개월" 기간 첫 줄 명시 cue·검증 + 첫날밤 5장 이분법 override 제거(진짜 뜻+연락 전 가정형) + 옥새 강제 YES override 제거(웨이트 3장이 항상 판정, 화선은 보조) + 보쌈 연락형태 강제 제거·절제 kw 균형 조절로 수정 + 속마음 썸남 되묻기 반복 수정·펜타클 에이스/기사 보호·참회 속마음 조건 해석 차단 + 돈 확인문 "들어가 올지"→"돈이 들어올지" 비문 수정 + 2027년 "올해" 금지·연도 표기 검증 + 검수모드 엽전 차감 문구 숨김 + 로그인 벽 "무료 체험 2회"·본 리딩 없으면 문구 분기 + 소드 에이스·죽음·심판·태양 inline 보강 | v69.1: 화선 불변성 판정 앵커([이번 판 판정 기준] — 웨이트 3장 act·tone만으로 머리말 판정 라벨 고정, 화선 YES/NO로 머리말을 바꾸지 않음) + 긍정·중립 카드 보호(펜타클 여왕·펜타클 2 실속·손해 비틀기 금지) + 보쌈/합가/부싯돌(불꽃의 시작)·소드 5 지난 다툼 날조 금지·상대 속마음 주체 고정 + 검증기 오탐 축소(심드렁 컵 4·첫 줄 먼저 연락해 올 가능성 충돌·7~8줄 길이 완화) + 재시도 폭주 차단(재생성 최대 2회·400/800ms 백오프·429/503 백오프 재시도) + 하니 #78207 금지어 해제(흐름·쪽·같아·결·에너지·자기방어·자존심·기운·내면·호흡·현명·내 살림·지켜보세요·자리라·모양새·채비·가볍게·당분간 — 재생성 금지, 하드 스톱 0 마침표·~더라·AI·기계·자동만 유지) + 연달아 반복 검사(이어지는 두 줄 같은 4음절 토큰·끝맺음) + 사람 상담 리듬 ①②③④(상황 듣고 먼저 뽑기→카드에 보이는 것만→감정 받기→이 사람은 이런 사람이니 이렇게 해 봐) + 오타 교정(상내가→상대가·대화의꼬리→대화의 매듭) + 주제 분류 수정(이직 준비 때문에 돈이 바닥→금전) + waite_rag.json 마법사·펜타클 여왕 균형 정리 | v69.0: 카드 원문 RAG 동적 주입(waite_rag.json 78장 + hwaseon.json 1장 → [이번 판 카드 원문] 매 턴 system 주입·주제별 슬라이스·우선 기준·사건 메모 분리) + 웨이트 3장 메인·화선 보조 1줄(보조덱 라벨 '핵심'→'보조') + 행동력 체크(move 0장이면 연락·재회 높음 금지) + 긍정·중립 카드 보호(결과 move 카드 악역화 금지) + 3개월 기준·영구 단정 금지 + 숫자 속도·수비학 선택 힌트·뽑힌 조합만 combos + 말로 분명히 게이트(소드 에이스 등 단호 카드만) + 지어낸 다정·빈 조언·자가모순 꼬리 차단 + 메이저 2장 이상 무게 + 금지어 개편(결·에너지·자기방어 허용·한 답 한 번, 마침표·자리라·가볍게·같아·AI·기계·자동·내 살림·내 할 일부터 움직이세요·기운·맛보기 추가) | v68.9: T2 복붙 재탕 차단(앞 답 문장 복사 검증·새 일상 장면) + "내 생각→네 생각" 교정·1인칭 오류 검증 + 속마음 판정 세션 잠금(1턴 결 뒤집힘 차단) + 금지어 "쪽" 0건(네게·네가·다른 사람한테·~편이야 정규화+검증) + 상투 비유(눈을 질끈 감다·둥글게 굴리다) 금지·앞 답 이미지 반복 차단 + 상사화=닿지 않는 그리움·못 이룬 여운(앙금 X) 고정·검증 + 컵 7=실속 없는 공상·선택지 과다 / 컵 6=옛날 기억·추억 구분 + 소드 2(회피·연락 안 함)·완드 2(다른 계획·새 방향) 구분 + 족두리+컵 3(·완드 8) 책임 충돌 인과 검증 + "지켜볼 거야?" 기다림 프레임 꼬리 차단 + 다중 질문(속마음·연락·재회) 확인문 누락 수정 + 카드별 설명 한 장당 한 줄 끊어쓰기 + 호칭 추출(진심인지의) 오류 차단 + "바울 안→울타리 안" 오타 교정 | v68.8: 사전질문 디테일 확인 + AI 보조 카드 1장([EXTRA:보조]) + 금지어 공백·조사 정규화(자기 방어·에너지·결·흐름·모양새·무게가 실린·채비·냉기가 가시고·미련둥이) + 상대 사생활·속마음 되묻는 꼬리 차단 + 2턴 반박 근거·배신 NO 공감 1줄+질문 + 다중 질문 누락 차단 + 심판=수동적 고정 + 별 reflect 오탐 수정 + 브릿지 관계 단계·남자/여자 호칭 잠금 + 첫 줄 온도 일치 + 1턴 판정(연락·재회) 세션 잠금 + 가짜 인용 방어 조건 축소(왜?엔 헛방어 금지·오해 탓 넘기기 금지) + 카드 이름 0~1 턴 전체 통일(명시 카드별 요청만 예외) + 키워드 칩 제거([조언]만) | 시범판: 비로그인 무료 엽전 2개 기본(질문 1회당 엽전 1개 차감 = 무료 2회) · 커버/상단 라벨 '무료 2회 · 엽전 2개' | v68.7: urgent 추가 — "나 갖고 노는 건지" 의존명사 이름 차단("건지는·건지가" 0) + "상남자" 호칭 깨짐 복구·검출 + 44 칼부림·49 합가 신뢰 붕괴 NO [조언] 재접촉 유도 차단 + 카드 뽑기 전 되묻기 줄표(—) 제거 + 2턴 장면 턴 카드 뜻 검증 강화 | live v68.6 QA(12-28) 반영 — "2027년 내 운"을 사람 "운"·안부로 오분류 제거(연도·운세 명사 이름 차단, 총운 코어·연도 보존·12 머슴 결 검증) + 안내문 전남친이랑/분류어 제거/잘림 가드 + 속마음 확답 요구·여지 남겨둬 행동지시 차단·재회 후속 "하루만 더 참아봐" 숙제 차단 + 자객 망설임 순화 금지·펜타클 6 나눔·균형 고정·재회 부정 본문 반반 hedge 차단 + 이미 답한 궁금증·조언 박스 이중 마무리 차단 + 입력에 없는 투자·큰 욕심 지어내기 차단 + 원인→상황→결과 인과 한 호흡 앵커 + 채팅 배경 크림 원형 가독성 보정 | uni3 12-28 동일결함 점검분 — 화선 50장 화이트리스트 가드(로드·뽑기·출력·키워드) + 키워드 내부 심리태그(인정욕구·통제구조 등) 노출 차단 + 완드 6 티내기 고정 제거(좋아도 안 좋아도 다른 사람들이 있는 자리) + 여사제 문서·계약 고정 제거 + 완드 7 자기 자리 지키며 버티는 결 + 속마음 밀정(행동 단정 금지)·구설(선입견·편견)·사주단자(조건 저울질) + 연서·씨앗 주체 고정 | v68.6: 내 속마음 주체 고정(명시적 내 속마음·좋아/외로움 질문은 상대 단어가 있어도 self, 되묻기 답이 주체 덮지 않음, self인데 새인연·관계성별 되묻기 차단, 첫 줄 네 마음 판정·상대 주어·상대 행동 조언 검사) + 같은 주제 꼬리 새 뽑기 강제 차단(연락하면 재회 가능성=재회 꼬리, 앞 주제 단어 있으면 기존 판) + 속마음 조언 행동지시 차단(몰아붙이지·가볍게 반응·지켜봐) + 마무리 순서(키워드·조언 뒤 궁금증이 마지막) + 하루종일 문장·지켜봐/가볍게 본문+조언 합산 반복 차단 + 재회 반반 근거·주체·내담자 행동 결론 전가 검사 + 전남친랑 조사 교정 + 합가 결 반영·간극 검사 + 그 애 호칭 제거 + 신문고 알리는 행동 자체 YES(주체 고정 해제) | v68.5: 3인칭(other) 안부·근황 주체 고정("신리아 잘살아?"·"OO 근황"·"OO 요즘 어때"→other, 본문·마무리·[조언]에서 네/네가/너/넌/너의/내가 주어 금지·강제 재생성) + 웨이트 3장이 줄기·화선 1장은 "조언이거나 결과카드 밑받침"(5번 구설이 리딩을 삼키는 화선 쏠림 차단) + 원소 흐름(완드=불: 막혔다 끝내도 결과에 완드면 불씨 남음) 연속 읽기·짜집기 금지 + 교과서·번역체(스스로 앞장서서·국면이 찾아왔·네 기준을 먼저 세워) 차단 + "호흡" 본문·[조언] 전면 금지 + C-1 확인형 질문("…궁금한 거지?"·"…맞아?"·"…볼까?")도 clarify66 추적(답이 원 질문 덮지 않음) + C-2 "그냥" 등 부사 이름 오추출 차단 + M-1 자객 "맞게 대비" 마무리·[조언] 강제·조언-본문 모순 재생성 강화 + M-2 확인문 "아는 사이" 라벨 날조 차단 + M-4 주휴수당 "신고하면 받을 수 있어" 무조건 단정 차단·15시간·개근 요건 안내 + "신리아 잘살아" 확인문 "신리아가 잘 사는지로" 문법 교정 | v68.4: 화선 1번 옥새 절대 YES 판정 가중·반영 검증(단절형 NO 없이 "반반·거의 없다·희박" 차단·키워드 반반 차단·옥새 뜻 반영) + 인테이크 관계 중복 질문 차단(관계 이미 나오면 성별만 묻기·전남친처럼 둘 다 나오면 바로 뽑기) + 2턴 과거 장면 재구성 1턴 표현 복붙 차단 + cleanAIText "타이거나" 오타 교정·"내가 먼저→네가 먼저" 1인칭 복사 치환 | v68.3: 로고-하니타로 간격 2→12px — 달 로고(116px) 아래 숨 쉴 여백만 조정 · 로고·타이틀·문구·CTA·로그인·footer·로직 무변경 | v68.2: 커버 브랜드 락업 비례 조정 — 달 로고 84→116px(후광 210→290px 비례·은은한 그대로) · "하니타로" 30→27px · 자간 .26em→.13em · 로고-타이틀 간격 14→2px로 붙여 한 덩어리 브랜드 마크 · 문구·CTA·로그인·footer·로직 무변경 · 왼쪽 아래 달무리 배경(.cover-bg: 대화방과 같은 수묵 초승달 자국 + 은은한 달무리 고리, pointer-events none) | v68.1: 커버 문구 정리 — CTA "무료로 시작하기"→"입장하기"(로그인·사용완료·검수 상태 모두 입장하기) · 태그라인 줄(웨이트 3장 · 화선 1장 / 돌려 말하지 않고 바로 짚어줘) 완전 제거 · CTA 아래 11px muted "타로 3장 · 화선 1장" · 비로그인 안내 pill "비로그인 무료 1회 · 엽전 1개 기본 제공"→"첫 질문 무료" · 금액 문구 0 유지 · OAuth 우회·검수 배지·로그인 모달·채팅 로직 무변경 | v68: 다크 미니멀 커버(랜딩) 화면 신설 — 채팅 앞 첫 화면(로고·하니타로·AI 타로 상담·시범 버전 배지·태그라인·비로그인 무료 1회/엽전 1개 기본 제공 안내·무료로 시작하기 CTA·로그인·footer) + OAuth 콜백(해시/쿼리 access_token·code) 자동 채팅 진입 + ?env=review 커버 유지·검수 배지 + 새 상담은 채팅 안 유지 + 상태별 커버 문구(비로그인 무료 1회·사용 완료·로그인 엽전 잔액) + 엽전 가격 금액 문구 제거(충전 모달 "엽전 1개가 차감돼", 가격 미확정으로 금액 비노출·커버에도 금액 없음) | v67: IMG_2017 근본 수정 — 되묻기 답("아무사이아닌데 잠은잤어")이 정규식 밖이면 state.question이 답으로 덮여 hasReadableWorry=false → 확인 문구만 띄우고 3+1 드로어가 안 열리던 것(되묻기 답은 관계·성별 단어가 없어도 원래 질문에 합쳐 보존·clarifyAnswered67) + 확인 문구("그럼 … 바로 뽑아 볼게")는 [DRAW] 없어도 즉시 드로어 + 되묻기 두 번 연속 금지(clarifyAsked67 하드 캡) + "뽑아·뽑아줘·응·응 뽑아" 대기 중·확인 문구 직후 즉시 뽑기(pendingDraw67·isDrawConsent67·findPendingQuestion67) + 관계·성별 정규식 보강(썸 타는·그남·그녀·남자/여자 이름 오인 제거 → "썸 타는 남자 속마음" 되묻기 루프 수정) + 주체 정정 턴("내 속마음이라고") 원래 주제 살려 주체만 교체 + 27 신문고 체면 오독 차단(일 생기면 말로 꺼내 호소·신고·요구하는 행동 카드) + "그 사람이 먼저 연락해올까" 마무리 질문 방향 뒤집힘("네가 먼저 안부 건네볼까") 차단 + 봉선화·신문고 화선 결 검사 + 마무리 3겹 반복·다정 줄 훈계("기준을 세워두면 좋겠어")·"기준부터 세워" 추상 조언·코칭 질문("~보게 될까?") 차단 + bare "연애운알려줘"·"연락운"은 상태 없으면 짧게 한 줄 되묻기(원문 따옴표 되읊기 제거) + buildBundle4Message 맨 위 4줄 체크리스트 + adviceConsistencyFails 과거 서술·비교문("거리를 두며 닫아버렸어"·"손절하기보다") _dist64 오탐 수정 | v66: 본문↔[조언] 방향 일치(열린·화해 본문 vs "선 긋고·거리를 지켜·차단" [조언] 차단, 닫힌 본문 vs "먼저 손 내밀어·연락해" [조언] 차단) + 손절 질문 첫 줄 직답(유지/거리 두기/손절) + 단절형 NO 4종(사약·칼부림·문전박대·부러진 비녀) 본문·[조언] "한 번만 지켜봐·신호를 보낼 때까지·먼저 움직일 때까지·기다려봐" 차단(37 자객은 "맞게 대비" 유지·제외) + 금전 어색 은유("들어오는 지갑을 닫"→"새는 지갑을 닫") + [조언] ~라 명령조 제거(막아라→막아·끊어라→끊어·내려놓아라→내려놔·해라→해) + 역질문("~할 것 같아?·손에 쥐어야 할 것 같아?·건네올 것 같아?") 차단→~볼까 + 금전·직장 세계 보정(완성·마일스톤·새 국면, 관계 폐쇄성 고정 금지) + X의 속마음 이름 끝 '의' 제거("싢리아의가·싢리아의의" 교정) + 속마음 질문에 관계·성별 없으면 4장 뽑기 전 한 줄 확인(무슨 사이·남자/여자) | v65: 시그니처 톤(본문 전체 직설 팩폭·현실 장면 + 맨 마지막 딱 1줄 담백한 다정 → 부담 없는 다음 질문 1줄 → [키워드]·[조언]) + 카드 이름 0~1번만(꼭 짚을 핵심만, 나머지는 이름 없이 장면으로 — 카드명+처럼 1번까지·이름 남발/3장 이상 나열 차단, 0번 허용) + 스토리텔링·본 리딩 출력·마무리 리듬·숨 고르기 중복 블록 하나로 통합 + 고용노동부(1350)·노무사 확인 안내는 수당·주휴수당·퇴직금·체불·임금·부당해고·근로기준법·계약서·위약금 같은 법적 쟁점 직접 언급 때만(상사 스트레스·이직 일반 질문엔 금지, 동업·투자·계약은 변호사·세무사, 의료 언급 금지 유지) + 존재론적 위기(왜 사는걸까·왜 사냐고)는 차가운 뽑기 안내 루프 대신 Gemini가 따뜻하게 답하고 109 선택지, 실질 메시지는 모두 Gemini로(빈 입력·기호만 짧게 안내, 같은 캔드 문구 반복 루프 제거) | v64: 사실고수(반박 때 실제 카드·실제 앞말 확인, 없는 카드 맞장구·거짓 사과·하지 않은 말 인정 금지) + 질문 방향 고정(내가 먼저 연락하면 받아줄까 ≠ 먼저 연락 올까) + 썸 과거 표현 차단(다시 예전처럼·예전 관계·돌아갈 수) + 속마음 본문 행동 명령 제거·숙제/무거운 질문 차단 + 브리지 결론 유예([DRAW] 전 판정 선행 금지) + 모든 4장 본 리딩 마무리 리듬(담백한 현실 완충 1줄 → 부담 없는 다음 질문 1줄) + 컵 10 노트 정렬(삶에 자리 잡은 관계·소속감·생활과 미래의 완성도, 그림자 괴리·미래 아쉬움·소속감 상실, 사람 그리움≠함께 누리려던 삶 그리움·과거 행복≠재회 의사) + 재회 가능성 표현(확정 단정 금지) + 새 인연 상대 성향·특징 자리 + 신문고·투호 주체 고정·내면 태그/조언 ~라 정리 | v63: 억지 재뽑기 제지(isRedrawInsist·REDRAW_NUDGE·드로어/버튼 차단, 기존 판 핵심 카드+화선 근거 설명) + 매달림 훈계 차단(안 될 걸 알면서도·네 자리를 지켜야 해·숙제형 마지막 질문 검사, 달래기 1줄→다음 궁금증 1줄) + 첫날밤 조건부(악마 단독 또는 악마·완드에이스·세계·여황제·전차 중 둘 이상일 때만 몸의 끌림, 아니면 새로 시작·설렘·긴장) + 입력창 placeholder/입력 글씨 고대비 강화 | v62: 키워드 칩 + 조언 박스 — 4장 본 리딩(새 뽑기 포함) 맨 끝 [키워드] 태그 3~4개·[조언] 현실 행동 1~2줄 블록을 본문 말풍선에서 떼어 별도 다크 미니멀 UI로 렌더(splitReadingExtras·readingExtrasFails·buildReadingExtras·addReadingExtras, 누락 시 카드/본문 폴백, 후속·반박 턴에는 표시·출력 금지) + 법령·의료 가드(법·제도는 아는 사실만 정확히 + 실제 적용 여부는 고용노동부(1350)·전문가 확인 한 줄, 지어낸 조항·예외 단정(5인 미만 주휴수당 면제 등) 재생성 / 의료는 병명·진단·약·치료·임신 언급 자체 금지, 기존 건강·임신 차단 유지) | v61: 질문 먼저 파악(주체·대상·묻는 것 + 오타·줄임말 정리 → state.parsedQuestion → buildBundle4Message "질문 파악/정리된 질문" 주입, turnDirective 맨 앞 [1단계: 질문 먼저 파악]), 속마음(상대) 4장 한 주체 고정(웨이트 3장=그 사람 속내 흐름 + 화선 1장=그 속내의 핵심 색깔, 질문자 훈계·주어 뒤집힘 금지), 화선 hw32 아지랑이 등 otherMind 재료로 질문자 프레임(내 바람·평범한 친절·내 짐작) 차단 + hwaseonLine otherMind 필터, subjectLockFails 본문 전체 스캔(대상 뒤집힘 강제 재생성), cardSimileFails 카드명+처럼 2회 이상 차단·걸린 줄 인용, 호칭 일관성(이름 부른 경우) | v60: 항의·설명·카드 지적 턴 최우선(새 주제 전환·새 드로어 차단, 지금 스프레드로 답하고 새로 뽑자고 하지 않음·추가 차감 없음), 관계 단계 감지(썸·짝사랑·연인·재회·이별·불명 → 프롬프트 지시+검증: 썸에서 그때의 기억·예전의·다시 돌아·삶의 울타리·함께 살·다시 시작 금지, 합가를 동거·결혼으로 직역 금지), 상대 속마음 첫 문장 주어 상대 고정("네 마음속엔" 금지), 무거운 카드(소드 10·탑·죽음·소드 3·소드 9·사약·부러진 비녀) 현재·결과·화선 정면 짚기 + 웨이트 3장 중 2장 이상 본문 반영 검증, 현명 계열 금지어(cleanAIText·프롬프트), 겹말(누적이 쌓여·피곤한 누적 → 피로가 쌓여·피곤함이 쌓여), 비연애 주제(금전·직장·총운) 현실적인 숨 고르기 한 줄 허용 | v59.1: 소드 왕·펜타클 왕 과장 고정 제거 — 중립 성향만 두고 주변 카드에 따라 결이 달라지게 읽음 | v59: 스토리텔링·과거장면·감정3분리 — 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 지금 상대 성향·속마음(의식/무의식) → 앞으로의 움직임 + 화선 핵심 → 현실적인 숨 고르기 1줄 → 자연스러운 다음 질문 1줄(속마음·self는 전부 본인 패턴·마음·움직임으로, "그 사람" 금지), 키워드·표제어 직역 금지(역할 분담·중개 경로·결·층위 → 실제 행동과 장면; 펜타클 3 나쁜 예/좋은 예), 재회·연락·속마음 감정 3분리(나 그리움 / 지나간 관계·익숙함 아쉬움 / 다시 맞춰 갈 의사·행동; 컵 10·컵 6·연인·미련), 코트 카드 성향 우선, 세계·고삐 하니 실전 노트 기준 고정(v59.1: 소드 왕·펜타클 왕 고정 제외 — 주변 카드 따라 읽기)(자객 "맞게 대비"·v58 숨 고르기 톤 유지), 길이 9~12줄(속마음 7~9줄) | v58: 모순슬롯·카드별설명·강한NO수정 — 본문 "네가 먼저 손 내밀지 않으면" + 마무리 "기다려/먼저 움직이지 마" 모순 검출 확장·원인 소스 중화(카드 자료·조건 슬롯·심리 기제 기본값), 반박·모순 지적 턴 최종 행동 결론 1줄 + 카드별 설명 요청 턴 카드별 풀이 허용(거부 차단), NO 카드 기다림·신호 관찰 마무리 차단 + hw37 자객 "맞게 대비" 고정(기다림·선수치기 둘 다 금지), 연애 직역어(중개 경로·역할 분담)·other 대상 "내 조건" 1인칭 검사, 어려운 판정 뒤 현실적인 한 줄 숨 고르기 + 자연스러운 다음 질문(강제 꼬리 주입 없음), 카드 이름 자연스러운 조사·"~를 ○○하듯" 검사, 길이 8~11줄(속마음 7~9줄) | v57: 검수 버그 5건 수정 — 반박·모순 지적 턴 최우선(isPushbackText 확장·[DRAW]/새 카드 차단·질문 프레이밍 보존·모순 1~2줄 풀이), 시기(언제?) 재뽑기 프레이밍 + 판정 반전 1줄 브리지, "선을 정해 둬/선을 지켜"·"속마음은 이어서 볼 수 있어" 상투 반복 검사(강제 문장 주입 없음), 한 리딩 안 행동 모순 검사, "3장랑"→"3장이랑" 교정·절대 금지·hw41 참회 주체 명확화·입력창 placeholder 고대비(iOS -webkit-text-fill-color 포함) | v56: 구조 전면 개편 — 하드코딩 꼬리 풀 주입·치환(cleanAIText v53.28 _tailPools·v53.31 _poolA·v55 마무리 중복 필터) 전면 제거, 대상 판별(self/other/general) 1급 도입(나의 속마음·내 마음·내가 왜=self, 상대/그 사람=other) + 매 호출 시스템 지시에 대상·반박 상태 주입 + 반박·정정·항의 턴 꼬리 질문·훅 금지(프롬프트+검사), 새 카드 뽑기·다시 뽑기는 언제나 웨이트 3장+화선 1장(3+1) 통일 + 4장 합성 리딩 프롬프트(약식 extra 경로 제거), 평서문→물음표 자동 보정 제거(질문형 어미만 ?), 사용자 말풍선 #333a44 + v55 유지분: 카드 조합 합성·8~10줄(속마음 7~8줄)·~처럼 3회 차단·문중 마침표 제거·무료 체험 CTA·새 카드 뽑기 버튼·카드 이름 1~2회 앵커·결과 카드 중심 판정·내부 심리 태그 차단·앞 판정 고정·기한 지어내기 차단·금지어·흐름/느낌/에너지 허용·자해 109 하드 스톱·제외 주제(임신·건강·주식·코인)·엽전/로그인/검수 라우팅 */
 (function(){
   'use strict';
 
@@ -1540,21 +1791,22 @@
   var WELCOME_GUIDE_DECK = {
     basic: '시그니처 웨이트 3장 + 화선 오라클 1장 (3+1)',
     mini: '시그니처 웨이트 6장 + 화선 오라클 2장 (6+2 · 십자 배열)',
-    choice: '시그니처 웨이트 5장 + 화선 오라클 2장 (5+2 · A vs B 비교)'
+    choice: '시그니처 웨이트 5장 + 화선 오라클 2장 (5+2 · A vs B 비교)',
+    y2027: '시그니처 웨이트 6장 + 화선 오라클 1장 (6+1 · 정리·유지·집중 2027 진단서)'
   };
   function updateWelcomeGuide(){
     try {
       var el = document.getElementById('welcomeGuideDeck'); if (!el) return;
-      var cur = (state && (state.spread === 'mini' || state.spread === 'choice')) ? state.spread : 'basic';
+      var cur = (state && (state.spread === 'mini' || state.spread === 'choice' || state.spread === 'y2027')) ? state.spread : 'basic';
       el.textContent = WELCOME_GUIDE_DECK[cur] || WELCOME_GUIDE_DECK.basic;
     } catch(e){}
   }
   function updateSpreadToggleUI(){
     try {
       var tg = toggleSpreadEl(); if (!tg) return;
-      var cur = (state && (state.spread === 'mini' || state.spread === 'choice')) ? state.spread : 'basic';
-      var _curName695 = cur === 'mini' ? '미니 켈틱' : (cur === 'choice' ? '양자택일' : '기본');
-      var _curChip695 = cur === 'mini' ? '미니 켈틱 · 2개' : (cur === 'choice' ? '양자택일 · 2개' : '기본 · 1개');
+      var cur = (state && (state.spread === 'mini' || state.spread === 'choice' || state.spread === 'y2027')) ? state.spread : 'basic';
+      var _curName695 = cur === 'mini' ? '미니 켈틱' : (cur === 'choice' ? '양자택일' : (cur === 'y2027' ? '2027 진단서' : '기본'));
+      var _curChip695 = cur === 'mini' ? '미니 켈틱 · 2개' : (cur === 'choice' ? '양자택일 · 2개' : (cur === 'y2027' ? '2027 진단서 · 4개' : '기본 · 1개'));
       var _mct = document.getElementById('modeChipText'), _mch = document.getElementById('modeChip');
       if (_mct) _mct.textContent = _curChip695;
       if (_mch) _mch.setAttribute('aria-label', '리딩 방식 바꾸기 — ' + _curName695);
@@ -1576,8 +1828,28 @@
     } catch(e){}
   }
   function isReviewBypass(){ return AI_ENV === 'review' && !!REVIEW_TOKEN; }
-  /* v69.3.8: 비로그인 무료 엽전 소진 상태 — 검수 모드(review_token)는 무제한이라 잠그지 않는다 */
-  function isGuestFreeLocked(){ return !isReviewBypass() && !isLoggedIn() && coins <= 0; }
+  /* v69.6.0: 같은 판 꼬리질문은 무료 — 판당 최대 3회(TAIL_FREE_CAP) */
+  var TAIL_FREE_CAP = 3;
+  function tailFreeRemain(){ try { return Math.max(0, TAIL_FREE_CAP - (state.tailFreeUsed || 0)); } catch(e){ return TAIL_FREE_CAP; } }
+  function tailFreeActive(){ try { return !!(state && state.phase === 'complete' && state.readingState); } catch(e){ return false; } }
+  /* v69.6.0: 입력창 위 1줄 안내 — 같은 판 꼬리질문 무료(남은 N/3회) / 새 상담은 모드별 엽전 1·2·4개 */
+  function updateTailHint(){
+    var el = document.getElementById('tailFreeHint'); if (!el) return;
+    if (tailFreeActive()){
+      var rem = tailFreeRemain();
+      el.hidden = false;
+      if (rem > 0){ el.textContent = '이 판 꼬리질문 · 무료 (남은 ' + rem + '/' + TAIL_FREE_CAP + '회)'; el.classList.remove('cap'); }
+      else { el.textContent = '이 판 무료 질문은 여기까지야 · 새 카드로 다시 볼 수 있어'; el.classList.add('cap'); }
+    } else {
+      var sp = (state && state.spread) || 'basic';
+      var need = sp === 'y2027' ? 4 : ((sp === 'mini' || sp === 'choice') ? 2 : 1);
+      var nm = sp === 'y2027' ? '2027 진단서 6+1장' : (sp === 'mini' ? '미니 켈틱 6+2장' : (sp === 'choice' ? '양자택일 5+2장' : '기본 3+1장'));
+      el.hidden = false; el.classList.remove('cap');
+      el.textContent = '새 카드 뽑기 · ' + nm + ' · 엽전 ' + need + '개';
+    }
+  }
+  /* v69.3.8: 비로그인 무료 엽전 소진 상태 — 단, 같은 판 무료 꼬리질문이 남아 있으면 잠그지 않는다(v69.6.0) */
+  function isGuestFreeLocked(){ return !isReviewBypass() && !isLoggedIn() && coins <= 0 && !(tailFreeActive() && tailFreeRemain() > 0); }
   function updateFreeLockUI(){
     try {
       var lk = isGuestFreeLocked();
@@ -1685,12 +1957,13 @@
   /* ── login modal ── */
   var LOGIN_MSG = {
     login: '처음 로그인하면 엽전 2개를 무료로 줘<br>미니 켈틱·양자택일 1회 체험하고<br>상담 기록도 이어서 볼 수 있어',
-    tail: '꼬리질문은 로그인 후 이용할 수 있어<br>지금 본 리딩은 로그인하면 내 기록에 저장되고<br>처음 로그인하면 엽전 2개를 무료로 줘',
+    tail: '새 카드로 다시 보려면 로그인이 필요해<br>지금 본 리딩은 로그인하면 내 기록에 저장되고<br>처음 로그인하면 엽전 2개를 무료로 줘',
     charge: '처음 로그인하면 엽전 2개를 무료로 줘<br>미니 켈틱·양자택일 1회 체험할 수 있어<br>엽전 충전도 로그인 후 이용할 수 있어',
     history: '로그인하면 지난 상담 기록을<br>확인할 수 있어',
     free: '무료 체험 1회는 여기까지야<br>방금 본 리딩은 로그인하면 내 상담 기록에 자동 저장돼<br>처음 로그인하면 엽전 2개를 무료로 줘<br>미니 켈틱·양자택일도 1회 체험할 수 있어',
     freeNoReading: '무료 체험 1회는 여기까지야<br>처음 로그인하면 엽전 2개를 무료로 줘<br>미니 켈틱·양자택일 1회 체험하고<br>상담 기록도 저장돼',
-    expired: '로그인이 풀렸어<br>다시 로그인하면 뽑은 카드 그대로<br>이어서 볼 수 있어'
+    expired: '로그인이 풀렸어<br>다시 로그인하면 뽑은 카드 그대로<br>이어서 볼 수 있어',
+    y2027: '2027 진단서는 로그인 후 볼 수 있어<br>처음 로그인하면 엽전 2개를 무료로 줘<br>2027 진단서는 엽전 4개가 필요해'
   };
   /* v53.5: 로그인 오류 원문(영어)을 그대로 보여주지 않고 원인별로 가른다 */
   function loginErrorMessageFor(err){
@@ -2204,7 +2477,7 @@
   function rearmChargeIfNeeded(){
     if (isReviewBypass()){ state.pendingCharge = 0; return true; }
     if (state.freeRedraw) return true;
-    var chargedTurn = (state.readingFor === 'bundle4' || state.phase === 'complete');
+    var chargedTurn = (state.readingFor === 'bundle4'); /* v69.6.0: 꼬리질문은 무료 — 새 리딩만 다시 차감 예정 */
     if (!chargedTurn) return true;
     if (state.pendingCharge > 0) return true;
     var _need = (state.readingFor === 'bundle4') ? bundleNeedCoins() : 1; /* v69.5.0: 미니 켈틱·양자택일은 엽전 2개 */
@@ -2241,9 +2514,19 @@
   function openModeSheet(){ try { if (!modeSheetEl) modeSheetEl = document.getElementById('modeSheet'); if (!modeSheetEl) return; modeSheetEl.hidden = false; var chip = document.getElementById('modeChip'); if (chip) chip.setAttribute('aria-expanded', 'true'); updateSpreadToggleUI(); } catch(e){} }
   /* v69.5.1: 모드 선택 공통 로직 — 헤더 칩 바텀시트·첫 화면 환영 3모드 버튼 모두 이 함수로(잔액 가드·모드 변경·칩/버튼 동기화) */
   function selectSpreadMode(want){
-    want = (want === 'mini' || want === 'choice') ? want : 'basic';
+    want = (want === 'mini' || want === 'choice' || want === 'y2027') ? want : 'basic';
     var lock = busy || pendingDraw || !!(state && (state.phase === 'must_hwaseon' || state.readingFor));
     if (lock) return false;
+    /* v69.6.0: 2027 진단서 — 로그인 후 엽전 4개 필요, 전용 화면(오버레이)을 연다 */
+    if (want === 'y2027'){
+      if (!isReviewBypass() && !isLoggedIn()){ closeModeSheet(); showLoginModal('y2027'); return false; }
+      if (!isReviewBypass() && coins < 4){ closeModeSheet(); openChargeModal(); return false; }
+      state.spread = 'y2027';
+      updateSpreadToggleUI();
+      closeModeSheet();
+      y27Open();
+      return true;
+    }
     if ((want === 'mini' || want === 'choice') && !isReviewBypass() && coins < 2){
       closeModeSheet();
       if (!isLoggedIn()) showLoginModal(coins <= 0 ? 'free' : 'charge');
@@ -2353,7 +2636,7 @@
 
 
   function resetState(){
-    state = { spread:'basic', phase:'intake', readingFor:null, pending:null, pendingWaite:null, pendingBundleMsg:null, needChargeRow:null, userTexts:[], intakeNoDraw:0, waiteDone:false, hwaseonDone:false, pendingCharge:0, lastHwaseonName:null, readingState:null, riskKind:null, riskFooterShown:false, question:'', drawInfo:null, savedMsgs:[], readingId:null, savingReading:false, saveReadingAgain:false, pendingUserText:null, gateChecked:false, gateBusy:false, seenTopics:[], pendingTopicCore:null, secondaryTopicCore:null, ventPending:false, ventTopic:null, ventText:'', suppressDrawOnce:false, contextCorrection:false, askCount:0, freeRedraw:false, usedTails:[], recentAITexts:[], pushbackTurn:false, pushbackDrawSuppressed:false, timingQuestion:false, flipBridge:false, parsedQuestion:null, usedAsks65:[], clarify66:null, clarifyAnswered67:false, clarifyAsked67:false, clarifyKind67:null, pendingDraw67:null, detailAsked688:false, helperCard688:null, holdFollowup692:false };
+    state = { spread:'basic', phase:'intake', readingFor:null, pending:null, pendingWaite:null, pendingBundleMsg:null, needChargeRow:null, userTexts:[], intakeNoDraw:0, waiteDone:false, hwaseonDone:false, pendingCharge:0, lastHwaseonName:null, readingState:null, riskKind:null, riskFooterShown:false, question:'', drawInfo:null, savedMsgs:[], readingId:null, savingReading:false, saveReadingAgain:false, pendingUserText:null, gateChecked:false, gateBusy:false, seenTopics:[], pendingTopicCore:null, secondaryTopicCore:null, ventPending:false, ventTopic:null, ventText:'', suppressDrawOnce:false, contextCorrection:false, askCount:0, freeRedraw:false, usedTails:[], recentAITexts:[], pushbackTurn:false, pushbackDrawSuppressed:false, timingQuestion:false, flipBridge:false, parsedQuestion:null, usedAsks65:[], clarify66:null, clarifyAnswered67:false, clarifyAsked67:false, clarifyKind67:null, pendingDraw67:null, detailAsked688:false, helperCard688:null, holdFollowup692:false, tailFreeUsed:0, tailExplainOnly696:false };
   }
 
   /* ───────────── helpers ───────────── */
@@ -2490,8 +2773,8 @@
     if (coins > 0) return; /* 이어서 볼 엽전이 있으면 CTA를 띄우지 않는다 */
     var logged = isLoggedIn();
     var t = logged
-      ? { empathy: trialEmpathyLine(), bridge: '막힌 데 더 짚고 싶으면 카톡으로 편하게 얘기해 줘, 충전하면 지금 리딩에 이어서 질문할 수 있어', primary: '엽전 충전 안내 보기' }
-      : { empathy: trialEmpathyLine(), bridge: '지금 얘기 더 풀고 싶으면 카톡으로 편하게 물어봐, 로그인하면 지금 본 리딩 그대로 이어서 질문할 수 있어', primary: '로그인하고 이어서 질문하기' };
+      ? { empathy: trialEmpathyLine(), bridge: '막힌 데 더 짚고 싶으면 같은 판 꼬리질문으로 3회까지 무료로 물어봐, 충전하면 새 카드로 다음 질문을 볼 수 있어', primary: '엽전 충전 안내 보기' }
+      : { empathy: trialEmpathyLine(), bridge: '지금 얘기 더 풀고 싶으면 같은 판 꼬리질문으로 3회까지 무료로 물어봐, 로그인하면 지금 본 리딩 저장하고 새 카드로 다음 질문을 볼 수 있어', primary: '로그인하고 이어 질문하기' };
     var row = addRow('ai cta');
     var card = document.createElement('div');
     card.className = 'cta-card';
@@ -2557,6 +2840,7 @@
     else if (busy) inputEl.placeholder = '답변을 기다리는 중…';
     else if (freeLock) inputEl.placeholder = '로그인하면 엽전 2개로 이어서 상담할 수 있어';
     else inputEl.placeholder = '고민 적어줘';
+    try { updateTailHint(); } catch(e){}
     updateSpreadToggleUI();
   }
 
@@ -2579,8 +2863,9 @@
       +   '<span class="wg-badge">이용 안내</span>'
       +   '<p id="welcomeGuideDeck">시그니처 웨이트 3장 + 화선 오라클 1장 (3+1)</p>'
       +   '<p class="wg-strong">질문은 정확히 해줘</p>'
-      +   '<p class="wg-gold">카드를 새로 뽑는 질문은 기본 1개 · 미니 켈틱 2개 · 양자택일 2개가 차감돼 (꼬리질문은 1회당 엽전 1개)</p>'
+      +   '<p class="wg-gold">새 카드를 뽑는 질문에만 엽전이 차감돼 · 기본 1개 · 미니 켈틱 2개 · 양자택일 2개 · 2027 진단서 4개 (같은 판 꼬리질문은 3회까지 무료)</p>'
       +   '<p class="wg-note">※ 임신운·건강운·주식·코인은 보지 않아</p>'
+      +   '<p class="wg-ai" id="welcomeGuideAi">하니타로의 실제 해석 기준과 노트를 학습시킨 전용 AI</p>'
       + '</div>';
     row.appendChild(b);
     /* v69.5.1: 환영 안내 바로 아래 누르는 3모드 선택 버튼 — #modeSheet selectSpreadMode와 같은 로직 */
@@ -2590,6 +2875,7 @@
       + '<button type="button" data-wm="basic" role="radio" aria-checked="true"><b>기본</b><span>3+1 · 핵심 직답 · 1개</span></button>'
       + '<button type="button" data-wm="mini" role="radio" aria-checked="false"><b>미니 켈틱</b><span>6+2 · 18줄 심화 · 2개</span></button>'
       + '<button type="button" data-wm="choice" role="radio" aria-checked="false"><b>양자택일</b><span>5+2 · A vs B 비교 · 2개</span></button>'
+      + '<button type="button" data-wm="y2027" role="radio" aria-checked="false"><b>2027 진단서</b><span>6+1 · 정리·유지·집중 진단서 · 4개</span></button>'
       + '</div>';
     wmrow.addEventListener('click', function(e){
       var wb = e.target && e.target.closest ? e.target.closest('button[data-wm]') : null;
@@ -2620,9 +2906,9 @@
     var _t0 = Date.now();
     var _intake = isIntakeCall();
     var payload = {
-      systemInstruction: { parts: _intake ? [{ text: INTAKE_PROMPT }] : (state.readingFor === 'bundle4' && miniReadingActive() ? [{ text: MINI_TOP_OVERRIDE_694 }, { text: SYSTEM_PROMPT }, { text: turnDirective() }] : (state.readingFor === 'bundle4' && choiceReadingActive() ? [{ text: CHOICE_TOP_OVERRIDE_695 }, { text: SYSTEM_PROMPT }, { text: turnDirective() }] : [{ text: SYSTEM_PROMPT }, { text: turnDirective() }])) },
+      systemInstruction: { parts: _intake ? [{ text: INTAKE_PROMPT }] : (state.readingFor === 'bundle4' && y2027Active() ? [{ text: Y2027_TOP_OVERRIDE_696 }, { text: SYSTEM_PROMPT }, { text: y2027ContextDirective() }] : (state.readingFor === 'bundle4' && miniReadingActive() ? [{ text: MINI_TOP_OVERRIDE_694 }, { text: SYSTEM_PROMPT }, { text: turnDirective() }] : (state.readingFor === 'bundle4' && choiceReadingActive() ? [{ text: CHOICE_TOP_OVERRIDE_695 }, { text: SYSTEM_PROMPT }, { text: turnDirective() }] : [{ text: SYSTEM_PROMPT }, { text: turnDirective() }]))) },
       contents: (contents.length > 12 ? contents.slice(0,2).concat(contents.slice(-10)) : contents), /* v45: 히스토리 비대 방지 */
-      generationConfig: { temperature: 0.25, topP: 0.9, maxOutputTokens: _intake ? 200 : (state.readingFor === 'bundle4' ? (miniReadingActive() ? 2600 : (choiceReadingActive() ? 2600 : 1600)) : (cardByCardTurn() ? 900 : 650)) }
+      generationConfig: { temperature: 0.25, topP: 0.9, maxOutputTokens: _intake ? 200 : (state.readingFor === 'bundle4' ? (y2027Active() ? 3600 : (miniReadingActive() ? 2600 : (choiceReadingActive() ? 2600 : 1600))) : (cardByCardTurn() ? 900 : 650)) }
     };
     if (AI_ENV === 'review') { payload._env = 'review'; payload._reviewToken = REVIEW_TOKEN; }
     /* v53.6: 응답 대기 상한(25초, AbortController) + 오류 종류 분류(busy/timeout/network/server/badresp)로 안내 문구를 정확히 가른다 */
@@ -5481,12 +5767,12 @@
     try {
       if (!LOG_WEBHOOK_URL64 || !payload) return;
       var body = payload || {};
-      body.version = 'v69.5.6';
+      body.version = 'v69.6.0';
       body.env = (typeof AI_ENV !== 'undefined' && AI_ENV === 'review') ? 'review' : 'prod';
       body.session_id = LOG_SESSION_ID64;
       fetch(LOG_WEBHOOK_URL64, { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).catch(function(){});
       /* 상담사 콘솔·방문 로그 연결 — T1 4장 리딩이 완료된 턴만 조용히 보낸다(실패해도 리딩·UI 무영향) */
-      if (body.flags && body.flags.kind === 'bundle4' && window.HAILOG && HAILOG.t1){
+      if (body.flags && (body.flags.kind === 'bundle4' || body.flags.kind === 'y2027') && window.HAILOG && HAILOG.t1){
         var _diA = state.drawInfo || {};
         var _cardsA = [];
         (_diA.waite || []).forEach(function(c, i){
@@ -5499,7 +5785,7 @@
           _cardsA.push({ id: _hid, name: c.name || '', pos: ((_diA.waite || []).length) + i + 1, label: c.label || '보조', verdict: c.verdict || '', extra: false });
         });
         var _qA = state.question || lastUserText() || '';
-        HAILOG.t1({ env: body.env, question: _qA, subject: coreTopicOf(_qA) || '', cards: _cardsA, cardsText: logCards64() });
+        HAILOG.t1({ env: body.env, question: _qA, subject: coreTopicOf(_qA) || '', cards: _cardsA, cardsText: logCards64(), mode: (body.flags.kind === 'y2027' ? 'y2027' : (_diA.spread || 'basic')) });
       }
     } catch(e){}
   }
@@ -5587,6 +5873,7 @@
         state.pendingUserText = null;
         state.clarify66 = null;
         state.clarifyAnswered67 = false; state.clarifyAsked67 = false; state.clarifyKind67 = null; state.pendingDraw67 = null;
+        state.tailFreeUsed = 0; /* v69.6.0: 새 판 — 무료 꼬리질문 3회 새로 */
         persistReading();
       } else {
         recordTurn(parsed.text);
@@ -5768,7 +6055,7 @@
       if (!draw && parsed.mentionedDraw) draw = fallbackDraw(parsed.text, 'complete');
       /* v53.2: 마음 토로만 한 턴에서는 AI가 마커를 내도 드로어를 강제로 열지 않는다 */
       /* v57: 반박·모순 지적 턴에서는 모순을 먼저 풀기 전에 새 카드 드로어를 열지 않는다(명시적으로 뽑아 달란 말이 없을 때) */
-      if (draw && (state.suppressDrawOnce || state.pushbackDrawSuppressed || state.redrawRefuse || state.holdFollowup692)) draw = null;
+      if (draw && (state.suppressDrawOnce || state.pushbackDrawSuppressed || state.redrawRefuse || state.holdFollowup692 || state.tailExplainOnly696)) draw = null;
       if (draw){
         /* v56: 새 카드 뽑기(다시 뽑아봐·새 층위)는 언제나 웨이트 3장 + 화선 1장(3+1)으로 뽑는다.
            예전에는 phase가 complete면 웨이트만 뽑고 화선을 건너뛰는 'extra' 경로(3~5문장 약식 프롬프트)로 빠졌다.
@@ -5803,6 +6090,8 @@
       showAIModel(parsed.text, '');
       try { logReading64({ user_msg: lastUserText(), parsed_q: (state.parsedQuestion && state.parsedQuestion.question) || '', cards: logCards64(), ai_reply: parsed.text || '', flags: logFlags64('follow'), note: '' }); } catch(e){}
       recordTurn(parsed.text);
+      state.tailFreeUsed = (state.tailFreeUsed || 0) + 1; /* v69.6.0: 같은 판 무료 꼬리질문 사용 횟수(최대 3) */
+      state.tailExplainOnly696 = false;
       maybeRiskFooter();
       if (!state.pushbackTurn && !state.redrawRefuse && suggestsNewCards(parsed.text)) addNewCardsButton(); /* v54: 새로 뽑아야 한다면 실제 버튼 */
       state.suppressDrawOnce = false;
@@ -8147,6 +8436,8 @@
     return out;
   }
   function validateReading(raw){
+    /* v69.6.0: 2027 첫 3개월 진단서는 전용 검증기로만 검사한다(18~24줄·[조언] 1줄·% 0·금지어 0·주제 일관성) */
+    if (y2027Active()) return y2027Fails(raw);
     /* v62: [키워드]·[조언] 블록은 본문에서 떼어 내고 따로 검사한다(본문 줄 수·길이에 끼지 않음) */
     var _ex62 = splitReadingExtras(String(raw || '').replace(/\[\s*DRAW[^\]]*\]/gi, ''));
     var text = cleanAIText(_ex62.prose);
@@ -8909,7 +9200,7 @@
           try { raw = await callGemini(); }
           finally { typing.remove(); }
           /* v68.8: AI가 스스로 보조 카드 1장을 더 뽑아 달라고 요청([EXTRA:보조])하면 자동으로 1장 뽑아 보여 주고, 그 카드 결을 넣어 다시 쓴다(최대 1장) */
-          if (state.readingFor === 'bundle4' && state.drawInfo && !state.helperCard688 && parseHelperReq688(raw)){
+          if (state.readingFor === 'bundle4' && !y2027Active() && state.drawInfo && !state.helperCard688 && parseHelperReq688(raw)){
             var _hreq688 = parseHelperReq688(raw);
             var _hc688 = pickHelperWaite688();
             if (_hc688){
@@ -8945,7 +9236,8 @@
               /* v53.6: 버린 답 원문은 히스토리에 넣지 않는다 (다음 호출 입력 비대·복붙 방지) */
               /* v43: 번들·꼬리질문·뽑기 안내를 분기 — 꼬리질문에 6~9문장을 강제하지 않는다 */
               var retryStruct;
-              if (state.readingFor === 'bundle4' && miniReadingActive()) retryStruct = MINI_RETRY_STRUCT_694 + ' ' + MINI_LINE_SCAFFOLD_695 + (retryFails.some(function(f){ return f.indexOf('길이 오류') >= 0; }) ? ' 본문 줄 수가 18~22줄 밖이다 — 두 문장을 한 줄로 합치지 말고 한 문장을 한 줄로 끊어 반드시 18~22줄을 채워라. 덩어리 ①~④를 5~6줄·5~6줄·6~7줄·1줄로 풀어라. ' : ' ') + ' 첫 줄 판정 직답 → 4(원인)→1(현재)→6(결과) 타임라인 → 3(내면)↔5(드러난 것 / 앞으로 할 행동) 대비 → 2(장애 / 전체 분위기)+1(현재) → 화선 1·2 → 본문 끝은 빈 위로·질문형 마무리 없이 평서문 정리. [조언] 1줄. 카드 이름 0~1번, 마침표·~더라·사주·내부 태그 금지. 화선은 판정에 쓰지 마라. 본문 끝 질문("~볼까?"·"~있어?")·빈 위로("참 애많았어"·"지치지 말고"·"~으면 좋겠어") 금지. 질문에 없는 차단·싸움 단정 금지.' + (hasRecentPushback() ? ' 내담자가 직전에 반박·정정으로 예민했으니 질문 없이 평서문으로 닫아라.' : '');
+              if (state.readingFor === 'bundle4' && y2027Active()) retryStruct = Y2027_RETRY_STRUCT_696 + (retryFails.some(function(f){ return f.indexOf('길이 오류') >= 0; }) ? ' 본문 줄 수가 18~24줄 밖이다 — 한 문장을 한 줄로 끊어 반드시 18~24줄을 채워라. ' : '') + ' 첫 줄은 ① 전체 판 한 줄 → ② 정리 2장 → ③ 유지 2장 + 집중 2장 → ④ 화선 최대 지뢰 1장(언제·어디서 터지는지) → [조언] 1줄. 마침표·%·점수·"뺄 것·걸 것·버릴 것·밀 것·손절·베팅" 0, 카드 이름 0~1번.';
+              else if (state.readingFor === 'bundle4' && miniReadingActive()) retryStruct = MINI_RETRY_STRUCT_694 + ' ' + MINI_LINE_SCAFFOLD_695 + (retryFails.some(function(f){ return f.indexOf('길이 오류') >= 0; }) ? ' 본문 줄 수가 18~22줄 밖이다 — 두 문장을 한 줄로 합치지 말고 한 문장을 한 줄로 끊어 반드시 18~22줄을 채워라. 덩어리 ①~④를 5~6줄·5~6줄·6~7줄·1줄로 풀어라. ' : ' ') + ' 첫 줄 판정 직답 → 4(원인)→1(현재)→6(결과) 타임라인 → 3(내면)↔5(드러난 것 / 앞으로 할 행동) 대비 → 2(장애 / 전체 분위기)+1(현재) → 화선 1·2 → 본문 끝은 빈 위로·질문형 마무리 없이 평서문 정리. [조언] 1줄. 카드 이름 0~1번, 마침표·~더라·사주·내부 태그 금지. 화선은 판정에 쓰지 마라. 본문 끝 질문("~볼까?"·"~있어?")·빈 위로("참 애많았어"·"지치지 말고"·"~으면 좋겠어") 금지. 질문에 없는 차단·싸움 단정 금지.' + (hasRecentPushback() ? ' 내담자가 직전에 반박·정정으로 예민했으니 질문 없이 평서문으로 닫아라.' : '');
               else if (state.readingFor === 'bundle4' && choiceReadingActive()) retryStruct = CHOICE_RETRY_STRUCT_695 + (retryFails.some(function(f){ return f.indexOf('길이 오류') >= 0; }) ? ' 본문 줄 수가 16~20줄 밖이다 — 한 문장을 한 줄로 끊어 반드시 16~20줄을 채워라. ① 현재 2~3줄 ② A안 5~6줄 ③ B안 5~6줄 ④ 비교 결론 3~4줄. ' : ' ') + ' 첫 줄은 어느 쪽이 더 나은지 방향 직답 → ① 현재(출발점) → ② A안 흐름(A과정→A결과+화선 A) → ③ B안 흐름(B과정→B결과+화선 B) → ④ A vs B 정면 비교 결론(어느 쪽이 낫고 대가가 뭔지) → [조언] 1줄(결정 행동 1개). 양비론·회피 금지. 마침표·~더라·사주·자리 번호·빈 위로·질문형 마무리 금지. 질문의 A와 B 선택지를 첫 덩어리에서 밝혀라.' + (hasRecentPushback() ? ' 내담자가 직전에 반박·정정으로 예민했으니 질문 없이 평서문으로 닫아라.' : '');
               else if (state.readingFor === 'bundle4') retryStruct = (retryFails.some(function(f){ return f.indexOf('길이 오류') >= 0; }) ? '줄 수가 모자란다 — ①결론 1줄 ②표면 상황 2줄 ③속 이유 2줄 ④현실 변수·화선 1줄 ⑤다정 1줄 ⑥질문 1줄, [조언] 줄은 빼고 본문 합계 8~9줄로 줄을 끊어 써라. ' : '') + '속마음이면 7~9줄, 그 외 본 리딩은 8~9줄(최소 8줄, 맨 마지막 다정 1줄 포함), 문장마다 줄바꿈이다. 결론 1줄(직구) → 지난 일(원인 카드)의 구체적 장면 1~2줄 → 성향·속마음(의식/무의식) 2~3줄 → 현실 행동 예측·대비 1~2줄 → 마무리(질문 1개 또는 짧은 평서문)로 촘촘하게 써라. 첫 줄 다음 1~2줄에 둘 사이에 실제로 어떤 일이 있었는지(대상이 본인이면 네가 반복해 온 패턴)를 장면으로 먼저 맞히고, 키워드·표제어(역할 분담·중개 경로·결·층위)를 그대로 옮기지 마라. 카드마다 뜻을 붙이지 말고 뽑힌 카드 네 장이 만나 생기는 장면 하나로 합쳐라. 본문 전체는 직설 팩폭·현실 장면으로 쓰고, 본문 마지막 두 줄은 맨 마지막 다정 1줄(담백하게 마음 어루만져 주기 — "힘내"·오글거리는 위로 금지) → 부담 없는 다음 질문 1줄로 닫아라(질문 없이 끊기·무거운 질문·숙제형 질문 금지). 재회는 가능성(높음/반반/낮음)+걸리는 이유로만 말하고 "다시 잘 될 수 있어" 확정 단정 금지. 컵 10은 삶에 자리 잡은 관계·소속감·완성도로 읽고 헤어진 상대 속마음에서 "그리워한다"로 축약하지 마라. 코트 카드가 나왔으면 그 사람 성향부터 먼저 짚고, 재회·연락·속마음에서 컵 10·컵 6·연인·미련이 나왔으면 ① 나(사람 자체) 그리움 ② 지나간 관계·익숙함 아쉬움 ③ 다시 맞춰 갈 의사·행동을 갈라 말해라. 카드 이름은 꼭 짚을 핵심 0~1개만(최대 1번, 0번도 됨) 부르고 나머지는 이름 없이 장면으로 녹여라(카드명+처럼 나열 금지). 내담자가 말하지 않은 상황·숫자·감정은 전부 빼라. 가운데는 한 사람 이야기로 앞 문장이 다음 문장의 이유가 되게 이어라. 조언은 한 문장, 조건·기준·받을 방식 중 하나를 박아라(선을 정해 둬 같은 상투 문구 금지). 본문이 열린·화해 쪽이면 [조언]에 "선 긋고 거리를 지켜·차단해" 금지, 본문이 닫힌 결이면 [조언]에 "먼저 손 내밀어·연락해" 금지. 화선이 사약·칼부림·문전박대·부러진 비녀면 본문·[조언]에 "한 번만 지켜봐·신호를 보낼 때까지·먼저 움직일 때까지·기다려봐" 금지(37 자객은 "맞게 대비"). [조언] ~라 명령조 금지, "~할 것 같아?" 역질문 금지(→ ~볼까?). 마지막 줄은 질문 1개 또는 짧은 평서문이고, 질문은 아직 안 본 다음 궁금증 하나만 대상에 맞게 묻는다. 행동 선택지나 내담자 심리 찌르기는 쓰지 마라. 첫 줄 판정만 빼고 전부 ~야·~해·~지·~거야 입말로 끝내고 ~다·~는다·~했다 문장체는 쓰지 마라. 명사를 길게 쌓지 말고 동사로 바로 말해라. 웨이트 3장(원인→현재→결과)이 줄기이고 화선은 "조언이거나 결과카드 밑받침"(1~2문장)으로만 쓰며 화선이 리딩을 삼키지 마라. 원소 흐름으로 세 장을 한 편의 이야기로 잇고 짜집기·교과서 번역체를 쓰지 마라. ' + subjectDirective() + (hasRecentPushback() ? ' 내담자가 직전에 반박·정정으로 예민했으니 질문 없이 평서문으로 닫아라.' : '') + (state.timingQuestion ? ' 시기 질문이니 시기 감각을 첫 줄이나 두 번째 줄에 직접 말해라.' : '') + (state.flipBridge ? ' 앞 판정과 반대 결로 뒤집혔으니 앞 리딩과 달라진 이유를 1줄로 브리지해라.' : '')
                   + ' 본문을 다 쓴 뒤 맨 끝에 [조언] 지금 네가 챙길 현실 행동 1줄(한 줄 60자 안, 질문·훈계·마침표 금지)만 붙여라(본문 줄 수에 넣지 마라. [키워드] 태그 줄은 쓰지 않는다). 법·제도는 아는 사실만 정확히 말하고, 확인 경로 안내는 수당·주휴수당·퇴직금·체불·임금·부당해고·근로기준법·계약서·위약금 같은 법적 쟁점을 내담자가 꺼냈거나 리딩이 다룰 때만 붙여라(고용노동부(1350)·노무사, 동업·투자·계약·부동산·임대차·채권은 변호사·세무사). 일반 이직·상사 스트레스 질문에는 쓰지 마라 — 조항·예외를 지어내지 마라. 병명·진단·약·치료·임신 같은 의료는 아예 쓰지 마라.';
@@ -9013,6 +9305,7 @@
         }
         showError(err);
       } finally {
+        state.tailExplainOnly696 = false;
         busy = false;
         updateComposer();
         scrollBottom();
@@ -9237,7 +9530,7 @@
     return pick;
   }
 
-  function sendUserText(text){
+  function sendUserText(text, skipChoice696){
     var t = String(text || '').trim();
     if (!t || busy || pendingDraw || state.gateBusy) return;
     var rk = riskKind(t);
@@ -9303,21 +9596,22 @@
       scrollBottom();
       return;
     }
-    /* 카드 뽑기 전(첫 질문·되묻기 답)은 보낼 때 차감하지 않는다 — 카드 4장을 다 뽑아 리딩을 전달할 때 서버에서 1개 차감 */
-    /* 카드를 이미 뽑은 뒤의 꼬리질문·추가 대화는 리딩을 전달하는 순간 서버에서 1개 차감 */
+    /* v69.6.0: 새 카드를 뽑는 질문에만 엽전 차감 · 같은 판 카드로 답하는 꼬리질문은 무료(판당 최대 3회)
+       후속 입력은 뽑기 전 최종 선택 시트(원래 카드로 설명 무료 / 새 카드로 뽑기 유료)를 먼저 띄운다 — 고르기 전 차감 0 */
     var isTailTurn = (state.phase === 'complete');
     if (!isTailTurn) state.holdFollowup692 = false;
     if (isTailTurn){
-      if (!isReviewBypass() && coins <= 0){
-        inputEl.value = t;
-        autoGrow();
-        if (!isLoggedIn()) showLoginModal('tail'); else showNeedCharge();
+      if (!skipChoice696 && !state.tailExplainOnly696){
+        y696OpenTailChoice(t);
         return;
       }
-      /* 로그인 사용자는 서버 잔액이 기준이라 여기서 로컬로 빼지 않는다 (전달 직전 spend_coin RPC가 차감) */
-      state.pendingCharge = isReviewBypass() ? 0 : 1;
-      if (!isReviewBypass() && !isLoggedIn()){ coins -= 1; saveCoins(); }
-      else updateCoinUI();
+      if (!isReviewBypass() && tailFreeRemain() <= 0 && !state.tailExplainOnly696){
+        state.pendingCharge = 0;
+        addAIMsg('이 판 무료 질문은 여기까지야 · 새 카드로 다시 볼 수 있어');
+        addNewCardsButton();
+        return;
+      }
+      state.pendingCharge = 0;
     } else if (!isReviewBypass() && !isLoggedIn() && state.phase === 'intake'){
       if (!isReviewBypass() && coins <= 0){
         /* 비로그인 무료 체험 엽전(시범판 2개)을 이미 다 쓴 상태 — 다음 질문부터는 로그인 유도 */
@@ -9457,7 +9751,7 @@
       state.redrawRefuse = _redrawInsist;
       /* v67: 주체 정정("내 속마음이라고"·"그 사람 말고 내 속마음") — 정정 문장을 그대로 새 질문으로 삼지 않고,
          원래 주제(속마음)를 살린 채 주체만 내 쪽으로 바꿔 다시 뽑는다 */
-      if (isSubjectCorrection67(t)){
+      if (isSubjectCorrection67(t) && !state.tailExplainOnly696){
         state.pendingCharge = 0;
         if (!isReviewBypass() && !isLoggedIn()){ coins += 1; saveCoins(); }
         var _prevCore67 = (state.readingState && state.readingState.coreTopic) || coreTopicOf(state.question || '') || '속마음';
@@ -9520,7 +9814,7 @@
       var _lastSp6953 = (state.drawInfo && state.drawInfo.spread) || 'basic';
       var _curSp6953 = (state.spread === 'mini' || state.spread === 'choice') ? state.spread : 'basic';
       var _deepAsk6953 = isDrawConsent67(t) || /(?:(?:더|한\s*번\s*더)\s*(?:깊게|깊이|자세히|자세하게|제대로|디테일|풀어서)|깊게\s*봐|자세히\s*봐|제대로\s*봐|디테일하게|다시\s*봐\s*줘|새로\s*봐\s*줘)/.test(t);
-      if (_curSp6953 !== _lastSp6953 && _deepAsk6953){
+      if (_curSp6953 !== _lastSp6953 && _deepAsk6953 && !state.tailExplainOnly696){
         state.pendingCharge = 0;
         if (!isReviewBypass() && !isLoggedIn()){ coins += 1; saveCoins(); }
         var _mName6953 = _curSp6953 === 'mini' ? '미니 켈틱' : (_curSp6953 === 'choice' ? '양자택일' : '기본');
@@ -9548,7 +9842,7 @@
         return;
       }
       /* v53.2: 앞 턴이 자기 마음 토로 + '뽑아볼까?' 제안이었고 사용자가 응/봐줘/뽑아라고 답하면 그때 새 카드 드로어를 연다 */
-      if (state.ventPending && isVentConsent(t) && state.readingState){
+      if (state.ventPending && isVentConsent(t) && state.readingState && !state.tailExplainOnly696){
         var _vt = state.ventTopic || state.readingState.coreTopic || null;
         state.pendingCharge = 0;
         if (!isReviewBypass() && !isLoggedIn()){ coins += 1; saveCoins(); }
@@ -9757,6 +10051,7 @@
 
   function newTopicOf(t){
     if (state.phase !== 'complete' || !state.readingState) return null;
+    if (state.tailExplainOnly696) return null; /* v69.6.0: '원래 카드로 설명' 무료 선택 턴 — 새 주제라도 새 뽑기 금지 */
     /* v57: 반박·모순 지적 턴은 새 주제 전환이 아니다 — 안에 '연락' 같은 단어가 있어도 최우선으로 막는다 */
     if (isPushbackTurn(t)) return null;
     /* v53.3: 관계·상황 배경 정정은 새 주제가 아니다 — 기존 카드로 즉시 재리딩 */
@@ -9844,6 +10139,11 @@
   var DRAWER_DECK = {};
 
   function openDrawer(draw){
+    /* v69.6.0: 새 카드를 뽑는 드로어를 열기 전에 최종 선택 시트를 먼저 — 고르기 전에는 엽전 차감 0 */
+    if (draw && draw.deck === 'waite' && !draw.__dc696 && !(state && state.phase === 'must_hwaseon')){
+      y696OpenChoice({ hasPrior: false, tail: false, text: '', draw: draw });
+      return;
+    }
     pendingDraw = true;
     state.pending = draw;
     updateComposer();
@@ -10845,6 +11145,7 @@
   }
   function _coreRetry693(f){
     if (String(f).indexOf('[note]') === 0) return false;
+    if (String(f || '').indexOf('[2027 진단서]') >= 0) return true; /* v69.6.0 */
     if (/(프롬프트 용어 메타|양자택일 비교|창작 기간|단답 과잉 비난)/.test(String(f || ''))) return true; /* v69.3.8 */
     if (/맥락 없는 단정/.test(String(f || ''))) return true; /* v69.4.0: 질문에 없는 차단·싸움 단정(환각)도 재생성 */
     if (/(빈 위로 조언|거의 반복|카드 도상 설명투|소드 에이스 결|복합 질문 주체 누락|양자택일 판정 뒤집힘|꼬리 재탕|후속 답 밀도|교황 악역화|펜타클 왕 악역화|없는 과거 행동 단정|압박 질문 마무리|뻔한 위로 표현|자리 이름 노출|극단 과장|카드명 노출|연애 전용어|선택지 서사|방어 반복|양비론|빈 조언)/.test(String(f || ''))) return true; /* v69.3.9 · v69.5.3 */
@@ -12009,6 +12310,7 @@
   composerEl.addEventListener('submit', function(e){
     e.preventDefault();
     if (isGuestFreeLocked()){ showLoginModal('free'); return; } /* v69.3.8: 무료 소진 선제 안내 */
+    if (y696ChoiceOpen()) return; /* v69.6.0: 뽑기 전 최종 선택 시트가 열려 있으면 먼저 고르게 */
     if (busy || pendingDraw) return;
     /* iOS Safari 한글 조합 중에 값이 덜 반영되는 것을 막기 위해 blur로 조합을 먼저 확정 */
     if (document.activeElement === inputEl) inputEl.blur();
@@ -12023,6 +12325,1086 @@
     if (busy) return;
     newChat();
   });
+
+
+  /* ═════════════════════════ v69.6.0: 뽑기 전 최종 선택 시트 (원래 카드로 설명 무료 / 기본 1 · 미니 켈틱 2 · 양자택일 2 · 2027 진단서 4) ═════════════════════════ */
+  var DC696 = { ctx: null };
+  function y696El(id){ return document.getElementById(id); }
+  function y696ChoiceOpen(){ var sh = y696El('drawChoiceSheet'); return !!(sh && !sh.hidden); }
+  function y696CloseChoice(){ var sh = y696El('drawChoiceSheet'); if (sh) sh.hidden = true; DC696.ctx = null; }
+  function y696CancelChoice(){
+    var ctx = DC696.ctx;
+    y696CloseChoice();
+    if (ctx && ctx.text && !inputEl.value){ inputEl.value = ctx.text; try { autoGrow(); } catch(e){} }
+    updateComposer();
+  }
+  function y696OpenTailChoice(t){
+    var remain = tailFreeRemain();
+    if (remain <= 0){
+      /* 상한 도달 시에만 이 안내를 띄운다 */
+      addAIMsg('이 판 무료 질문은 여기까지야 · 새 카드로 다시 볼 수 있어');
+      scrollBottom();
+    }
+    y696OpenChoice({ hasPrior: true, tail: true, text: t, draw: null });
+  }
+  function y696OpenChoice(ctx){
+    DC696.ctx = ctx;
+    var hasPrior = !!ctx.hasPrior, remain = tailFreeRemain();
+    y696El('dcTitle').textContent = hasPrior ? '어떻게 볼까' : '몇 장으로 뽑을까';
+    y696El('dcSub').textContent = hasPrior
+      ? (remain > 0 ? '이 판 꼬리질문은 3회까지 무료야 · 새 카드를 뽑는 질문에만 엽전이 차감돼' : '이 판 무료 질문은 여기까지야 · 새 카드로 다시 볼 수 있어')
+      : '새 카드를 뽑는 질문에만 엽전이 차감돼 · 고르기 전에는 차감되지 않아';
+    var box = y696El('dcOpts'); box.innerHTML = '';
+    var opts = [];
+    if (hasPrior) opts.push({ key:'free', label:'원래 카드로 설명 · 무료 (남은 ' + remain + '/' + TAIL_FREE_CAP + '회)', sub:'지금 뽑은 카드 그대로 이어서 설명해 줄게', disabled: remain <= 0 });
+    opts.push({ key:'basic', label:'기본 3+1장 · 1개', sub:'웨이트 3장 + 화선 1장 · 핵심 직답' });
+    opts.push({ key:'mini', label:'미니 켈틱 6+2장 · 2개', sub:'웨이트 6장 + 화선 2장 · 18줄 심화' });
+    opts.push({ key:'choice', label:'양자택일 5+2장 · 2개', sub:'웨이트 5장 + 화선 2장 · A vs B 비교' });
+    if (!hasPrior) opts.push({ key:'y2027', label:'2027 진단서 6+1장 · 4개', sub:'정리 2 · 유지 2 · 집중 2 · 화선 최대 지뢰 1 = 7장 진단서' });
+    var cur = (state && state.spread) || 'basic';
+    opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'dc-opt'; b.setAttribute('data-dc', o.key);
+      if (o.key === 'free') b.classList.add('dc-free');
+      if (o.key === cur && o.key !== 'free' && o.key !== 'y2027') b.classList.add('dc-cur');
+      b.innerHTML = '<b>' + esc(o.label) + '</b><span>' + esc(o.sub || '') + '</span>';
+      if (o.disabled) b.disabled = true;
+      b.addEventListener('click', function(){ y696PickChoice(o.key); });
+      box.appendChild(b);
+    });
+    var sh = y696El('drawChoiceSheet'); if (sh) sh.hidden = false;
+    updateComposer();
+  }
+  function y696PickChoice(key){
+    var ctx = DC696.ctx; if (!ctx) return;
+    var text = ctx.text || '';
+    y696CloseChoice();
+    if (key === 'free'){
+      if (tailFreeRemain() <= 0) return;
+      state.tailExplainOnly696 = true;
+      sendUserText(text, true);
+      return;
+    }
+    if (key === 'y2027'){
+      if (!isReviewBypass() && !isLoggedIn()){ showLoginModal('y2027'); return; }
+      if (!isReviewBypass() && coins < Y27_COST){ openChargeModal(); return; }
+      state.spread = 'y2027';
+      updateSpreadToggleUI();
+      y27Open();
+      return;
+    }
+    var need = (key === 'mini' || key === 'choice') ? 2 : 1;
+    if (!isReviewBypass() && coins < need){
+      if (!isLoggedIn()) showLoginModal(coins <= 0 ? 'free' : 'charge');
+      else openChargeModal();
+      return;
+    }
+    state.spread = key;
+    updateSpreadToggleUI();
+    /* 원래 요청된 드로어가 고른 방식과 같으면 라벨을 그대로 재사용 */
+    var d = null;
+    if (ctx.draw && ctx.draw.deck === 'waite' && ((key === 'mini' && ctx.draw.spread === 'mini') || (key === 'choice' && ctx.draw.spread === 'choice') || (key === 'basic' && ctx.draw.spread === 'basic'))) d = ctx.draw;
+    if (!d) d = key === 'mini' ? makeDraw('waite', 6, MINI_W_LABELS)
+          : (key === 'choice' ? makeDraw('waite', 5, CHOICE_W_LABELS) : makeDraw('waite', 3, ['원인','현재','결과']));
+    d.__dc696 = true;
+    if (ctx.tail){
+      /* 같은 판 뒤 새 카드 뽑기 — 새 리딩으로 전환(차감은 리딩 전달 때 payAndRequestBundle에서 1·2개) */
+      state.tailExplainOnly696 = false;
+      state.suppressDrawOnce = false; state.holdFollowup692 = false;
+      state.userTexts = [text];
+      state.question = text;
+      state.parsedQuestion = null;
+      state.pendingTopicCore = coreTopicOf(text) || (state.readingState && state.readingState.coreTopic) || state.pendingTopicCore || null;
+      state.phase = 'intake';
+      state.readingFor = null;
+      state.readingState = null;
+      state.lastHwaseonName = null;
+      state.drawInfo = null;
+      state.intakeNoDraw = 0;
+      state.pendingUserText = null;
+      state.ventPending = false; state.ventTopic = null; state.ventText = '';
+      state.pushbackTurn = false; state.pushbackDrawSuppressed = false; state.redrawRefuse = false; state.contextCorrection = false;
+      state.clarify66 = null; state.clarifyAnswered67 = false; state.clarifyAsked67 = false; state.clarifyKind67 = null; state.pendingDraw67 = null; state.detailAsked688 = false; state.helperCard688 = null;
+      addUserMsg(text);
+      contents.push({ role:'user', parts:[{ text: text }] });
+      openDrawer(d);
+      return;
+    }
+    openDrawer(d);
+  }
+  (function(){
+    var sh = y696El('drawChoiceSheet'); if (!sh) return;
+    sh.addEventListener('click', function(e){ if (e.target === sh) y696CancelChoice(); });
+    var c = y696El('dcClose'); if (c) c.addEventListener('click', y696CancelChoice);
+  })();
+
+  /* ═══════════════════════════════════════════════════════════════════════════════
+     v69.6.0: 2027 첫 3개월 진단서 모드 (엽전 4개 · 정리2·유지2·집중2·화선 최대 지뢰1 = 7장)
+     — 오버레이 흐름: 주제 4택 + 한 줄 고민 → 4단계 뽑기(78/50장 겹침 스프레드) → 수묵 3축·1~3월 선·7장·AI 자동 해석(18~24줄 + [조언] 1줄) → PNG 1080×1920(고민 제외)
+     ═══════════════════════════════════════════════════════════════════════════════ */
+  var Y27_COST = 4;
+  var Y27_EL_KO = { major:'메이저', wands:'완드', cups:'컵', swords:'소드', pentacles:'펜타클' };
+  var Y27_TOPICS = {
+    love:   { label:'연애 · 재회', keys:['contact','reunion','mind'], prompts:[
+      '앞으로 3개월, 놓아야 할 미련 · 정리할 연락 2장',
+      '지켜야 할 선 · 남길 마음 2장',
+      '새로 마음 줄 인연 · 움직일 한 수 2장',
+      '앞으로 3개월 최대 지뢰 1장' ] },
+    work:   { label:'일 · 돈', keys:['work','money'], prompts:[
+      '접을 일 · 정리할 욕심 2장',
+      '버틸 자리 · 유지할 돈 2장',
+      '집중할 판 · 넣어볼 한 수 2장',
+      '앞으로 3개월 최대 지뢰 1장' ] },
+    people: { label:'인간관계', keys:['mind','contact'], prompts:[
+      '정리할 사람 · 접을 정도 2장',
+      '유지할 사람 · 남길 거리 2장',
+      '집중할 자리 · 넓혀볼 관계 2장',
+      '앞으로 3개월 최대 지뢰 1장' ] },
+    all:    { label:'전체', keys:['contact','reunion','mind','money','work'], prompts:[
+      '앞으로 3개월에 정리할 것 2장',
+      '앞으로 3개월에 유지할 것 2장',
+      '앞으로 3개월에 집중할 것 2장',
+      '앞으로 3개월 최대 지뢰 1장' ] }
+  };
+  var Y27_STEPS = [
+    { key:'cut',  role:'정리', title:'정리', deck:'waite',   count:2, tag:'웨이트 2장' },
+    { key:'keep', role:'유지', title:'유지', deck:'waite',   count:2, tag:'웨이트 2장' },
+    { key:'bet',  role:'집중', title:'집중', deck:'waite',   count:2, tag:'웨이트 2장' },
+    { key:'mine', role:'지뢰', title:'최대 지뢰 · 화선', deck:'hwaseon', count:1, tag:'화선 1장' }
+  ];
+  var Y27 = { open:false, step:0, topic:'all', worry:'', picks:{ cut:[], keep:[], bet:[], mine:[] },
+    order:{ waite:[], hwaseon:[] }, result:null, autoBusy:false, aiBusy:false,
+    reading:{ body:'', advice:[] }, aiErr:false, raf:0, topicBound:false };
+  function y2027Active(){ try { return !!(state && state.drawInfo && state.drawInfo.spread === 'y2027'); } catch(e){ return false; } }
+  function y27El(id){ return document.getElementById(id); }
+  function y27Shuffle(arr){ for (var i = arr.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+  function y27Wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function y27CardsOf(deck){
+    if (deck === 'waite') return (waiteCards || []).slice();
+    return (hwaseonCards || []).filter(function(c){ return c && isValidHwaseonCard68(c); });
+  }
+  function y27ResetOrder(){
+    Y27.order.waite = y27Shuffle(y27CardsOf('waite'));
+    Y27.order.hwaseon = y27Shuffle(y27CardsOf('hwaseon'));
+  }
+  function y27DisplayName(){
+    var n = '';
+    try { n = displayName(); } catch(e){}
+    if (!n || n === '회원') return '회원';
+    return String(n).slice(0, 12);
+  }
+  function y27ResetFlow(){
+    Y27.step = 0;
+    Y27.picks = { cut:[], keep:[], bet:[], mine:[] };
+    Y27.result = null; Y27.autoBusy = false; Y27.aiBusy = false; Y27.aiErr = false;
+    Y27.reading = { body:'', advice:[] };
+    y27ResetOrder();
+  }
+  function y27SyncTopicUI(){
+    var box = y27El('y27Topics'); if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('.y27-topic'), function(b){
+      var on = b.getAttribute('data-topic') === Y27.topic;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  function y27ShowScreen(id){
+    ['y27ScrForm','y27ScrDraw','y27ScrResult'].forEach(function(sid){
+      var el = y27El(sid); if (el) el.classList.toggle('active', sid === id);
+    });
+    var fl = y27El('y2027Flow'); if (fl) fl.scrollTop = 0;
+  }
+  function y27Open(){
+    var fl = y27El('y2027Flow'); if (!fl) return;
+    fl.hidden = false; Y27.open = true;
+    y27ResetFlow();
+    if (!Y27.topicBound){
+      Y27.topicBound = true;
+      var box = y27El('y27Topics');
+      if (box) box.addEventListener('click', function(e){
+        var b = e.target && e.target.closest ? e.target.closest('.y27-topic') : null;
+        if (!b) return;
+        Y27.topic = b.getAttribute('data-topic') || 'all';
+        y27SyncTopicUI();
+      });
+      var w = y27El('y27Worry');
+      if (w) w.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); y27Start(); } });
+      var st = y27El('y27Start'); if (st) st.addEventListener('click', y27Start);
+      var cl = y27El('y27Close'); if (cl) cl.addEventListener('click', y27Close);
+      var c2 = y27El('y27DrawClose'); if (c2) c2.addEventListener('click', y27Close);
+      var c3 = y27El('y27ResultClose'); if (c3) c3.addEventListener('click', y27Close);
+      var ag = y27El('y27Again'); if (ag) ag.addEventListener('click', function(){ y27ResetFlow(); y27SyncTopicUI(); y27ShowScreen('y27ScrForm'); });
+      var au = y27El('y27Auto'); if (au) au.addEventListener('click', y27AutoStep);
+      var aa = y27El('y27AutoAll'); if (aa) aa.addEventListener('click', y27AutoAll);
+      var nx = y27El('y27Next'); if (nx) nx.addEventListener('click', function(){
+        if (Y27.autoBusy || Y27.aiBusy) return;
+        if (Y27.step < 3) { y27EnterStep(Y27.step + 1); }
+        else y27FinishDraw();
+      });
+      var ud = y27El('y27Undo'); if (ud) ud.addEventListener('click', y27Undo);
+      var sh = y27El('y27Shuffle'); if (sh) sh.addEventListener('click', y27ShuffleStep);
+      var tr = y27El('y27Tray');
+      if (tr) tr.addEventListener('scroll', function(){
+        if (Y27.raf) return;
+        Y27.raf = requestAnimationFrame(function(){ Y27.raf = 0; y27UpdateCenter(); });
+      }, { passive:true });
+      var sl = y27El('y27Slider');
+      if (sl) sl.addEventListener('input', function(){
+        var idx = Number(this.value) || 0; var t = y27El('y27Tray'); var stride = y27TrayStride();
+        t.scrollLeft = idx * stride; y27UpdateCenter();
+      });
+      var slL = y27El('y27SlL'); if (slL) slL.addEventListener('click', function(){ y27GoCard((Number(y27El('y27Slider').value) || 0) - 1); });
+      var slR = y27El('y27SlR'); if (slR) slR.addEventListener('click', function(){ y27GoCard((Number(y27El('y27Slider').value) || 0) + 1); });
+      var eL = y27El('y27EdgeL'); if (eL) eL.addEventListener('click', function(){ y27GoCard((Number(y27El('y27Slider').value) || 0) - 1); });
+      var eR = y27El('y27EdgeR'); if (eR) eR.addEventListener('click', function(){ y27GoCard((Number(y27El('y27Slider').value) || 0) + 1); });
+      var pg = y27El('y27PngBtn'); if (pg) pg.addEventListener('click', y27SavePng);
+    }
+    var wi = y27El('y27Worry'); if (wi) wi.value = '';
+    Y27.worry = '';
+    y27SyncTopicUI();
+    y27ShowScreen('y27ScrForm');
+  }
+  function y27Close(){
+    Y27.open = false; Y27.autoBusy = false;
+    var fl = y27El('y2027Flow'); if (fl) fl.hidden = true;
+  }
+  function y27CanStart(){
+    if (!isReviewBypass() && !isLoggedIn()){ showLoginModal('y2027'); return false; }
+    if (!isReviewBypass() && coins < Y27_COST){ showCreditsNeededY27(); return false; }
+    return true;
+  }
+  function showCreditsNeededY27(){
+    try { addAIMsg('2027 진단서는 엽전 ' + Y27_COST + '개가 필요해<br>엽전을 충전하면 바로 진단서를 볼 수 있어'); } catch(e){}
+    openChargeModal();
+  }
+  function y27Start(){
+    if (Y27.aiBusy) return;
+    if (!y27CanStart()) return;
+    var w = y27El('y27Worry');
+    Y27.worry = w ? String(w.value || '').trim().slice(0, 40) : '';
+    y27ResetFlow();
+    y27EnterStep(0);
+    y27ShowScreen('y27ScrDraw');
+  }
+  /* ── 뽑기 단계 ── */
+  function y27EnterStep(i){
+    Y27.step = i;
+    y27RenderStepHeader(); y27RenderPicks(); y27BuildTray(); y27UpdateProgress(); y27UpdateButtons();
+  }
+  function y27RenderStepHeader(){
+    var st = Y27_STEPS[Y27.step];
+    y27El('y27StepCount').textContent = 'STEP ' + (Y27.step + 1) + ' / 4';
+    y27El('y27StepTitle').textContent = st.title;
+    y27El('y27StepTag').textContent = st.tag;
+    y27El('y27StepPrompt').textContent = Y27_TOPICS[Y27.topic].prompts[Y27.step];
+    var pg = document.querySelector('.y27-prog'); if (pg) pg.classList.toggle('mine', st.key === 'mine');
+  }
+  function y27PicksTotal(){ return Y27.picks.cut.length + Y27.picks.keep.length + Y27.picks.bet.length + Y27.picks.mine.length; }
+  function y27UpdateProgress(){
+    var st = Y27_STEPS[Y27.step], have = Y27.picks[st.key].length;
+    y27El('y27PStepTxt').textContent = '이 단계 ' + have + ' / ' + st.count + '장';
+    y27El('y27PStep').style.width = (have / st.count * 100) + '%';
+    var tot = y27PicksTotal();
+    y27El('y27PTotalTxt').textContent = '전체 ' + tot + ' / 7';
+    y27El('y27PTotal').style.width = (tot / 7 * 100) + '%';
+  }
+  function y27UpdateButtons(){
+    var st = Y27_STEPS[Y27.step], have = Y27.picks[st.key].length, done = have >= st.count;
+    var lock = Y27.autoBusy || Y27.aiBusy;
+    y27El('y27Undo').disabled = lock || y27PicksTotal() === 0;
+    y27El('y27Shuffle').disabled = lock || have === 0;
+    y27El('y27Auto').hidden = done;
+    y27El('y27Auto').disabled = lock;
+    y27El('y27AutoAll').disabled = lock || y27PicksTotal() >= 7;
+    y27El('y27Next').hidden = !done;
+    y27El('y27Next').disabled = lock;
+    if (done){
+      y27El('y27Next').textContent = Y27.step < 3
+        ? '다음 · STEP ' + (Y27.step + 2) + ' · ' + Y27_STEPS[Y27.step + 1].title + ' →'
+        : '2027 첫 3개월 진단서 열기 →';
+    }
+    var sl = y27El('y27Slider'); if (sl) sl.disabled = lock;
+  }
+  function y27RenderPicks(){
+    var st = Y27_STEPS[Y27.step], arr = Y27.picks[st.key], box = y27El('y27Picks');
+    box.innerHTML = '';
+    for (var i = 0; i < st.count; i++){
+      var card = arr[i];
+      var d = document.createElement('div');
+      d.className = 'y27-pslot ' + (card ? 'filled' : 'empty') + (st.key === 'mine' ? ' mine' : '');
+      var f = document.createElement('div'); f.className = 'frame';
+      if (card){
+        var im = document.createElement('img'); im.src = card.img; im.alt = card.name; f.appendChild(im);
+      } else {
+        f.textContent = st.count > 1 ? (st.role + ' ' + (i + 1)) : st.role;
+      }
+      var nm = document.createElement('div'); nm.className = 'pname';
+      nm.textContent = card ? card.name : '뽑을 자리';
+      d.appendChild(f); d.appendChild(nm);
+      box.appendChild(d);
+    }
+  }
+  /* 카드 더미 — 뒷면만, 뽑기 전에는 카드 이름이 DOM에 없다(aria-label도 '카드 N') */
+  function y27BuildTray(){
+    var st = Y27_STEPS[Y27.step];
+    var list = Y27.order[st.deck] || [];
+    var n = list.length;
+    var back = st.deck === 'waite' ? waiteBack : hwaseonBack;
+    var tray = y27El('y27Tray');
+    tray.innerHTML = '';
+    for (var i = 0; i < n; i++){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'y27-slot';
+      b.setAttribute('aria-label', '카드 ' + (i + 1));
+      b.setAttribute('data-i', String(i + 1));
+      var im = document.createElement('img');
+      im.className = 'back'; im.src = back; im.alt = '카드 ' + (i + 1); im.draggable = false;
+      b.appendChild(im);
+      (function(btn){
+        btn.addEventListener('click', function(){
+          if (Y27.autoBusy || Y27.aiBusy) return;
+          if (btn.classList.contains('taken')) return;
+          if (Y27.picks[Y27_STEPS[Y27.step].key].length >= Y27_STEPS[Y27.step].count) return;
+          y27DrawTo(btn);
+        });
+      })(b);
+      tray.appendChild(b);
+    }
+    var startIdx = Math.floor((n - 1) / 2);
+    y27El('y27Slider').max = String(Math.max(0, n - 1));
+    y27El('y27Slider').value = String(startIdx);
+    y27El('y27TrayCount').textContent = '전체 ' + n + '장 중 ' + (startIdx + 1) + '번째';
+    requestAnimationFrame(function(){
+      var stride = y27TrayStride();
+      tray.scrollLeft = startIdx * stride;
+      y27UpdateCenter();
+    });
+  }
+  function y27TrayStride(){
+    var ch = y27El('y27Tray').children;
+    if (ch.length < 2) return 48;
+    var d = ch[1].offsetLeft - ch[0].offsetLeft;
+    return d > 0 ? d : 48;
+  }
+  function y27UpdateCenter(){
+    var tray = y27El('y27Tray'), ch = tray.children;
+    if (!ch.length) return;
+    var stride = y27TrayStride();
+    var idx = Math.round(tray.scrollLeft / stride);
+    idx = Math.max(0, Math.min(ch.length - 1, idx));
+    for (var i = 0; i < ch.length; i++) ch[i].classList.toggle('center', i === idx);
+    y27El('y27Slider').value = String(idx);
+    y27El('y27TrayCount').textContent = '전체 ' + ch.length + '장 중 ' + (idx + 1) + '번째';
+  }
+  function y27GoCard(idx){
+    var tray = y27El('y27Tray'), ch = tray.children;
+    if (!ch.length) return;
+    idx = Math.max(0, Math.min(ch.length - 1, idx));
+    var stride = y27TrayStride();
+    try { tray.scrollTo({ left: idx * stride, behavior:'smooth' }); } catch(e){ tray.scrollLeft = idx * stride; }
+  }
+  function y27UsedIds(){
+    var all = [].concat(Y27.picks.cut, Y27.picks.keep, Y27.picks.bet, Y27.picks.mine);
+    return all.map(function(c){ return c.id; });
+  }
+  function y27PickCard(deck){
+    var used = y27UsedIds();
+    var avail = (Y27.order[deck] || []).filter(function(c){ return used.indexOf(c.id) < 0; });
+    if (!avail.length) return null;
+    return avail[Math.floor(Math.random() * avail.length)];
+  }
+  function y27RevealSlot(btn, card){
+    btn.classList.add('taken'); btn.disabled = true;
+    btn.setAttribute('aria-label', card.name);
+    var face = document.createElement('img');
+    face.className = 'face'; face.src = card.img; face.alt = card.name; face.draggable = false;
+    btn.appendChild(face);
+  }
+  function y27DrawTo(btn){
+    var st = Y27_STEPS[Y27.step];
+    if (Y27.picks[st.key].length >= st.count) return;
+    var card = y27PickCard(st.deck); if (!card) return;
+    Y27.picks[st.key].push(card);
+    y27RevealSlot(btn, card);
+    y27RenderPicks(); y27UpdateProgress(); y27UpdateButtons();
+  }
+  function y27FreeSlot(){
+    var tray = y27El('y27Tray'), free = [];
+    for (var i = 0; i < tray.children.length; i++) if (!tray.children[i].classList.contains('taken')) free.push(tray.children[i]);
+    if (!free.length) return null;
+    return free[Math.floor(Math.random() * free.length)];
+  }
+  function y27AutoStep(){
+    if (Y27.autoBusy || Y27.aiBusy) return;
+    var st = Y27_STEPS[Y27.step];
+    var need = st.count - Y27.picks[st.key].length;
+    if (need <= 0) return;
+    Y27.autoBusy = true; y27UpdateButtons();
+    var chain = Promise.resolve();
+    for (var k = 0; k < need; k++){
+      chain = chain.then(function(){
+        var btn = y27FreeSlot(); if (!btn) return;
+        var tray = y27El('y27Tray'); var idx = Array.prototype.indexOf.call(tray.children, btn);
+        try { tray.scrollTo({ left: idx * y27TrayStride(), behavior:'smooth' }); } catch(e){}
+        return y27Wait(200).then(function(){
+          var card = y27PickCard(st.deck); if (!card) return;
+          Y27.picks[st.key].push(card);
+          y27RevealSlot(btn, card);
+          y27RenderPicks(); y27UpdateProgress();
+          return y27Wait(380);
+        });
+      });
+    }
+    chain.then(function(){ Y27.autoBusy = false; y27UpdateButtons(); y27UpdateCenter(); });
+  }
+  function y27AutoAll(){
+    if (Y27.autoBusy || Y27.aiBusy) return;
+    if (y27PicksTotal() >= 7) return;
+    Y27.autoBusy = true; y27UpdateButtons();
+    (async function(){
+      try {
+        while (y27PicksTotal() < 7){
+          var cur = Y27_STEPS[Y27.step];
+          if (Y27.picks[cur.key].length >= cur.count){
+            if (Y27.step < 3){ y27EnterStep(Y27.step + 1); continue; }
+            break;
+          }
+          var card = y27PickCard(cur.deck);
+          if (!card) break;
+          var btn = y27FreeSlot();
+          if (btn){ y27RevealSlot(btn, card); var tray = y27El('y27Tray'); var idx = Array.prototype.indexOf.call(tray.children, btn); try { tray.scrollLeft = idx * y27TrayStride(); } catch(e){} }
+          Y27.picks[cur.key].push(card);
+          y27RenderPicks(); y27UpdateProgress();
+          await y27Wait(140);
+          var cc = Y27_STEPS[Y27.step];
+          if (Y27.picks[cc.key].length >= cc.count && Y27.step < 3){ await y27Wait(140); y27EnterStep(Y27.step + 1); }
+        }
+      } catch(e){ if (window.console) console.warn('[y27 autoall]', e && e.message); }
+      Y27.autoBusy = false; y27UpdateButtons();
+      y27FinishDraw();
+    })();
+  }
+  function y27Undo(){
+    if (Y27.autoBusy || Y27.aiBusy) return;
+    var key = Y27_STEPS[Y27.step].key;
+    if (Y27.picks[key].length === 0 && Y27.step > 0){ Y27.step--; key = Y27_STEPS[Y27.step].key; }
+    if (!Y27.picks[key].pop()) return;
+    y27RenderStepHeader(); y27RenderPicks(); y27BuildTray(); y27UpdateProgress(); y27UpdateButtons();
+  }
+  function y27ShuffleStep(){
+    if (Y27.autoBusy || Y27.aiBusy) return;
+    var st = Y27_STEPS[Y27.step], arr = Y27.picks[st.key];
+    while (arr.length){ var c = arr.pop(); Y27.order[st.deck].push(c); }
+    y27Shuffle(Y27.order[st.deck]);
+    y27BuildTray(); y27RenderPicks(); y27UpdateProgress(); y27UpdateButtons();
+  }
+  /* ── 3축 먹선·1~3월 흐름 계산 (standalone v2 로직 · 숫자 점수는 화면에 내보내지 않는다) ── */
+  var Y27_ACT_W = { block:[3,1,1], hold:[1,3,1], move:[1,1,3] };
+  var Y27_TONE_W = { warm:[0,0,1.5], steady:[0,1.5,0], neutral:[0.5,0.5,0.5], waver:[1.5,0,0], heavy:[2,0.5,0], cold:[1.5,0.5,0], sharp:[1.5,0,1] };
+  var Y27_SUIT_W = { wands:[0,0,1], cups:[0,1,0], swords:[1,0,0], pentacles:[0,0.5,0.5], major:[0.5,0.5,0.5] };
+  function y27Meta(card){
+    try {
+      var r = _wrag69(card && card.id);
+      if (r) return { act: r.act || 'hold', tone: r.tone || 'neutral', suit: (r.arcana === 'major' ? 'major' : (r.suit || 'major')), arcana: r.arcana || 'minor' };
+    } catch(e){}
+    return { act:'hold', tone:'neutral', suit:(card && card.suit) || 'major', arcana:(card && card.arcana) || 'minor' };
+  }
+  function y27ScoreCard(card){
+    var m = y27Meta(card);
+    var a = Y27_ACT_W[m.act] || [1,1,1];
+    var t = Y27_TONE_W[m.tone] || [0,0,0];
+    var s = Y27_SUIT_W[m.suit] || [0.5,0.5,0.5];
+    return [a[0] + t[0] + s[0], a[1] + t[1] + s[1], a[2] + t[2] + s[2]];
+  }
+  function y27ComputeResult(){
+    var cut = Y27.picks.cut, keep = Y27.picks.keep, bet = Y27.picks.bet, mine = Y27.picks.mine[0];
+    var six = cut.concat(keep, bet);
+    var raw = [0,0,0];
+    six.forEach(function(c){ var s = y27ScoreCard(c); raw[0] += s[0]; raw[1] += s[1]; raw[2] += s[2]; });
+    var rawMax = Math.max(raw[0], raw[1], raw[2]) || 1;
+    var len = raw.map(function(v){ return Math.round(30 + 70 * (v / rawMax)); });
+    var cutRaw = 0, keepRaw = 0, betRaw = 0;
+    cut.forEach(function(c){ cutRaw += y27ScoreCard(c)[0]; });
+    keep.forEach(function(c){ keepRaw += y27ScoreCard(c)[1]; });
+    bet.forEach(function(c){ betRaw += y27ScoreCard(c)[2]; });
+    var cN = Math.max(0, Math.min(1, cutRaw / 9)), kN = Math.max(0, Math.min(1, keepRaw / 9)), bN = Math.max(0, Math.min(1, betRaw / 9));
+    var mm = [ 74 - 44 * cN, 42 + 24 * kN + 12 * (1 - cN), 40 + 44 * bN ];
+    var strength = mine.verdict === 'NO' ? 1 : (mine.verdict === '조건부' ? 0.75 : 0.55);
+    var mineM = (Number(mine.num) - 1) % 3; if (mineM < 0) mineM = 0;
+    mm[mineM] -= 12 + 12 * strength;
+    mm = mm.map(function(v){ return Math.round(Math.max(12, Math.min(96, v))); });
+    var low = mm.indexOf(Math.min.apply(null, mm));
+    var el = { major:0, wands:0, cups:0, swords:0, pentacles:0 };
+    six.forEach(function(c){ var mt = y27Meta(c); var k = (mt.arcana === 'major') ? 'major' : mt.suit; el[k] = (el[k] || 0) + 1; });
+    return { cut:cut, keep:keep, bet:bet, mine:mine, six:six, len:len, m:mm, low:low, mineM:mineM, el:el };
+  }
+  function y27SmoothD(pts){
+    var d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++){
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+    }
+    return d;
+  }
+  function y27FlowSVG(R){
+    var xs = [68, 160, 252], yT = 16, yB = 120;
+    var pts = xs.map(function(x, i){ return { x:x, y:+(yB - (R.m[i] / 100) * (yB - yT)).toFixed(1) }; });
+    var d = y27SmoothD(pts);
+    var area = d + ' L 252 ' + yB + ' L 68 ' + yB + ' Z';
+    var dots = pts.map(function(p, i){
+      return i === R.low
+        ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="10" fill="rgba(194,75,67,.24)"/><circle cx="' + p.x + '" cy="' + p.y + '" r="4.4" fill="#c24b43"/>'
+        : '<circle cx="' + p.x + '" cy="' + p.y + '" r="3" fill="#101217" stroke="#eceae4" stroke-width="1.6"/>';
+    }).join('');
+    var labs = pts.map(function(p, i){
+      return '<text x="' + p.x + '" y="' + (yB + 18) + '" text-anchor="middle" font-size="9" font-weight="500" fill="' + (i === R.low ? '#e28078' : '#9d9991') + '">' + (i + 1) + '월</text>';
+    }).join('');
+    return '<svg class="y27-curve" viewBox="0 0 320 150" role="img" aria-label="1~3개월 흐름 선 그래프">'
+      + '<defs><linearGradient id="y27fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceae4" stop-opacity=".17"/><stop offset="1" stop-color="#eceae4" stop-opacity="0"/></linearGradient></defs>'
+      + '<line x1="30" y1="' + yB + '" x2="290" y2="' + yB + '" stroke="rgba(236,234,228,.15)" stroke-width="1" stroke-dasharray="1 5"/>'
+      + '<line x1="30" y1="' + ((yT + yB) / 2) + '" x2="290" y2="' + ((yT + yB) / 2) + '" stroke="rgba(236,234,228,.07)" stroke-width="1" stroke-dasharray="1 5"/>'
+      + '<path d="' + area + '" fill="url(#y27fg)"/>'
+      + '<path d="' + d + '" fill="none" stroke="rgba(236,234,228,.13)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="' + d + '" fill="none" stroke="#eceae4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+      + dots + labs + '</svg>';
+  }
+  function y27ResultNote(R){
+    return R.low === R.mineM
+      ? '가장 낮은 곳 · ' + (R.low + 1) + '월 · 화선 지뢰가 여기서 눌린다'
+      : '가장 낮은 곳 · ' + (R.low + 1) + '월 · 화선 지뢰는 ' + (R.mineM + 1) + '월에 얹힌다';
+  }
+  function y27SetDrawInfo(){
+    var six = Y27.picks.cut.concat(Y27.picks.keep, Y27.picks.bet);
+    var labs = ['정리 1','정리 2','유지 1','유지 2','집중 1','집중 2'];
+    var mine = Y27.picks.mine[0] || {};
+    state.drawInfo = {
+      spread: 'y2027',
+      waite: six.map(function(c, i){ return { label: labs[i], name: c.name || '', id: c.id || '' }; }),
+      hwaseon: [{ label: '화선 최대 지뢰', name: mine.name || '', num: mine.num, verdict: mine.verdict || '', keyword: mine.keyword || '' }]
+    };
+  }
+  function y27BuildResult(){
+    var R = y27ComputeResult(); Y27.result = R;
+    var topic = Y27_TOPICS[Y27.topic].label;
+    var elTxt = ['major','wands','cups','swords','pentacles'].filter(function(k){ return R.el[k] > 0; })
+      .map(function(k){ return Y27_EL_KO[k] + ' ' + R.el[k]; }).join(' · ');
+    var worryHtml = Y27.worry ? '<span class="y27-s-worry" id="y27WorryOut">' + esc(Y27.worry) + '</span>' : '';
+    function mini(role, idx, card){
+      return '<button type="button" class="y27-mini" data-k="' + role + '" data-i="' + idx + '" aria-label="' + esc(card.name) + ' 크게 보기">'
+        + '<img src="' + esc(card.img) + '" alt="' + esc(card.name) + '"><span>' + esc(card.name) + '</span></button>';
+    }
+    function col(cls, label, arr){
+      return '<div class="y27-col ' + cls + '"><div class="y27-col-h">' + label + '</div>'
+        + mini(cls, 0, arr[0]) + mini(cls, 1, arr[1]) + '</div>';
+    }
+    y27El('y27Sheet').innerHTML =
+      '<div class="y27-s-top">'
+      + '<div><div class="y27-s-kicker">하니타로 · 2027 첫 3개월 진단서</div>'
+      + '<div class="y27-s-name">' + esc(y27DisplayName()) + ' 님</div>'
+      + '<div class="y27-s-period">앞으로 3개월 (2027 첫 3개월)<br>정리 · 유지 · 집중</div>'
+      + '<div class="y27-s-meta"><span class="y27-s-topic">' + esc(topic) + '</span>' + worryHtml + '</div></div>'
+      + '<div class="y27-seal" aria-label="2027 낙관"><b>印</b><i>2027</i></div>'
+      + '</div>'
+      + '<div class="y27-s-rule"></div>'
+      + '<section class="y27-s-sec"><h3 class="y27-s-h">3축 · 정리 · 유지 · 집중</h3>'
+      + '<div class="y27-brow cut"><div class="y27-bhead"><b>정리</b></div><div class="y27-btrack"><i style="width:' + R.len[0] + '%"></i></div></div>'
+      + '<div class="y27-brow keep"><div class="y27-bhead"><b>유지</b></div><div class="y27-btrack"><i style="width:' + R.len[1] + '%"></i></div></div>'
+      + '<div class="y27-brow bet"><div class="y27-bhead"><b>집중</b></div><div class="y27-btrack"><i style="width:' + R.len[2] + '%"></i></div></div>'
+      + '<p class="y27-s-cap">뽑힌 6장의 결을 먹선 길이로만 옮겼다</p></section>'
+      + '<section class="y27-s-sec"><h3 class="y27-s-h">1~3개월 흐름</h3>' + y27FlowSVG(R)
+      + '<p class="y27-s-note">' + esc(y27ResultNote(R)) + '</p></section>'
+      + '<section class="y27-s-sec"><h3 class="y27-s-h">뽑힌 7장</h3>'
+      + '<div class="y27-cols3">' + col('cut', '정리', R.cut) + col('keep', '유지', R.keep) + col('bet', '집중', R.bet) + '</div>'
+      + '<div class="y27-mine-row"><div class="y27-mine-card">' + mini('mine', 0, R.mine) + '</div>'
+      + '<div><div class="y27-mine-tag">화선 최대 지뢰</div>'
+      + '<div class="y27-mine-name">' + esc(R.mine.name) + '<small>화선 오라클</small></div>'
+      + '<div class="y27-mine-key">' + esc(R.mine.keyword || '') + '</div></div></div>'
+      + '<p class="y27-s-el">' + elTxt + '</p></section>';
+    var minis = y27El('y27Sheet').querySelectorAll('.y27-mini');
+    for (var i = 0; i < minis.length; i++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          var k = btn.getAttribute('data-k'), idx = Number(btn.getAttribute('data-i'));
+          var card = Y27.picks[k] && Y27.picks[k][idx]; if (!card) return;
+          var lab = (k === 'mine') ? '화선 최대 지뢰' : (({ cut:'정리', keep:'유지', bet:'집중' })[k] + ' ' + (idx + 1));
+          try { openCardSheet([{ label: lab, name: card.name, img: card.img }]); } catch(e){}
+        });
+      })(minis[i]);
+    }
+  }
+  /* ── 2027 첫 3개월 진단서 프롬프트·검증 ── */
+  var Y2027_TOP_OVERRIDE_696 = [
+    '[최우선 규칙 — 2027 첫 3개월 진단서(웨이트 6장 + 화선 1장 = 7장) 본 리딩] 아래 기본 프롬프트의 "웨이트 3장·화선 1장·본 리딩 8~9줄(속마음 7~9줄)·4장 리딩" 규칙은 이번 판에 적용하지 마라. 이번 판은 맨 끝의 [2027 첫 3개월 진단서] 지시를 따른다: 본문 18~24줄(18줄 이상 · 17줄 이하 금지) + 맨 끝에 반드시 "[조언] "으로 시작하는 1줄.',
+    '너는 하니타로의 \'2027 첫 3개월 진단서\' 전용 타로 상담사다. 반말로 직설 팩폭, 돌려 말 없이 현실만 짚는다.',
+    '[이 리딩의 틀] 앞으로 3개월(2027년 1~3월) 진단서다. 뽑힌 7장 = 정리 2장(웨이트) · 유지 2장(웨이트) · 집중 2장(웨이트) · 최대 지뢰 1장(화선). 질문 한 줄에 답하는 상담이 아니라, 이 사람의 3개월 판을 정리·유지·집중으로 나눠 보는 진단이다.',
+    '[분량] 본문 18~24줄(18줄 이상 24줄 이하, 한 문장 한 줄) + 맨 끝 [조언] 딱 1줄. [조언]은 "다음 3개월 · 먼저 해볼 한 줄" 자리다.',
+    '[4덩어리 구조 — 이 순서로]',
+    '① 전체 판 한 줄: 이 3개월을 관통하는 결론 한 줄(직구, 질문형 금지). 인사·서론·도입부 없이 첫 줄부터 바로.',
+    '② 정리 2장: 앞으로 3개월에 덜어낼 패턴·습관·낭비 — 두 카드가 같이 그리는 장면 하나로 5~6줄. "정리"라는 말을 살려 쓴다.',
+    '③ 유지 2장 + 집중 2장: 남길 것(지금 유지해야 할 것)과 몰아볼 곳(3개월 동안 힘을 실을 곳) — 7~9줄. "유지"·"집중"이라는 말을 살려 쓴다.',
+    '④ 화선 최대 지뢰 1장: 언제·어디서 터지는지(몇 월·어떤 상황에서 터지는지)를 한 줄에 박고, 그 지뢰를 피하는 법까지 4~5줄 → 맨 끝 [조언] 1줄.',
+    '[말투] 반말 입말(~야·~해·~거야·~지), 직설 팩폭. 빈 위로("힘내"·"잘 될 거야"·"참 애많았어"·"지치지 말고"·"~으면 좋겠어") 금지. 질문형 마무리 금지(물음표 0, 마지막 줄도 평서문). 양비론 금지("둘 다 괜찮아"·"사람 나름"). 없는 과거·사건 단정 금지("…했던 순간 기억나지"·"…있었잖아"). 카드 도상 설명투 금지("그림이라서").',
+    '[금지어 0건] 문장 끝 마침표(.)·%。숫자 점수·등급·퍼센트 절대 금지(그래프는 시각 선으로만 보여 준다 — % 숫자·점수 공식을 본문에 쓰지 마라). "뺄 것"·"걸 것"·"버릴 것"·"밀 것"·"손절"·"베팅" 전부 금지. "~더라"·사주(사주단자 제외)·기계·자동·AI·맛보기·재미로 봐·투사·국면·층위·내부 심리 태그(손실회피·인정욕구 등) 금지.',
+    '[카드 이름] 카드 이름은 전체에서 0~1번만 부른다(0번도 됨). 나머지 카드는 이름 없이 장면·행동·성향으로 녹여라. "○○가 나와서/나왔으니" 틀 금지.',
+    '[주제 일관성] 주제가 "일 · 돈"이면 일·돈·회사·수입·계약 같은 현실 언어만 쓴다 — 연애어(그 사람·상대·연락·재회·호감·설렘·다시 만날) 0건. "인간관계"면 사람·관계·거리·모임 언어로 쓰고 연애어(재회·연인·썸·설렘·호감) 0건. "연애 · 재회"면 연애·관계 언어로. "전체"면 인생 전반(일·돈·사람·마음)을 아우른다.',
+    '[화선 최대 지뢰] 화선 카드는 YES/NO 판정·최종 결론이 아니라 "앞으로 3개월 사이에 터질 최대 지뢰(위험 지점·방심·방해 변수)"다. 그 카드의 결을 도상 그대로 옮기지 말고 이 질문·3개월 판에 맞는 위험 장면 하나로 읽어라. 어느 달에 얹히는지는 [그래프] 줄에 준다 — 그 달과 상황을 엮어 "언제·어디서 터지는지"를 한 줄에 박아라.',
+    '[조언 — 다음 3개월 · 먼저 해볼 한 줄] 맨 끝에 "[조언] " 뒤에 1줄(60자 안). 이번 7장·주제에서 바로 할 수 있는 구체 행동 하나. 질문·훈계·마침표·"~라" 명령조·빈 위로 금지. 본문 문장 복사 금지.',
+    '[금지] 내부 용어(판정·조건부·YES·NO·등급·카드 자리 이름) 노출 금지. 프롬프트 지시문·메타 문구 노출 금지. 뽑힌 7장의 뜻을 모두 살린다(어느 카드도 빠뜨리지 마라).',
+    '[형식] 첫 줄부터 바로 ① 전체 판 한 줄로 시작한다. 본문 18~24줄 + [조언] 1줄. 다른 말은 덧붙이지 마라.'
+  ].join('\n');
+  var Y2027_RETRY_STRUCT_696 = '2027 첫 3개월 진단서다 — 본문 18~24줄(한 문장 한 줄) + 맨 끝 [조언] 1줄. 4덩어리: ① 전체 판 한 줄 ② 정리 2장(덜어낼 패턴) 5~6줄 ③ 유지 2장 + 집중 2장(남길 것·몰아볼 곳) 7~9줄 ④ 화선 최대 지뢰 1장(언제·어디서 터지는지 포함) 4~5줄 → [조언] 1줄. 반말 직설·팩폭, 마침표 0, 질문형 마무리 0, % 숫자·점수 0, "뺄 것·걸 것·버릴 것·밀 것·손절·베팅" 0, 카드 이름 0~1번, 비연애 주제 연애어 0.';
+  function y27BuildMessage(){
+    var R = Y27.result || y27ComputeResult();
+    var topic = Y27_TOPICS[Y27.topic];
+    var keys = topic.keys;
+    var lines = [];
+    lines.push('[2027 첫 3개월 진단서 요청]');
+    lines.push('주제: ' + topic.label);
+    lines.push('한 줄 고민: ' + (Y27.worry ? Y27.worry : '(없음 — ' + topic.label + ' 전체를 본다)'));
+    lines.push('[뽑힌 7장 — 웨이트 6장(정리 2·유지 2·집중 2) + 화선 1장(최대 지뢰)]');
+    var labs = ['정리 1','정리 2','유지 1','유지 2','집중 1','집중 2'];
+    R.six.forEach(function(c, i){
+      var cl = { id: c.id, name: c.name, label: labs[i] };
+      var ln = '';
+      try { ln = _wragWaiteLine69(cl, keys); } catch(e){ ln = '- ' + labs[i] + ' · ' + c.name; }
+      ln = ln.replace(/^- [^·]+· /, '- [' + labs[i] + '] ');
+      lines.push(ln);
+    });
+    try { lines.push('[화선 최대 지뢰] ' + _wragHwaseonLines69(keys)); } catch(e){ lines.push('[화선 최대 지뢰] ' + R.mine.name); }
+    var lenNames = ['정리', '유지', '집중'];
+    var maxI = 0, minI = 0;
+    for (var i = 1; i < 3; i++){ if (R.len[i] > R.len[maxI]) maxI = i; if (R.len[i] < R.len[minI]) minI = i; }
+    lines.push('[그래프] 3축 먹선 — 가장 긴 축: ' + lenNames[maxI] + ' / 가장 짧은 축: ' + lenNames[minI] + ' · 1~3월 흐름에서 가장 낮은 달: ' + (R.low + 1) + '월 · 화선 최대 지뢰가 눌리는 달: ' + (R.mineM + 1) + '월 (' + y27ResultNote(R) + ')');
+    lines.push('[요청] 위 7장 원문과 주제·고민에 맞춰 2027 첫 3개월 진단서를 써라. 본문 18~24줄(한 문장 한 줄, 한 줄 95자 안) + 맨 끝 [조언] 1줄. 4덩어리 순서: ① 전체 판 한 줄 ② 정리 2장 — 덜어낼 패턴 ③ 유지 2장 + 집중 2장 — 남길 것과 몰아볼 곳 ④ 화선 최대 지뢰 1장 — 언제·어디서 터지는지 + [조언] 한 줄. 마침표 0·% 숫자·점수 0·"뺄 것·걸 것·버릴 것·밀 것·손절·베팅" 0·질문형 마무리 0·빈 위로 0·카드 이름 0~1번.');
+    return lines.join('\n');
+  }
+  function y27CardNamesIn(text){
+    var names = [];
+    [].concat(Y27.picks.cut, Y27.picks.keep, Y27.picks.bet, Y27.picks.mine).forEach(function(c){ if (c && c.name) names.push(String(c.name)); });
+    var n = 0;
+    names.forEach(function(nm){ try { n += _cardNameCount688(text, nm); } catch(e){} });
+    return n;
+  }
+  /* v69.6.0: 2027 진단서 전용 검증기 — 반환하는 실패 문자열은 모두 '[soft] [2027 진단서] …' 로 시작해 _coreRetry693이 재생성 대상으로 잡는다 */
+  function y2027Fails(raw){
+    var out = [];
+    function add(m){ out.push('[soft] [2027 진단서] ' + m); }
+    try {
+      var src = String(raw || '').replace(/```[a-z]*\n?/gi, '').replace(/\[\s*DRAW[^\]]*\]/gi, '');
+      var ex = splitReadingExtras(src);
+      var text = cleanAIText(ex.prose || '');
+      var lines = text.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+      var adv = (ex.advice || []).filter(Boolean);
+      var all = text + '\n' + adv.join('\n');
+      /* 1) 분량: 본문 18~24줄 */
+      if (lines.length < 18 || lines.length > 24)
+        add('길이 오류다. 본문 18~24줄(한 문장 한 줄) + 맨 끝 [조언] 1줄로 써라. 지금은 본문 ' + lines.length + '줄이다. ① 전체 판 한 줄 ② 정리 2장 5~6줄 ③ 유지 2장 + 집중 2장 7~9줄 ④ 화선 최대 지뢰 4~5줄 + [조언] 1줄');
+      /* 2) [조언] 1줄 */
+      if (!ex.advFound || adv.length < 1) add('조언 블록 오류다. 맨 끝에 [조언] 1줄(다음 3개월 · 먼저 해볼 한 줄)을 빠뜨리지 말고 붙여라');
+      else if (adv.length > 1) add('조언 블록 오류다. [조언] 줄은 1줄만 써라. 지금은 ' + adv.length + '줄이다');
+      else if (adv[0].length > 64) add('조언 블록 오류다. [조언]은 한 줄 60자 안으로 짧게 써라');
+      else if (/\?\s*$/.test(adv[0])) add('조언 블록 오류다. [조언]은 질문이 아니라 다음 3개월에 먼저 해볼 행동 한 줄이다');
+      /* 3) 마침표 0건 */
+      if (/[.。]/.test(all) || /[.。]/.test(String(ex.prose || ''))) add('문장 끝 마침표를 쓰지 마라. 마침표를 찍지 말고 줄바꿈으로 나눠라');
+      /* 4) %·점수 금지 */
+      var pct = all.match(/\d+\s*%|퍼센트|점수|등급/);
+      if (pct) add('금지 표현이다("' + pct[0] + '"). % 숫자·점수·등급은 절대 쓰지 마라 — 그래프는 시선으로만 보여 준다');
+      /* 5) 금지어: 뺄 것·걸 것·버릴 것·밀 것·손절·베팅 */
+      var ban = all.match(/뺄\s*것|걸\s*것|버릴\s*것|밀\s*것|손절|베팅/);
+      if (ban) add('금지 표현이다("' + ban[0] + '"). "뺄 것·걸 것·버릴 것·밀 것·손절·베팅" 같은 말은 쓰지 마라 — 덜어낼 패턴·남길 것·몰아볼 곳 같은 말로 써라');
+      /* 6) ~더라·하드 금지어 */
+      if (/더라(?=$|[\s\n.,])/.test(all)) add('금지 표현(~더라)이 남아 있다. 반말로 바꿔 써라');
+      try { bannedWordFails688(text, adv).forEach(function(f){ if (f && f.indexOf('[soft]') === 0) out.push(f.replace('[soft] ', '[soft] [2027 진단서] ')); else out.push(f); }); } catch(e){}
+      if (/(?:^|[^A-Za-z])(?:YES|NO)(?:[^A-Za-z]|$)/.test(all)) add('내부 용어(YES/NO)를 내담자에게 말하지 마라');
+      /* 7) 카드 이름 남발(0~1회) */
+      var cn = y27CardNamesIn(text);
+      if (cn > 1) add('카드 이름 남발이다(' + cn + '회). 카드 이름은 전체에서 0~1번만 부르고 나머지는 이름 없이 장면·행동으로 녹여라');
+      /* 8) 질문형 마무리 금지 */
+      var last = lines.length ? String(lines[lines.length - 1] || '') : '';
+      if (last && /(?:\?|？)\s*$/.test(last)) add('질문형 마무리 금지다. 마지막 줄을 질문으로 닫지 말고 평서문으로 닫아라');
+      /* 9) 양비론·회피 */
+      var fc = all.match(/(?:둘\s*다\s*(?:비슷|괜찮|나쁘지\s*않|좋|문제없|무난)|양쪽\s*다|어느\s*쪽이든\s*(?:괜찮|상관없|비슷|좋)|사람\s*나름|정하지\s*못하겠|말할\s*수\s*없)/);
+      if (fc) add('양비론·회피다("' + fc[0] + '"). 방향을 한쪽으로 정해 박아라');
+      /* 10) 빈 위로 */
+      var HOLLOW696 = /(?:참\s*애\s*많았|애\s*많이\s*(?:썼|썻|했)|(?:지치지|무리하지|기죽지|자책하지|애쓰지|너무\s*애쓰지)\s*말고|(?:정말|진짜|그동안|참)?\s*고생\s*(?:많았|했)|수고\s*(?:많았|했)|힘\s*내|힘을?\s*내|응원할게|괜찮아질\s*거야|잘\s*될\s*거야|바랄게)/;
+      if (HOLLOW696.test(all) || /[가-힣]{1,8}(?:으면|면)\s*좋겠(?:어|어요)?/.test(lines.slice(-2).join('\n'))) add('빈 위로 문장이다. "힘내"·"지치지 말고"·"~으면 좋겠어" 같은 빈 위로를 빼고 카드가 짚은 현실 장면과 행동으로 채워라');
+      /* 11) 없는 과거·사건 단정 */
+      var past = text.match(/(?:기억\s*나지|기억\s*날\s*거야|있었잖아|했던\s*순간|그때\s*너는|그날\s*너는)/);
+      if (past) add('없는 과거·사건 단정이다("' + past[0] + '"). 내담자가 말하지 않은 과거를 지어내지 마라');
+      /* 12) 카드 도상 설명투 */
+      if (/(?:그림(?:이라서|이라|이야|이고)|카드\s*(?:그림|도상)|도상\s*(?:으로|처럼|의))/.test(text)) add('카드 도상 설명투다. "벽을 쌓는 그림이라서" 대신 실제 행동·심리로 말해라');
+      /* 13) 구조: 정리·유지·집중 세 축이 본문에 살아야 한다 */
+      if (!/정리/.test(text) || !/유지/.test(text) || !/집중/.test(text)) add('구조 누락이다. ② 정리 2장(덜어낼 패턴) ③ 유지 2장 + 집중 2장 ④ 화선 최대 지뢰 순서로 "정리"·"유지"·"집중"을 본문에 살려라');
+      /* 14) 주제 일관성: 비연애 주제에 연애어 누수 0 */
+      if (Y27.topic === 'work'){
+        var mw = all.match(/(?:그\s*사람|상대방?|연락(?:을|이|은|도)?\s*(?:기다리|기다리며|오|올|주)|재회|다정했|설레|설렘|썸|연애|이별|헤어|속마음|호감)/);
+        if (mw) add('비연애 주제 연애 전용어다("' + mw[0] + '"). 일·돈 주제다 — 그 사람·상대·연락·재회·호감 같은 연애 표현을 쓰지 말고 일·돈·회사·수입의 현실 언어로 다시 써라');
+      }
+      if (Y27.topic === 'people'){
+        var mp = all.match(/(?:재회|다정했|설레|설렘|썸|연인|설레임|호감|짝사랑)/);
+        if (mp) add('비연애 주제 연애 전용어다("' + mp[0] + '"). 인간관계 주제다 — 재회·연인·썸·설렘 같은 연애 표현을 쓰지 말고 사람·관계·거리·모임의 언어로 다시 써라');
+      }
+      /* 15) 화선 최대 지뢰 결이 본문에 살아야 한다 */
+      try {
+        var mine = Y27.picks.mine[0] || {};
+        var mineName = String(mine.name || '').replace(/^\d+\s*/, '');
+        var cueM = (typeof HWASEON_CUE68 !== 'undefined' && HWASEON_CUE68[mineName]) || null;
+        var hitM = !!(cueM && cueM.test(text)) || /지뢰|터지|방심|위험|조심|걸려|막힐|새|구멍/.test(text);
+        if (!hitM && mine.keyword){
+          var toks = String(mine.keyword).split(/[·,\s\/]+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length >= 2; });
+          var flat = text.replace(/\s+/g, '');
+          hitM = toks.some(function(x){ return flat.indexOf(x.replace(/\s+/g, '')) >= 0; });
+        }
+        if (mineName && !hitM) add('화선 최대 지뢰 결 누락이다. ' + mineName + ' 카드가 가리키는 최대 지뢰(언제·어디서 터지는지)를 본문에 살려라');
+      } catch(e){}
+    } catch(e){}
+    return out;
+  }
+  function y2027RetryNote(fails, raw){
+    return '[시스템 지시] 2027 첫 3개월 진단서 재작성이다 — ' + Y2027_RETRY_STRUCT_696 + ' 고칠 것: ' + fails.map(function(f){ return String(f).replace(/^\[soft\]\s*(\[2027 진단서\]\s*)?/, ''); }).join(' / ') + ' 앞 답을 고쳐 다시 써라.';
+  }
+  function y2027Parse(raw){
+    var ex = splitReadingExtras(String(raw || '').replace(/```[a-z]*\n?/gi, '').replace(/\[\s*DRAW[^\]]*\]/gi, ''));
+    var body = cleanAIText(ex.prose || '');
+    var ad = (ex.advice || []).filter(Boolean);
+    if (!ad.length){
+      ad = [y2027FallbackAdvice()];
+    }
+    var ls = body.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    return { body: body, lines: ls, advice: ad.slice(0, 1) };
+  }
+  function y2027FallbackAdvice(){
+    try { var a = fallbackAdvice62(Y27.reading && Y27.reading.body, false); if (a && a.length) return a[0]; } catch(e){}
+    return '이번 주에 덜어낼 것 하나만 골라 3일 끊어 보고, 남길 것 하나는 시간을 먼저 떼어 둬';
+  }
+  function y27AiLoading(){
+    var b = y27El('y27AiBody'); if (!b) return;
+    b.classList.add('loading'); b.textContent = '2027 첫 3개월 진단서 쓰는 중…';
+    var a = y27El('y27Advice'); if (a) a.hidden = true;
+    var old = y27El('y27AiRetry'); if (old && old.parentNode) old.parentNode.removeChild(old);
+  }
+  function y27AiError(msg, retry){
+    var b = y27El('y27AiBody'); if (!b) return;
+    b.classList.remove('loading');
+    b.textContent = msg;
+    var a = y27El('y27Advice'); if (a) a.hidden = true;
+  }
+  function y27RenderReading(out){
+    var b = y27El('y27AiBody'); if (!b) return;
+    b.classList.remove('loading');
+    b.textContent = out.body;
+    var a = y27El('y27Advice'); if (a) a.hidden = false;
+    var t = y27El('y27AdviceText'); if (t) t.textContent = (out.advice && out.advice[0]) ? out.advice[0] : '';
+  }
+  function y27CardsText(){
+    try {
+      var R = Y27.result; if (!R) return '';
+      var labs = ['정리 1','정리 2','유지 1','유지 2','집중 1','집중 2'];
+      var parts = R.six.map(function(c, i){ return labs[i] + ':' + c.name; });
+      parts.push('화선 최대 지뢰:' + R.mine.name);
+      return parts.join(' | ');
+    } catch(e){ return ''; }
+  }
+  function y27Log(out){
+    try {
+      var topic = Y27_TOPICS[Y27.topic].label;
+      var reply = (out.body || '') + '\n[조언] ' + ((out.advice && out.advice[0]) || '');
+      logReading64({ user_msg: '2027 첫 3개월 진단서 · ' + topic + (Y27.worry ? ' · ' + Y27.worry : ''), parsed_q: topic, cards: logCards64(), ai_reply: reply,
+        flags: { kind:'y2027', phase:'y2027', reading_for:'y2027' }, note: 'y2027' });
+    } catch(e){}
+  }
+  function y27FinishDraw(){
+    if (y27PicksTotal() < 7 || Y27.aiBusy) return;
+    y27ShowScreen('y27ScrResult');
+    y27BuildResult();
+    y27RequestReading();
+  }
+  function y27RequestReading(){
+    if (Y27.aiBusy) return;
+    if (!isReviewBypass() && !isLoggedIn()){
+      y27AiError('2027 진단서는 로그인 후 볼 수 있어 — 로그인하면 뽑은 카드 그대로 이어서 볼게');
+      showLoginModal('y2027');
+      return;
+    }
+    if (!isReviewBypass() && coins < Y27_COST){
+      y27AiError('엽전이 부족해 — 엽전을 충전하면 뽑은 카드 그대로 진단서를 이어서 써 줄게');
+      openChargeModal();
+      return;
+    }
+    Y27.aiBusy = true; Y27.aiErr = false;
+    y27AiLoading();
+    y27SetDrawInfo();
+    var msg = y27BuildMessage();
+    var prevRF = state.readingFor;
+    state.readingFor = 'bundle4';
+    state.pendingCharge = isReviewBypass() ? 0 : Y27_COST;
+    state.tailExplainOnly696 = false;
+    contents = [{ role:'user', parts:[{ text: msg }] }];
+    (async function(){
+      try {
+        var best = null, bestFails = null;
+        for (var i = 0; i < 3; i++){
+          var raw = await callGemini();
+          var fails = y2027Fails(raw);
+          /* 재생성일수록 나은 답을 채택 — 실패 수가 같아도 뒤 시도(더 길게 쓴 답)를 남긴다 */
+          if (!best || fails.length <= bestFails.length){ best = raw; bestFails = fails; }
+          if (!fails.length) break;
+          if (i < 2) pushHidden(y2027RetryNote(fails, raw) + ' 한 줄에 한 문장으로 끊어 본문 18~24줄을 반드시 채워라(지금 ' + (String(raw || '').split(/\n+/).filter(function(x){ return String(x).trim(); }).length) + '줄) — ② 정리 6줄 · ③ 유지 4줄 + 집중 4줄 · ④ 최대 지뢰 5줄 · ① 1줄, 도합 20줄을 맞춰라.');
+        }
+        if (state.pendingCharge > 0) await settleChargeClient();
+        var out = y2027Parse(best);
+        Y27.reading = out;
+        state.tailFreeUsed = 0;
+        y27RenderReading(out);
+        y27Log(out);
+      } catch(err){
+        Y27.aiErr = true;
+        var m = (err && err.message) || '';
+        var k = (err && err.kind) || '';
+        if (/INSUFFICIENT_COINS/.test(m) || k === 'coins'){ coins = 0; updateCoinUI(); y27AiError('엽전이 부족해 — 엽전을 충전하면 뽑은 카드 그대로 진단서를 이어서 써 줄게'); openChargeModal(); }
+        else if (/NOT_AUTHENTICATED/.test(m) || k === 'auth'){ y27AiError('로그인이 풀렸어 — 다시 로그인하면 뽑은 카드 그대로 이어서 볼게'); showLoginModal('expired'); }
+        else y27AiError('진단서를 쓰지 못했어 · 잠시 뒤 다시 시도해 줘');
+        if (window.console) console.warn('[y27]', m, k);
+      } finally {
+        state.pendingCharge = 0;
+        state.readingFor = prevRF || null;
+        Y27.aiBusy = false;
+        updateCoinUI();
+        updateSpreadToggleUI();
+        try { logUpdateComposer(); } catch(e){}
+      }
+    })();
+  }
+  function logUpdateComposer(){ try { updateComposer(); } catch(e){} }
+  /* ── PNG 진단서 (1080×1920) — 한 줄 고민 텍스트는 절대 넣지 않는다(공유용 개인정보 보호) ── */
+  var Y27_FONT = "'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif";
+  function y27EnsureFonts(){
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var ws = [300, 400, 500, 600, 700, 800];
+    return Promise.all(ws.map(function(w){ return document.fonts.load(w + ' 32px "Pretendard Variable"', '가나다2027%·印').catch(function(){}); }))
+      .then(function(){ return document.fonts.ready; }).catch(function(){});
+  }
+  function y27LoadImage(src){
+    return new Promise(function(res, rej){
+      var im = new Image(); im.onload = function(){ res(im); }; im.onerror = function(){ rej(new Error('img ' + src)); }; im.src = src;
+    });
+  }
+  function y27RoundRect(c, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath(); c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  function y27Wash(c, x, y, r, rgb, a){
+    var g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+    c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  function y27Dash(c, x1, y1, x2, y2, color, lw, dash){
+    c.save(); c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2);
+    c.strokeStyle = color; c.lineWidth = lw; c.stroke(); c.restore();
+  }
+  function y27Txt(c, str, x, y, o){
+    o = o || {};
+    c.save();
+    c.font = (o.w || 400) + ' ' + (o.s || 28) + 'px ' + Y27_FONT;
+    c.fillStyle = o.c || '#eceae4';
+    c.textAlign = o.a || 'left'; c.textBaseline = 'alphabetic';
+    if (o.ls !== undefined){ try { c.letterSpacing = o.ls + 'px'; } catch(e){} }
+    c.fillText(str, x, y); c.restore();
+  }
+  function y27Wrap(c, text, maxW){
+    var out = [], line = '';
+    function pushChars(w){ for (var ch of w){ if (line && c.measureText(line + ch).width > maxW){ out.push(line); line = ch; } else line += ch; } }
+    var tokens = String(text || '').split(' ');
+    for (var i = 0; i < tokens.length; i++){
+      var w = tokens[i], t = line ? line + ' ' + w : w;
+      if (c.measureText(t).width <= maxW) line = t;
+      else if (c.measureText(w).width > maxW){ if (line) out.push(line); line = ''; pushChars(w); }
+      else { if (line) out.push(line); line = w; }
+    }
+    if (line) out.push(line);
+    return out;
+  }
+  function y27Grain(c){
+    var n = document.createElement('canvas'); n.width = 200; n.height = 200;
+    var nc = n.getContext('2d'); var id = nc.createImageData(200, 200);
+    for (var i = 0; i < id.data.length; i += 4){
+      var v = Math.random() < 0.5 ? 236 : 0;
+      id.data[i] = v; id.data[i + 1] = v; id.data[i + 2] = v; id.data[i + 3] = Math.floor(Math.random() * 15);
+    }
+    nc.putImageData(id, 0, 0);
+    return c.createPattern(n, 'repeat');
+  }
+  function y27TracePath(c, pts){
+    c.moveTo(pts[0].x, pts[0].y);
+    for (var i = 0; i < pts.length - 1; i++){
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      c.bezierCurveTo(p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6, p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6, p2.x, p2.y);
+    }
+  }
+  function y27CardTile(c, img, x, y, w, h, ringColor){
+    c.save(); c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 24; c.shadowOffsetY = 10;
+    y27RoundRect(c, x, y, w, h, 8); c.fillStyle = '#1b1d24'; c.fill(); c.restore();
+    c.save(); y27RoundRect(c, x, y, w, h, 8); c.clip(); c.drawImage(img, x, y, w, h); c.restore();
+    c.strokeStyle = ringColor || 'rgba(236,234,228,.22)'; c.lineWidth = 1.6; y27RoundRect(c, x, y, w, h, 8); c.stroke();
+  }
+  function y27BuildPNG(){
+    var R = Y27.result; if (!R) return Promise.reject(new Error('no result'));
+    var W = 1080, H = 1920;
+    var advText = (Y27.reading && Y27.reading.advice && Y27.reading.advice[0]) || '';
+    var topicTxt = Y27_TOPICS[Y27.topic].label;
+    var nameTxt = y27DisplayName() + ' 님';
+    return y27EnsureFonts().then(function(){
+      var jobs = R.six.map(function(c){ return y27LoadImage(c.img); });
+      jobs.push(y27LoadImage(R.mine.img));
+      return Promise.all(jobs);
+    }).then(function(imgs){
+      var mineImg = imgs.pop();
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var c = cv.getContext('2d');
+      var MUTE = '#9d9991', FAINT = '#7d7a73', IVORY = '#eceae4', RED = '#c24b43', REDSOFT = '#e28078';
+      c.fillStyle = '#0c0d11'; c.fillRect(0, 0, W, H);
+      var g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#1a1d27'); g.addColorStop(0.45, '#111319'); g.addColorStop(1, '#0a0b0e');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      y27Wash(c, 850, 130, 620, '236,234,228', 0.09);
+      y27Wash(c, 90, 640, 560, '132,152,168', 0.07);
+      y27Wash(c, 940, 1090, 620, '194,75,67', 0.08);
+      y27Wash(c, 250, 1790, 700, '0,0,0', 0.32);
+      c.save(); c.globalAlpha = 0.6; c.fillStyle = y27Grain(c); c.fillRect(0, 0, W, H); c.restore();
+      c.strokeStyle = 'rgba(236,234,228,.22)'; c.lineWidth = 2; c.strokeRect(40, 40, W - 80, H - 80);
+      c.strokeStyle = 'rgba(236,234,228,.07)'; c.lineWidth = 1.5; c.strokeRect(52, 52, W - 104, H - 104);
+      var sx = 842, sy = 86, ss = 158;
+      y27RoundRect(c, sx, sy, ss, ss, 10); c.fillStyle = RED; c.fill();
+      y27RoundRect(c, sx + 9, sy + 9, ss - 18, ss - 18, 5); c.strokeStyle = 'rgba(244,239,228,.55)'; c.lineWidth = 2; c.stroke();
+      y27Txt(c, '印', sx + ss / 2, sy + 97, { w:700, s:82, c:'#f4efe4', a:'center' });
+      y27Txt(c, '2027', sx + ss / 2 + 1, sy + 139, { w:700, s:23, c:'#f4efe4', a:'center', ls:3 });
+      y27Txt(c, '하니타로 · 다크 수묵 진단', 84, 106, { w:400, s:26, c:MUTE, ls:4 });
+      y27Txt(c, '2027 첫 3개월 진단서', 84, 190, { w:700, s:62, c:IVORY });
+      y27Txt(c, '정리 · 유지 · 집중 — 앞으로 3개월', 84, 240, { w:500, s:31, c:'rgba(236,234,228,.82)' });
+      y27Txt(c, nameTxt, 84, 306, { w:700, s:44, c:IVORY });
+      /* 한 줄 고민 텍스트는 PNG에 넣지 않는다(공유용 개인정보 보호) — 주제만 표기 */
+      var meta = '주제 · ' + topicTxt;
+      c.font = '500 27px ' + Y27_FONT;
+      var cutMeta = false;
+      while (c.measureText(meta).width > 720 && meta.length > 8){ meta = meta.slice(0, -1); cutMeta = true; }
+      if (cutMeta) meta = meta.slice(0, -1) + '…';
+      y27Txt(c, meta, 84, 344, { w:500, s:27, c:MUTE });
+      y27Dash(c, 84, 374, 996, 374, 'rgba(236,234,228,.2)', 2, []);
+      y27Txt(c, '3축 · 정리 · 유지 · 집중', 84, 420, { w:500, s:27, c:MUTE, ls:4 });
+      var rowY = [470, 560, 650], rowNames = ['정리', '유지', '집중'];
+      var barCols = [RED, IVORY, '#a9a59c'], barRgb = ['194,75,67', '236,234,228', '169,165,156'];
+      for (var i = 0; i < 3; i++){
+        var y = rowY[i];
+        y27Txt(c, rowNames[i], 84, y, { w:600, s:34, c:IVORY });
+        y27RoundRect(c, 84, y + 16, 912, 13, 6); c.fillStyle = 'rgba(236,234,228,.065)'; c.fill();
+        var fw = Math.max(40, 912 * R.len[i] / 100);
+        y27RoundRect(c, 84, y + 16, fw, 13, 6); c.fillStyle = barCols[i]; c.fill();
+        y27Wash(c, 84 + fw, y + 22, 26, barRgb[i], 0.34);
+      }
+      y27Txt(c, '뽑힌 6장의 결을 먹선 길이로만 옮겼다', 84, 706, { w:400, s:24, c:FAINT });
+      y27Txt(c, '1~3개월 흐름', 84, 754, { w:500, s:27, c:MUTE, ls:4 });
+      var xs = [236, 540, 844], yT = 800, yB = 978;
+      var ys = R.m.map(function(v){ return yB - (v / 100) * (yB - yT); });
+      y27Dash(c, 84, yB, 996, yB, 'rgba(236,234,228,.16)', 2, [4, 10]);
+      y27Dash(c, 84, (yT + yB) / 2, 996, (yT + yB) / 2, 'rgba(236,234,228,.07)', 2, [4, 10]);
+      var pts = xs.map(function(x, i){ return { x:x, y:ys[i] }; });
+      c.save(); c.beginPath(); y27TracePath(c, pts); c.lineTo(844, yB); c.lineTo(236, yB); c.closePath();
+      var ag = c.createLinearGradient(0, yT, 0, yB);
+      ag.addColorStop(0, 'rgba(236,234,228,.17)'); ag.addColorStop(1, 'rgba(236,234,228,0)');
+      c.fillStyle = ag; c.fill(); c.restore();
+      c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+      c.beginPath(); y27TracePath(c, pts); c.strokeStyle = 'rgba(236,234,228,.11)'; c.lineWidth = 18; c.stroke();
+      c.beginPath(); y27TracePath(c, pts); c.strokeStyle = IVORY; c.lineWidth = 4.5; c.stroke();
+      c.restore();
+      for (var k = 0; k < 3; k++){
+        if (k === R.low){
+          y27Wash(c, xs[k], ys[k], 48, '194,75,67', 0.4);
+          c.beginPath(); c.arc(xs[k], ys[k], 15, 0, Math.PI * 2); c.fillStyle = RED; c.fill();
+        } else {
+          c.beginPath(); c.arc(xs[k], ys[k], 10, 0, Math.PI * 2); c.fillStyle = '#101217'; c.fill();
+          c.strokeStyle = IVORY; c.lineWidth = 4; c.stroke();
+        }
+        y27Txt(c, (k + 1) + '월', xs[k], yB + 46, { w:500, s:28, c: k === R.low ? REDSOFT : MUTE, a:'center' });
+      }
+      y27Txt(c, y27ResultNote(R), 84, 1064, { w:400, s:26, c:MUTE });
+      y27Txt(c, '뽑힌 7장', 84, 1124, { w:500, s:27, c:MUTE, ls:4 });
+      var cw = 124, ch = 186, gx = [130, 410, 690], gNames = ['정리', '유지', '집중'];
+      var gCards = [R.cut, R.keep, R.bet], gCols = [REDSOFT, IVORY, '#a9a59c'];
+      for (var gi = 0; gi < 3; gi++){
+        y27Txt(c, gNames[gi], gx[gi] + 130, 1164, { w:600, s:26, c:gCols[gi], a:'center' });
+        for (var m = 0; m < 2; m++){
+          var card = gCards[gi][m];
+          var cx = gx[gi] + m * (cw + 12);
+          y27CardTile(c, imgs[gi * 2 + m], cx, 1178, cw, ch, gi === 0 ? 'rgba(194,75,67,.55)' : 'rgba(236,234,228,.22)');
+          c.font = '500 23px ' + Y27_FONT;
+          var nl = y27Wrap(c, card.name, 136).slice(0, 2);
+          for (var li = 0; li < nl.length; li++) y27Txt(c, nl[li], cx + cw / 2, 1394 + li * 28, { w:500, s:23, c:IVORY, a:'center' });
+        }
+      }
+      y27Txt(c, '화선 최대 지뢰', 84, 1452, { w:600, s:28, c:REDSOFT, ls:2 });
+      y27CardTile(c, mineImg, 84, 1464, 108, 162, 'rgba(194,75,67,.7)');
+      y27Txt(c, R.mine.name, 220, 1520, { w:700, s:44, c:IVORY });
+      y27Txt(c, '화선 오라클 50장', 220, 1556, { w:400, s:23, c:MUTE });
+      c.font = '500 30px ' + Y27_FONT;
+      var kl = y27Wrap(c, R.mine.keyword || '', 776).slice(0, 2);
+      for (var ki = 0; ki < kl.length; ki++) y27Txt(c, kl[ki], 220, 1606 + ki * 38, { w:500, s:30, c:'#f0ede6' });
+      /* 다음 3개월 · 먼저 해볼 한 줄 — AI [조언] 1줄 */
+      y27Dash(c, 84, 1672, 996, 1672, 'rgba(236,234,228,.12)', 2, []);
+      y27Txt(c, '다음 3개월 · 먼저 해볼 한 줄', 84, 1712, { w:600, s:28, c:IVORY, ls:1 });
+      c.font = '600 34px ' + Y27_FONT;
+      var al = y27Wrap(c, advText, 900).slice(0, 2);
+      for (var ai = 0; ai < al.length; ai++) y27Txt(c, al[ai], 84, 1760 + ai * 44, { w:600, s:34, c:'#f3f0e8' });
+      y27Txt(c, '정리 · 유지 · 집중 · 하니타로', 84, 1858, { w:400, s:24, c:MUTE });
+      y27Txt(c, 'hanitarot', 996, 1858, { w:500, s:23, c:'rgba(157,153,145,.85)', a:'right', ls:4 });
+      return new Promise(function(res, rej){
+        cv.toBlob(function(b){ if (b) res(b); else rej(new Error('blob')); }, 'image/png');
+      });
+    });
+  }
+  function y27SavePng(){
+    var btn = y27El('y27PngBtn');
+    if (btn && btn.disabled) return;
+    if (!Y27.result || !Y27.reading || !Y27.reading.body) return;
+    if (btn) btn.disabled = true;
+    y27BuildPNG().then(function(blob){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'hanitarot_2027_첫3개월_진단서.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+      if (btn) btn.disabled = false;
+    }).catch(function(err){
+      if (window.console) console.warn('[y27 png]', err && err.message);
+      if (btn) btn.disabled = false;
+    });
+  }
+  var Y2027_LINE_SCAFFOLD_696 = '[20줄 뼈대 — 아래 순서대로 "한 줄에 한 문장"씩, 줄마다 줄바꿈해서 18~24줄을 빠짐없이 써라(번호 "1) 2) …"는 쓰지 말고 문장만 출력. 줄이 모자라면 ② ③ ④를 한 줄씩 더 풀어 18줄 이상으로)] 1) ① 전체 판 한 줄 — 이 3개월을 관통하는 결론 직답 2) ② 정리 — 정리 1 카드가 가리키는 덜어낼 패턴(문장에 "정리"라는 말) 3) 정리 2 카드가 가리키는 장면 4) 두 카드가 겹치는 습관·낭비 5) 그 패턴이 3개월 사이에 만드는 소모 6) 지금 덜어내지 않으면 반복될 일 7) ③ 유지 — 유지 1 카드가 가리키는 지켜야 할 것(문장에 "유지"라는 말) 8) 유지 2 카드가 가리키는 것 9) 유지를 흔드는 유혹 10) 그래도 유지해야 하는 이유 11) 집중 — 집중 1 카드가 가리키는 몰아볼 곳(문장에 "집중"이라는 말) 12) 집중 2 카드가 가리키는 것 13) 집중을 방해하는 것 14) 지금부터 몰아야 하는 이유 15) 집중하는 구체 행동 한 줄 16) ④ 최대 지뢰 — "최대 지뢰"라는 말로 시작해 몇 월·어디서 터지는지 17) 터지는 상황 장면 18) 그때 무엇을 잃는지 19) 피하는 법 20) 피한 뒤 남는 것 → 맨 마지막 줄 "[조언] " 다음 3개월에 먼저 해볼 구체 행동 1줄';
+  function y2027ContextDirective(){
+    var out = [];
+    try {
+      var topic = Y27_TOPICS[Y27.topic] || Y27_TOPICS.all;
+      var R = Y27.result || y27ComputeResult();
+      var names = ['정리', '유지', '집중'];
+      var maxI = 0, minI = 0;
+      for (var i = 1; i < 3; i++){ if (R.len[i] > R.len[maxI]) maxI = i; if (R.len[i] < R.len[minI]) minI = i; }
+      out.push('[2027 첫 3개월 진단서 — 이번 판은 위 기본 "웨이트 3장·화선 1장·8~9줄" 규칙보다 이 규칙이 우선이다]');
+      out.push('- 주제: ' + topic.label + (Y27.worry ? ' · 한 줄 고민: ' + Y27.worry : ' · 한 줄 고민 없음') + ' — 앞으로 3개월(2027년 1~3월) 진단서다.');
+      out.push('- 7장 자리: 정리 1·2(웨이트) = 앞으로 3개월에 덜어낼 패턴 · 유지 1·2(웨이트) = 지켜야 할 것 · 집중 1·2(웨이트) = 3개월 동안 몰아볼 곳 · 화선 최대 지뢰 1(화선) = 이 3개월에 터질 최대 위험 지점. 화선은 YES/NO 판정·최종 결론이 아니라 "최대 지뢰"다.');
+      out.push('- 본문 4덩어리(18~24줄 기준 · 17줄 이하 금지 · 25줄 이상 금지): ① 전체 판 한 줄(1줄 — 이 3개월을 관통하는 결론 직답, 인사·서론 없이) ② 정리 2장(5~6줄 — 덜어낼 패턴·낭비. 첫 줄에 "정리"라는 단어를 넣어라) ③ 유지 2장 + 집중 2장(7~9줄 — 유지 3~4줄, 집중 3~4줄. 문장 안에 "유지"와 "집중"이라는 단어를 각각 넣어라) ④ 화선 최대 지뢰(4~5줄 — "최대 지뢰"라는 말로 시작해 언제·어디서 터지는지 박고 피하는 법까지) → 맨 마지막 줄 "[조언] " 다음 3개월에 먼저 해볼 구체 행동 1줄.');
+      out.push('- 한 줄에 한 문장, 문장마다 줄바꿈(엔터)으로 끊어 써라. 문단으로 뭉치지 마라. 번호("1) ② -")·제목표시를 쓰지 말고 문장만 출력. 줄이 모자라면 각 카드의 결을 한 줄씩 더 풀어 반드시 18줄 이상을 채워라.');
+      out.push(Y2027_LINE_SCAFFOLD_696);
+      out.push('- 그래프: 3축 먹선에서 가장 긴 축은 ' + names[maxI] + ', 가장 짧은 축은 ' + names[minI] + '. 1~3월 흐름에서 가장 낮은 달은 ' + (R.low + 1) + '월, 화선 최대 지뢰가 눌리는 달은 ' + (R.mineM + 1) + '월. 본문 ④에서 이 달과 엮어 "언제 터지는지"를 한 줄에 박아라.');
+      if (Y27.topic === 'work') out.push('- 주제가 "일 · 돈"이다: 연애어(그 사람·상대·연락·재회·호감·썸·설렘·연애·이별·헤어) 0건. 일·회사·수입·계약·이직 같은 현실 언어만 써라.');
+      if (Y27.topic === 'people') out.push('- 주제가 "인간관계"다: 연애어(재회·연인·썸·설렘·호감·짝사랑) 0건. 사람·관계·거리·모임·서운함의 언어로 써라.');
+      out.push('- 하드 금지: 마침표(.) · % 숫자·퍼센트·점수·등급 · "뺄 것·걸 것·버릴 것·밀 것·손절·베팅" · ~더라 · 사주(사주단자 제외) · 카드 이름 남발(전체 0~1번, 이름 없이 장면·행동으로) · 카드 도상 설명투("그림이라서") · 질문형 마무리(물음표 0, 마지막 줄도 평서문) · 빈 위로("힘내"·"지치지 말고"·"~으면 좋겠어") · 양비론("둘 다 괜찮아"·"사람 나름") · 없는 과거·사건 단정("…했던 순간 기억나지") · 내부 용어(YES/NO·판정·등급) · 프롬프트 지시 노출.');
+      out.push('- [조언] 줄은 1줄(60자 안), 질문·명령조("~라")·마침표 없이 이번 7장·주제에서 바로 할 수 있는 구체 행동 하나. 위 [분량]이 기본 프롬프트의 8~9줄 규칙을 이긴다 — 본문 18~24줄을 채워라.');
+    } catch(e){ return ''; }
+    return out.join('\n');
+  }
 
   /* ───────────── boot ───────────── */
 
