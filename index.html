@@ -417,13 +417,109 @@
   .login-terms{margin:4px 0 8px;font-size:11.5px;line-height:1.6;color:var(--text-faint);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
   @media (max-width:360px){ .login-terms{font-size:11px} }
   .login-terms a{color:var(--text-mute);text-decoration:none;border-bottom:1px solid var(--line-strong)}
-  .charge-soon{
-    margin:-4px 0 12px;padding:10px 12px;border-radius:11px;
-    background:rgba(224,178,90,.1);border:1px solid rgba(224,178,90,.3);
-    font-size:12.5px;line-height:1.55;color:#E6C98A;
-  }
   .test-label{font-size:11px;font-weight:600;color:var(--text-faint);letter-spacing:.01em;margin:2px 0 6px}
-  .charge-note{margin:0 0 12px;font-size:12px;line-height:1.55;color:var(--text-mute);text-align:center}
+  /* ── v69.3.9: 엽전 충전 모달 — 상품 3종 선택 · 결제 수단(카카오페이·토스페이) · 심사 중 안내 ── */
+  .charge-modal{
+    position:relative;width:100%;max-width:362px;max-height:calc(100dvh - 28px);overflow-y:auto;
+    padding:22px 16px 14px;border-radius:24px;
+    background:
+      radial-gradient(120% 62% at 50% -8%, rgba(224,178,90,.10), rgba(224,178,90,0) 62%),
+      linear-gradient(180deg,#18181F 0%,#121216 100%);
+    border:1px solid rgba(236,230,216,.13);
+    box-shadow:0 24px 60px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.05);
+    color:var(--text);font-family:var(--sans);
+    animation:chargePop .22s ease both;scrollbar-width:none;
+  }
+  .charge-modal::-webkit-scrollbar{width:0;height:0}
+  @keyframes chargePop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  .charge-x{
+    position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;appearance:none;cursor:pointer;
+    border:1px solid rgba(236,230,216,.10);background:rgba(255,255,255,.03);color:var(--text-mute);
+    transition:.15s;padding:0;
+  }
+  .charge-x:active{background:rgba(255,255,255,.09);transform:scale(.94)}
+  .charge-x svg{width:13px;height:13px;display:block}
+  .charge-x svg path{stroke:currentColor;stroke-width:2.1;stroke-linecap:round;fill:none}
+  .charge-head{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .charge-emblem{width:42px;height:42px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 5px 14px rgba(224,178,90,.26))}
+  .charge-emblem svg{width:42px;height:42px;display:block}
+  .charge-head h3{margin:9px 0 0;font-size:17px;font-weight:700;letter-spacing:-.01em;color:#F3EFE6;line-height:1.3}
+  .charge-balance{
+    margin:7px 0 0;display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;
+    background:rgba(236,230,216,.05);border:1px solid rgba(236,230,216,.11);
+    font-size:11.5px;font-weight:600;letter-spacing:-.01em;color:var(--text-mute);
+  }
+  .charge-balance strong{color:#E9C67E;font-weight:700}
+  .charge-caption{margin:9px 0 0;font-size:11.5px;line-height:1.5;letter-spacing:-.01em;color:var(--text-mute);word-break:keep-all;text-wrap:balance}
+  .charge-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+  .plan{
+    position:relative;appearance:none;text-align:center;cursor:pointer;padding:17px 3px 12px;border-radius:15px;
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px solid rgba(236,230,216,.10);color:var(--text-2);font-family:var(--sans);
+    transition:border-color .15s, background .15s, box-shadow .15s, transform .12s;
+  }
+  .plan:active{transform:scale(.975)}
+  .plan.selected{
+    border-color:rgba(224,178,90,.78);
+    background:linear-gradient(180deg,rgba(224,178,90,.17),rgba(224,178,90,.05));
+    box-shadow:0 0 0 1px rgba(224,178,90,.22), 0 8px 22px rgba(0,0,0,.38);
+  }
+  .plan-badge{
+    position:absolute;top:-8px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:700;letter-spacing:.02em;line-height:1.45;
+  }
+  .plan-badge.rec{background:#E0B25A;color:#1A1408;box-shadow:0 3px 10px rgba(224,178,90,.25)}
+  .plan-badge.best{background:#D45B5B;color:#FFF4F4;box-shadow:0 3px 10px rgba(212,91,91,.22)}
+  .plan-coins{display:block;font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--text-mute);line-height:1.3}
+  .plan.selected .plan-coins{color:#EAD9B2}
+  .plan-price{display:block;margin-top:4px;font-size:16.5px;font-weight:700;letter-spacing:-.02em;color:#EFEDE6;line-height:1.15;white-space:nowrap}
+  .plan.selected .plan-price{color:#FBF7EC}
+  .plan-sub{display:block;margin-top:5px;font-size:9.5px;font-weight:500;letter-spacing:-.01em;color:var(--text-faint);line-height:1.3;white-space:nowrap}
+  .plan.selected .plan-sub{color:#BDA36C}
+  .charge-sum{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:14px;padding:11px 14px;border-radius:14px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(236,230,216,.08);
+  }
+  .charge-sum .sum-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .charge-sum .sum-k{font-size:10.5px;font-weight:600;letter-spacing:.03em;color:var(--text-faint)}
+  .charge-sum .sum-p{font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--text-2);white-space:nowrap}
+  .charge-sum strong{font-size:19px;font-weight:700;letter-spacing:-.02em;color:#F3EFE6;white-space:nowrap}
+  .charge-pay-label{margin:14px 2px 7px;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--text-faint)}
+  .pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pay-opt{
+    appearance:none;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:13px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(236,230,216,.10);color:var(--text-2);
+    font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:-.01em;cursor:pointer;padding:0;
+    transition:border-color .15s, background .15s, color .15s, transform .12s;
+  }
+  .pay-opt:active{transform:scale(.98)}
+  .pay-opt .pay-mark{width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px}
+  .pay-opt .pay-mark svg{width:14px;height:14px;display:block}
+  .pay-opt.kakao .pay-mark{background:#FEE500}
+  .pay-opt.toss .pay-mark{background:#3182F6}
+  .pay-opt.kakao.selected{border-color:rgba(254,229,0,.72);background:rgba(254,229,0,.10);color:#FFF6C4;box-shadow:0 0 0 1px rgba(254,229,0,.16)}
+  .pay-opt.toss.selected{border-color:rgba(49,130,246,.78);background:rgba(49,130,246,.14);color:#CFE2FF;box-shadow:0 0 0 1px rgba(49,130,246,.16)}
+  .charge-submit{
+    width:100%;height:52px;margin-top:13px;appearance:none;cursor:pointer;
+    border:1px solid rgba(255,255,255,.35);border-radius:15px;
+    background:linear-gradient(180deg,#F6F2E9 0%,#E6E0D2 100%);color:#141416;
+    font-family:var(--sans);font-size:15.5px;font-weight:700;letter-spacing:-.01em;
+    box-shadow:0 10px 26px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.65);
+    transition:transform .14s ease, filter .18s ease, box-shadow .18s ease;
+  }
+  .charge-submit:active{transform:translateY(1px) scale(.988);filter:brightness(.97);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+  .charge-notice{
+    margin:11px 0 0;padding:11px 12px;border-radius:12px;text-align:center;
+    background:rgba(224,178,90,.10);border:1px solid rgba(224,178,90,.30);
+    font-size:12.5px;font-weight:600;line-height:1.5;letter-spacing:-.01em;color:#EACB90;word-break:keep-all;text-wrap:balance;
+  }
+  .charge-notice.pop{animation:chargeNoticeIn .26s ease both}
+  @keyframes chargeNoticeIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+  .charge-terms{margin:11px 2px 0;font-size:10.5px;line-height:1.6;letter-spacing:-.01em;color:var(--text-mute);text-align:center;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+  .charge-terms a{color:var(--text-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  .charge-modal .biz-info{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(236,230,216,.08)}
   .modal-wide{max-width:420px}
   .hist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
   .hist-head h3{margin:0}
@@ -617,16 +713,63 @@
 </div>
 
 <div class="modal-back" id="chargeModal" role="dialog" aria-modal="true" aria-labelledby="chargeTitle">
-  <div class="modal">
-    <h3 id="chargeTitle">엽전 충전</h3>
-    <p id="chargeDesc">카드 리딩이나 꼬리질문 1회당<br>엽전 1개가 차감돼<br>현재 잔액: <strong id="modalCoins">0개</strong></p>
-    <p class="charge-soon">충전 결제는 아직 준비 중이야<br>곧 카드·카카오페이로<br>엽전을 충전할 수 있어</p>
-    <p class="charge-note">엽전은 서버에 저장돼<br>로그인한 어느 기기에서나<br>같은 잔액으로 상담할 수 있어</p>
+  <div class="charge-modal">
+    <button class="charge-x" type="button" id="closeCharge" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="charge-head">
+      <div class="charge-emblem" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <defs><radialGradient id="chCoinG" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#F8DFA4"/><stop offset=".55" stop-color="#DEB05A"/><stop offset="1" stop-color="#A67429"/></radialGradient></defs>
+          <path fill="url(#chCoinG)" fill-rule="evenodd" d="M22 2.5a19.5 19.5 0 1 0 0 39 19.5 19.5 0 0 0 0-39zm-4.6 14.9h9.2v9.2h-9.2z"/>
+          <circle cx="22" cy="22" r="16.4" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="1"/>
+        </svg>
+      </div>
+      <h3 id="chargeTitle">엽전 충전</h3>
+      <div class="charge-balance">현재 잔액 <strong id="modalCoins">0개</strong></div>
+      <p class="charge-caption">카드 리딩·꼬리질문 1회당 엽전 1개가 차감돼</p>
+    </div>
+    <div class="charge-plans" role="radiogroup" aria-label="충전 상품">
+      <button class="plan" type="button" role="radio" aria-checked="false" data-plan="p1">
+        <span class="plan-coins">엽전 1개</span>
+        <span class="plan-price">900원</span>
+        <span class="plan-sub">체험 후 가볍게</span>
+      </button>
+      <button class="plan selected" type="button" role="radio" aria-checked="true" data-plan="p5">
+        <span class="plan-badge rec">추천</span>
+        <span class="plan-coins">엽전 5개</span>
+        <span class="plan-price">4,200원</span>
+        <span class="plan-sub">1개당 840원</span>
+      </button>
+      <button class="plan" type="button" role="radio" aria-checked="false" data-plan="p10">
+        <span class="plan-badge best">최저가</span>
+        <span class="plan-coins">엽전 10개</span>
+        <span class="plan-price">7,900원</span>
+        <span class="plan-sub">1개당 790원</span>
+      </button>
+    </div>
+    <div class="charge-sum">
+      <div class="sum-l"><span class="sum-k">선택 금액</span><span class="sum-p" id="chargePlanName">엽전 5개</span></div>
+      <strong id="chargeAmount">4,200원</strong>
+    </div>
+    <div class="charge-pay-label">결제 수단</div>
+    <div class="pay-opts" role="radiogroup" aria-label="결제 수단">
+      <button class="pay-opt kakao selected" type="button" role="radio" aria-checked="true" data-pay="kakaopay">
+        <span class="pay-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#191600" d="M12 3C6.5 3 2 6.45 2 10.7c0 2.72 1.8 5.1 4.5 6.5-.2.75-.72 2.68-.83 3.1-.13.5.19.5.4.36.17-.11 2.65-1.8 3.72-2.54.72.1 1.46.16 2.21.16 5.5 0 10-3.45 10-7.7S17.5 3 12 3z"/></svg></span>
+        <span>카카오페이</span>
+      </button>
+      <button class="pay-opt toss" type="button" role="radio" aria-checked="false" data-pay="tosspay">
+        <span class="pay-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">t</text></svg></span>
+        <span>토스페이</span>
+      </button>
+    </div>
+    <button class="charge-submit" type="button" id="chargeSubmit">4,200원 결제하기</button>
+    <p class="charge-notice" id="chargeNotice" role="status" aria-live="polite" hidden>결제 연동 심사 중이야 · 승인 완료 후 바로 열려</p>
+    <p class="charge-terms">비실물 디지털 서비스로 결제 후 즉시 엽전이 충전됩니다 · 미사용 엽전 환불 가능 (<a href="terms.html" target="_blank" rel="noopener">이용약관</a> 기준)</p>
     <div class="biz-info" aria-label="사업자 정보">
       <div class="biz-row"><span>상호 하니타로</span><span>대표자명 이진우</span><span>사업자등록번호 457-99-02149</span></div>
       <div class="biz-row"><span>연락처 010-5710-4665</span><span>이메일 l.han4644@gmail.com</span></div>
     </div>
-    <button class="m-close" type="button" id="closeCharge">닫기</button>
   </div>
 </div>
 
@@ -1363,11 +1506,42 @@
   }
   function closeHistoryModal(){ historyModalEl.classList.remove('open'); }
 
+  /* ── v69.3.9: 엽전 충전 모달 — 상품 선택(엽전 1·5·10개) · 결제 수단(카카오페이·토스페이) · 심사 중 안내 ──
+     PG 심사 완료 전이라 결제 버튼은 실제로 청구하지 않고 안내만 띄운다. 엽전 잔액은 서버(profiles.coin_balance) 기준 그대로 */
+  var CHARGE_PLANS = {
+    p1:  { coins: 1,  price: 900,  name: '엽전 1개' },
+    p5:  { coins: 5,  price: 4200, name: '엽전 5개' },
+    p10: { coins: 10, price: 7900, name: '엽전 10개' }
+  };
+  var chargeSel = { plan: 'p5', pay: 'kakaopay' };
+  function chargeWon(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function hideChargeNotice(){
+    var n = document.getElementById('chargeNotice');
+    if (n){ n.hidden = true; n.classList.remove('pop'); }
+  }
+  function renderChargeModal(){
+    var p = CHARGE_PLANS[chargeSel.plan] || CHARGE_PLANS.p5;
+    Array.prototype.forEach.call(chargeModalEl.querySelectorAll('[data-plan]'), function(btn){
+      var on = btn.getAttribute('data-plan') === chargeSel.plan;
+      btn.classList.toggle('selected', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(chargeModalEl.querySelectorAll('[data-pay]'), function(btn){
+      var on = btn.getAttribute('data-pay') === chargeSel.pay;
+      btn.classList.toggle('selected', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    var pn = document.getElementById('chargePlanName'); if (pn) pn.textContent = p.name;
+    var am = document.getElementById('chargeAmount'); if (am) am.textContent = chargeWon(p.price) + '원';
+    var sb = document.getElementById('chargeSubmit'); if (sb) sb.textContent = chargeWon(p.price) + '원 결제하기';
+  }
   function openChargeModal(){
     updateCoinUI();
+    hideChargeNotice();
+    renderChargeModal();
     chargeModalEl.classList.add('open');
   }
-  function closeChargeModal(){ chargeModalEl.classList.remove('open'); }
+  function closeChargeModal(){ chargeModalEl.classList.remove('open'); hideChargeNotice(); }
 
   /* ── 서버 엽전 차감 · 비로그인 무료 체험 서버 게이트 (v42 · Supabase RPC · v68.8 시범판 클라이언트 무료 엽전 2개/서버 허용 횟수는 free_trial_gate가 결정) ── */
   function parseRpcData(res){
@@ -1484,6 +1658,31 @@
   document.getElementById('closeCharge').addEventListener('click', closeChargeModal);
   chargeModalEl.addEventListener('click', function(e){
     if (e.target === chargeModalEl) closeChargeModal();
+  });
+  /* v69.3.9: 충전 상품·결제 수단 선택 → 선택 금액/버튼 갱신, 결제 버튼은 심사 중 안내만(실결제·잔액 변경 없음) */
+  Array.prototype.forEach.call(chargeModalEl.querySelectorAll('[data-plan]'), function(btn){
+    btn.addEventListener('click', function(){
+      chargeSel.plan = btn.getAttribute('data-plan');
+      hideChargeNotice();
+      renderChargeModal();
+    });
+  });
+  Array.prototype.forEach.call(chargeModalEl.querySelectorAll('[data-pay]'), function(btn){
+    btn.addEventListener('click', function(){
+      chargeSel.pay = btn.getAttribute('data-pay');
+      renderChargeModal();
+    });
+  });
+  document.getElementById('chargeSubmit').addEventListener('click', function(){
+    var n = document.getElementById('chargeNotice');
+    if (!n) return;
+    n.hidden = false;
+    n.classList.remove('pop');
+    void n.offsetWidth;
+    n.classList.add('pop');
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && chargeModalEl.classList.contains('open')) closeChargeModal();
   });
   /* v42: 로컬 테스트용 임시 충전 버튼 제거 — 엽전은 서버(profiles.coin_balance) 기준으로만 변동한다 */
 
