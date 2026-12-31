@@ -1,5 +1,8 @@
 /* 하니타로 AI 상담 방문·완료 기록 — 상담사 콘솔·구글 시트로 조용히 보낸다.
-   - 방문: countapi 카운터(hanitarot-ai-day-<KST>, hanitarot-ai-all) + 체험판 방문 로그 시트(link=AI타로)
+   - 방문: 실방문자 전용 countapi 카운터(ai_tarot_real_day-<KST>, ai_tarot_real_all · 상담사 콘솔 admin.html PREFIX_AI와 같은 키) + 체험판 방문 로그 시트(link=AI타로)
+     · 2026-12-31 이전 키(hanitarot-ai-*)는 자동화·로컬 QA·검수 누적으로 오염되어 폐기(콘솔에서도 읽지 않음)
+     · 카운터 호출 전 보호 규칙 4가지 — ① 검수(env=review·review_token·unlock=hani·review-login.html 경유·세션 플래그)는 0건, 한 번이라도 걸린 브라우저는 ht_is_reviewer=1로 영구 제외(?reset_reviewer=1로 해제)
+       ② navigator.webdriver===true·HeadlessChrome·봇 UA 0건 ③ 같은 기기 KST 당일 1회만(localStorage+sessionStorage 표시, 새로고침·OAuth 복귀·탭 재열기 중복 차단)
    - T1 4장 리딩 완료: 방문 로그 시트(유형 뽑기) + 공개 MQTT 피드(trial-feed-2026)로 상담사 콘솔에 'AI 타로' 이벤트
    - 검수 모드(?env=review&review_token=...·review_token 단독·review-login.html 경유)는 방문 카운트에서 제외하고 시트·콘솔에 review(AI검수·검수 배지)로 구분
    화면에는 아무것도 표시하지 않고, 실패해도 AI 상담은 그대로 동작한다(fire-and-forget).
@@ -9,7 +12,10 @@
 
   var VISIT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbygRcuT42xAPDCIlctkwq_xDyo_kFHwbJjRroUi6IKksXsd4ouVMXH1kJQvykyjLkNs/exec';
   var COUNT_API = 'https://countapi.mileshilliard.com/api/v1/hit/';
-  var COUNT_PREFIX = 'hanitarot-ai-';
+  var COUNT_PREFIX = 'ai_tarot_real_';     /* 실방문자 전용 새 키 — 상담사 콘솔 admin.html PREFIX_AI와 동일 */
+  var REVIEWER_KEY = 'ht_is_reviewer';     /* 검수 링크 접속 이력이 있는 브라우저 — 영구 제외 */
+  var DAY_MARK_PREFIX = 'hat_real_day_';   /* 이 기기 오늘 이미 센 표시(KST 날짜별) */
+  var ALL_MARK_KEY = 'hat_real_all_v1';    /* 이 기기 누적 1회 표시 */
   var REF_KEY = 'hai_ref_v1';
   var VISIT_KEY = 'hai_visit_logged_v1';
   var UID_KEY = 'hani_uid_v1';        /* 체험판과 같은 익명 기기ID(같은 도메인) */
@@ -26,15 +32,20 @@
     return s.length > n ? s.slice(0, n) : s;
   }
 
-  /* 검수 모드 — 주소에 env=review 또는 review_token이 있거나, 메인 스크립트가 세션에 남긴 hani_ai_env=review,
-     심사용 로그인 페이지(review-login.html)에서 막 넘어온 경우. 검수 접속은 방문자 카운터(countapi)를 올리지 않는다 */
+  /* 검수 모드 — 주소에 env=review·review_token·unlock=hani가 있거나, 메인 스크립트가 세션에 남긴 검수 플래그,
+     심사용 로그인 페이지(review-login.html) 경유, 또는 이 브라우저가 한 번이라도 검수 링크로 들어온 이력(ht_is_reviewer=1)이 있는 경우.
+     검수 접속은 방문자 카운터(countapi)를 올리지 않는다 */
   function envOf(){
     try {
       var q = new URLSearchParams(location.search);
       if ((q.get('env') || '') === 'review') return 'review';
       if (q.get('review_token')) return 'review';
+      if ((q.get('unlock') || '').toLowerCase() === 'hani') return 'review';
       if ((sessionStorage.getItem('hani_ai_env') || '') === 'review') return 'review';
+      if (sessionStorage.getItem('hani_review_token')) return 'review';
       if (/(^|\/)review-login\.html($|[?#])/.test(document.referrer || '')) return 'review';
+      if (/\/review-login\.html$/.test(location.pathname || '')) return 'review';
+      if ((localStorage.getItem(REVIEWER_KEY) || '') === '1') return 'review';
     } catch (e) {}
     return 'prod';
   }
@@ -146,8 +157,12 @@
     } catch (e) {}
   }
 
-  /* ── 방문자 카운트 (상담사 콘솔 상단 표시용) — 체험판과 같은 countapi, 전용 키 사용 ──
-     검수 모드는 여기서 집계하지 않는다. 하루 1회(브라우저당) 날짜 키 + 누적 키. */
+  /* ── 실방문자 카운트 (상담사 콘솔 상단 표시용) — countapi, 새 전용 키(ai_tarot_real_*) ──
+     카운터 호출 전에 아래를 전부 통과해야만 센다. 하나라도 걸리면 countapi 요청 자체를 보내지 않는다.
+     ① 검수 링크(env=review·review_token·unlock=hani·review-login.html 경유·세션 플래그)는 0건, 걸린 브라우저는 ht_is_reviewer=1로 영구 제외
+     ② navigator.webdriver===true · HeadlessChrome · 봇 UA 0건
+     ③ 같은 기기 KST 당일 1회만(localStorage+sessionStorage 표시) — 새로고침·OAuth 복귀·탭 재열기 중복 증가 차단
+     ④ ?reset_reviewer=1은 ht_is_reviewer만 해제하고 그 로드는 세지 않는다 */
   function kstDay(){
     try {
       var v = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
@@ -156,45 +171,64 @@
     var d = new Date(Date.now() + 9 * 3600000);
     return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
   }
-  function store(){
-    try { var s = window.localStorage; s.getItem('__probe'); return s; } catch (e) { return null; }
+  function seenKey(k){
+    try { if (localStorage.getItem(k)) return true; } catch (e) {}
+    try { if (sessionStorage.getItem(k)) return true; } catch (e) {}
+    return false;
   }
-  function seen(s, key){
-    try { return !!(s && s.getItem(key)); } catch (e) { return false; }
-  }
-  /* 센 뒤에 표시를 남긴다 — 전송이 실패하면 다음 접속에서 다시 시도한다 */
-  function mark(s, key, sweep){
-    if (!s) return;
+  /* 전송 전에 먼저 표시를 남긴다 — 응답을 기다리는 사이 새로고침해도 두 번 세지 않는다 */
+  function markKey(k, sweepPrefix){
     try {
-      s.setItem(key, '1');
-      if (sweep){
-        for (var i = s.length - 1; i >= 0; i--){
-          var k = s.key(i);
-          if (k && k.indexOf('hai_day_') === 0 && k !== key){ s.removeItem(k); }
+      localStorage.setItem(k, '1');
+      if (sweepPrefix){
+        for (var i = localStorage.length - 1; i >= 0; i--){
+          var kk = localStorage.key(i);
+          if (kk && kk.indexOf(sweepPrefix) === 0 && kk !== k){ localStorage.removeItem(kk); }
         }
       }
     } catch (e) {}
+    try { sessionStorage.setItem(k, '1'); } catch (e) {}
   }
-  function hit(key, done){
+  function hit(key){
     var url = COUNT_API + encodeURIComponent(key) + '?t=' + Date.now();
     var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
     var timer = ctl ? setTimeout(function(){ try { ctl.abort(); } catch (e) {} }, 8000) : null;
     function clear(){ if (timer){ clearTimeout(timer); timer = null; } }
     try {
       fetch(url, { mode:'cors', cache:'no-store', credentials:'omit', keepalive:true, signal: ctl ? ctl.signal : undefined })
-        .then(function(r){ clear(); if (r && r.ok) done(); }, function(){ clear(); });
+        .then(function(){ clear(); }, function(){ clear(); });
     } catch (e) { clear(); }
   }
-  function count(key, k, sweep){
-    var s = store();
-    if (seen(s, k)) return;
-    hit(key, function(){ mark(s, k, sweep); });
+  function isAutomation(){
+    try { if (typeof navigator !== 'undefined' && navigator.webdriver === true) return true; } catch (e) {}
+    var ua = '';
+    try { ua = (typeof navigator !== 'undefined' && navigator.userAgent) || ''; } catch (e) {}
+    return /HeadlessChrome|Playwright|Puppeteer|PhantomJS|Selenium|WebDriver|Lighthouse|PageSpeed|Googlebot|bingbot|Yeti|NaverBot|Slurp|DuckDuckBot|Applebot|facebookexternalhit|Facebot|Meta-ExternalAgent|Meta-ExternalFetcher|kakaotalk-scrap|\bbot\b|crawler|spider/i.test(ua);
+  }
+  function markReviewer(){
+    try { localStorage.setItem(REVIEWER_KEY, '1'); } catch (e) {}
   }
   function countVisits(){
     try {
+      /* ?reset_reviewer=1 — 검수자 표시만 해제하고 이 로드는 세지 않는다 */
+      if ((qs('reset_reviewer') || '') === '1'){
+        try { localStorage.removeItem(REVIEWER_KEY); } catch (e) {}
+        return;
+      }
+      /* ① 검수 링크·검수 세션·검수 이력 브라우저 → 0건 + 영구 검수자 표시(ht_is_reviewer=1) */
+      if (envOf() === 'review'){ markReviewer(); return; }
+      /* ② 자동화(webdriver)·HeadlessChrome·봇 UA → 0건 */
+      if (isAutomation()) return;
+      /* ③ 같은 기기 KST 당일 1회만 */
       var day = kstDay();
-      count(COUNT_PREFIX + 'day-' + day, 'hai_day_' + day, true);
-      count(COUNT_PREFIX + 'all', 'hai_all_v1', false);
+      var dayKey = DAY_MARK_PREFIX + day;
+      if (seenKey(dayKey)) return;
+      markKey(dayKey, DAY_MARK_PREFIX);
+      hit(COUNT_PREFIX + 'day-' + day);
+      if (!seenKey(ALL_MARK_KEY)){
+        markKey(ALL_MARK_KEY, '');
+        hit(COUNT_PREFIX + 'all');
+      }
     } catch (e) {}
   }
 
@@ -202,7 +236,7 @@
   function logVisit(){
     try {
       var env = envOf();
-      if (env === 'prod') countVisits();
+      countVisits();   /* 자체 보호 규칙(검수·자동화·당일 1회)을 통과한 실방문만 카운트 */
       if (sessionStorage.getItem(VISIT_KEY)) return;
       sessionStorage.setItem(VISIT_KEY, '1');
       send({
