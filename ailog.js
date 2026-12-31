@@ -1,7 +1,7 @@
 /* 하니타로 AI 상담 방문·완료 기록 — 상담사 콘솔·구글 시트로 조용히 보낸다.
    - 방문: countapi 카운터(hanitarot-ai-day-<KST>, hanitarot-ai-all) + 체험판 방문 로그 시트(link=AI타로)
    - T1 4장 리딩 완료: 방문 로그 시트(유형 뽑기) + 공개 MQTT 피드(trial-feed-2026)로 상담사 콘솔에 'AI 타로' 이벤트
-   - 검수 모드(?env=review&review_token=...)는 방문 카운트에서 제외하고 시트·콘솔에 review(AI검수·검수 배지)로 구분
+   - 검수 모드(?env=review&review_token=...·review_token 단독·review-login.html 경유)는 방문 카운트에서 제외하고 시트·콘솔에 review(AI검수·검수 배지)로 구분
    화면에는 아무것도 표시하지 않고, 실패해도 AI 상담은 그대로 동작한다(fire-and-forget).
    공개 저장소에는 Web App URL만 두고 시트 ID·내담자 정보는 두지 않는다. */
 (function () {
@@ -26,11 +26,15 @@
     return s.length > n ? s.slice(0, n) : s;
   }
 
-  /* 검수 모드 — 주소에 env=review 이거나 메인 스크립트가 세션에 남긴 hani_ai_env=review */
+  /* 검수 모드 — 주소에 env=review 또는 review_token이 있거나, 메인 스크립트가 세션에 남긴 hani_ai_env=review,
+     심사용 로그인 페이지(review-login.html)에서 막 넘어온 경우. 검수 접속은 방문자 카운터(countapi)를 올리지 않는다 */
   function envOf(){
     try {
-      if ((new URLSearchParams(location.search).get('env') || '') === 'review') return 'review';
+      var q = new URLSearchParams(location.search);
+      if ((q.get('env') || '') === 'review') return 'review';
+      if (q.get('review_token')) return 'review';
       if ((sessionStorage.getItem('hani_ai_env') || '') === 'review') return 'review';
+      if (/(^|\/)review-login\.html($|[?#])/.test(document.referrer || '')) return 'review';
     } catch (e) {}
     return 'prod';
   }
