@@ -129,6 +129,7 @@
   }
   @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
   .bubble .lead{display:block;margin-top:10px;font-size:15.5px;color:var(--text);line-height:1.72}
+  .bubble .lead.rule{color:#E0B25A;font-weight:600}
 
   /* typing */
   .typing{display:inline-flex;gap:5px;align-items:center;padding:8px 2px}
@@ -735,7 +736,7 @@
       <h3 id="chargeTitle">엽전 충전</h3>
       <div class="charge-event">오픈 기념 이벤트</div>
       <div class="charge-balance">현재 잔액 <strong id="modalCoins">0개</strong></div>
-      <p class="charge-caption">카드 리딩·꼬리질문 1회당 엽전 1개가 차감돼</p>
+      <p class="charge-caption">카드를 새로 뽑는 질문은 무조건 엽전 1개가 차감돼 (꼬리질문도 1회당 엽전 1개)</p>
     </div>
     <div class="charge-plans" role="radiogroup" aria-label="충전 상품">
       <button class="plan" type="button" role="radio" aria-checked="false" data-plan="p1">
@@ -1929,7 +1930,8 @@
     b.className = 'bubble';
     b.innerHTML = '<p>안녕, 하니타로야</p>'
       + '<p>궁금한 거 있으면 편하게 적어줘<br>질문은 정확히 해줘<br>돌려 말 안 하고 팩트로 짚어줄게</p>'
-      + '<p class="lead">시그니처 웨이트 3장이랑 화선 오라클 1장 뽑아서 짚어줄게<br>(카드 리딩이나 꼬리질문 1회당 엽전 1개)</p>'
+      + '<p class="lead">시그니처 웨이트 3장이랑 화선 오라클 1장 뽑아서 짚어줄게</p>'
+      + '<p class="lead rule">카드를 새로 뽑는 질문은 무조건 엽전 1개가 차감돼<br>(꼬리질문도 1회당 엽전 1개)</p>'
       + '<p class="lead">※ 임신운·건강운·주식·코인은 보지 않아</p>';
     row.appendChild(b);
     scrollBottom();
